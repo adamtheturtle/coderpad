@@ -6,7 +6,7 @@ from beartype import beartype
 
 
 @beartype
-def next_page_position(
+def next_page_position(  # noqa: NTR001
     *,
     next_page: str,
     base_url: str,

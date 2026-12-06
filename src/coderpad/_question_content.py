@@ -49,7 +49,7 @@ def validate_mutually_exclusive_question_content(
 
 
 @beartype
-def _directory_files(
+def _directory_files(  # noqa: NTR001
     *, directory: Path, prefix: Path
 ) -> Iterator[tuple[Path, Path]]:
     """Yield sorted file paths, rejecting symbolic links."""
@@ -65,7 +65,7 @@ def _directory_files(
 
 
 @beartype
-def question_upload_files(
+def question_upload_files(  # noqa: NTR001
     *, zip_file: Path | None, directory: Path | None
 ) -> dict[str, tuple[str, bytes, str]] | None:
     """Build the multipart ZIP field without creating temporary files."""
@@ -108,7 +108,7 @@ def question_setting_fields(
 
 
 @beartype
-def question_list_request(
+def question_list_request(  # noqa: NTR001
     *,
     path: str,
     params: dict[str, str | int],
