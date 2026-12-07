@@ -17,8 +17,7 @@ Initialize the dependency before running tests:
 CI resolves the submodule during checkout.
 Tests and documentation examples read the local file without downloading it, while installed SDK operations run independently of the specification.
 
-The shared specification includes community-maintained details for question variants,
-including their JSON requests, starter files, and response fields that accept null values.
+The shared specification includes community-maintained details for question variants, including their JSON requests, starter files, and response fields that accept null values.
 Project variants return ``language: null`` and identify their environment using project template metadata.
 
 Updating the specification pin
