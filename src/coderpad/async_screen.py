@@ -252,7 +252,7 @@ class AsyncScreenTestsNamespace(_AsyncScreenNamespace):
             limit: Page size.
 
         Yields:
-            ScreenTest: Each test until ``pagination.has_more_items`` is false.
+            Each test until ``pagination.has_more_items`` is false.
         """
         start: int | None = None
         while True:
