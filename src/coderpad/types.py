@@ -507,7 +507,7 @@ class PadHistoryEntry(_APIModel):
         return "".join(updated)
 
 
-@dataclass(frozen=True, order=True, slots=True)
+@dataclass(frozen=True, order=True, slots=True, kw_only=True)
 class _HistorySortKey:
     """An editor-history entry's order within a pad."""
 

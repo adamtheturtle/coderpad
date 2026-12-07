@@ -18,7 +18,7 @@ _PADS_COLLECTION_PATH = "/api/pads/"
 _PADS_ITEM_PATH = "/api/pads/{id}"
 
 
-@dataclass(frozen=True, slots=True)
+@dataclass(frozen=True, slots=True, kw_only=True)
 class _SyncPaths:
     """Input and output paths for the OpenAPI export."""
 
