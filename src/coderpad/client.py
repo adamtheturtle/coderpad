@@ -264,7 +264,7 @@ class PadsNamespace(_Namespace):
             sort: Sort order.
 
         Yields:
-            Each pad from successive pages until ``next_page`` is absent.
+            Pad: Each pad from successive pages until ``next_page`` is absent.
 
         Raises:
             ValueError: If the API repeats a pagination position.
