@@ -53,20 +53,22 @@ dev = [
     "doc8-inline-markup==2026.11.18.3",
     "doccmd==2026.9.16.1",
     "furo==2025.12.19",
+    "import-linter==2.17",
     "interrogate==1.7.0",
     "mypy==2.4.1",
     "mypy-pytest-parametrize==2026.10.5.1",
     "mypy-strict-kwargs==2026.10.19",
     "myst-parser==5.2.0",
     "no-defaults==2026.9.1",
+    "no-tuple-returns==2026.12.7",
     "openapi-mock==2026.10.9",
-    "prek==0.5.12",
+    "prek==0.6.0",
     "pydocstringformatter==1.0.0",
     "pydocstyle==6.3",
     "pygments==2.21.0",
     "pylint[spelling]==4.1.5",
     "pylint-per-file-ignores==4.0.0",
-    "pyproject-fmt==2.31.3",
+    "pyproject-fmt==2.31.4",
     "pyprojroot==0.3.0",
     "pyrefly==1.4.1",
     "pyright==1.1.414",
@@ -97,7 +99,7 @@ dev = [
     "strict-kwargs==2026.12.7.post1",
     "sybil==10.2.0",
     "towncrier==26.9.0",
-    "ty==0.0.115",
+    "ty==1.1.0",
     "vale==3.29.0.0",
     "vulture==2.16",
     "yamlfix==1.19.1",
@@ -630,6 +632,22 @@ whitelines = 1
 [tool.no_defaults]
 private_only = true
 per_file_enforcement."tests/**" = "all"
+
+[tool.importlinter]
+root_package = "coderpad"
+
+[[tool.importlinter.contracts]]
+id = "sync-without-async"
+name = "Synchronous clients and Screen namespaces stay independent of async clients"
+type = "forbidden"
+source_modules = [
+    "coderpad.client",
+    "coderpad.screen",
+]
+forbidden_modules = [
+    "coderpad.async_client",
+    "coderpad.async_screen",
+]
 
 [tool.strict_kwargs]
 require_explicit_parameter_kinds = true
