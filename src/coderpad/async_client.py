@@ -267,6 +267,9 @@ class AsyncPadsNamespace(_AsyncNamespace):
 
         Yields:
             Each pad from successive pages until ``next_page`` is absent.
+
+        Raises:
+            ValueError: If the API repeats a pagination position.
         """
         page_number: int | None = 1
         cursor: str | None = None
@@ -343,6 +346,9 @@ class AsyncPadsNamespace(_AsyncNamespace):
 
         Returns:
             The created pad.
+
+        Raises:
+            ValueError: If question_id is combined with starter content.
         """
         validate_mutually_exclusive_question_content(
             contents=contents,
@@ -589,6 +595,9 @@ class AsyncPadsNamespace(_AsyncNamespace):
         Returns:
             The chronologically ordered editor history. An empty
             history is returned when Firebase responds with ``null``.
+
+        Raises:
+            CoderPadError: If the history request fails.
         """
         response = await self.transport(
             method="GET",
