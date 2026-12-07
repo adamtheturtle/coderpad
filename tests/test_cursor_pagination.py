@@ -7,7 +7,7 @@ import respx
 from httpx import Request, Response
 
 from coderpad import AsyncCoderPad, CoderPad, SortOrder
-from coderpad._pagination import next_page_position
+from coderpad._pagination import PagePosition, next_page_position
 
 _ORIGIN = "https://interview.example.com"
 _CURSOR = "opaque+/=token"
@@ -123,7 +123,7 @@ def test_blank_cursor_is_opaque() -> None:
     """A supplied empty cursor is preserved rather than interpreted."""
     assert next_page_position(
         next_page="?cursor=", base_url=_ORIGIN, path="/api/pads/"
-    ) == ("", None)
+    ) == PagePosition(cursor="", page=None)
 
 
 @pytest.mark.asyncio
