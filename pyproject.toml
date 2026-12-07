@@ -306,6 +306,7 @@ ignore = [
     ".git_archival.txt",
     ".gitmodules",
     ".prettierrc",
+    ".pydoclint-baseline",
     ".vale.ini",
     ".vscode/*.json",
     ".yamlfmt",
