@@ -26,7 +26,7 @@ class SyncArguments(argparse.Namespace):
         self.source: Path | None = None
         self.target: Path | None = None
 
-    def paths(self) -> tuple[Path, Path]:
+    def paths(self) -> tuple[Path, Path]:  # noqa: NTR001
         """Return both paths once the required arguments are populated.
 
         Returns:

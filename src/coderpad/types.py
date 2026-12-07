@@ -505,7 +505,7 @@ class PadHistoryEntry(_APIModel):
 
 
 @beartype
-def _history_sort_key(
+def _history_sort_key(  # noqa: NTR001
     item: tuple[str, PadHistoryEntryDict],
     /,
 ) -> tuple[int, str]:
