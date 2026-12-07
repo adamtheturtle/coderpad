@@ -19,19 +19,19 @@ class _APIModel(BaseModel):
 
 
 @beartype
-def _json_values(value: JsonValue) -> list[JsonValue]:
+def _json_values(*, value: JsonValue) -> list[JsonValue]:
     """Return a JSON list from an API value."""
     return value if isinstance(value, list) else []
 
 
 @beartype
-def _mapping(value: JsonValue) -> dict[str, JsonValue] | None:
+def _mapping(*, value: JsonValue) -> dict[str, JsonValue] | None:
     """Return a string-keyed mapping from an API value."""
     return value if isinstance(value, dict) else None
 
 
 @beartype
-def _strings(value: JsonValue) -> list[str]:
+def _strings(*, value: JsonValue) -> list[str]:
     """Return a string list from an API value."""
     return [
         item for item in _json_values(value=value) if isinstance(item, str)
@@ -45,7 +45,7 @@ def _empty_strings() -> list[str]:
 
 
 @beartype
-def _optional_int(value: JsonValue) -> int | None:
+def _optional_int(*, value: JsonValue) -> int | None:
     """Return an integer API value when present."""
     return (
         value
@@ -55,7 +55,7 @@ def _optional_int(value: JsonValue) -> int | None:
 
 
 @beartype
-def _required_int(value: JsonValue) -> int:
+def _required_int(*, value: JsonValue) -> int:
     """Return a required integer API value."""
     if isinstance(value, int) and not isinstance(value, bool):
         return value
@@ -64,7 +64,7 @@ def _required_int(value: JsonValue) -> int:
 
 
 @beartype
-def _optional_float(value: JsonValue) -> float | None:
+def _optional_float(*, value: JsonValue) -> float | None:
     """Return a numeric API value when present."""
     return (
         float(value)
@@ -74,7 +74,7 @@ def _optional_float(value: JsonValue) -> float | None:
 
 
 @beartype
-def _optional_str(value: JsonValue) -> str | None:
+def _optional_str(*, value: JsonValue) -> str | None:
     """Return a string API value when present."""
     return value if isinstance(value, str) else None
 
@@ -90,7 +90,7 @@ class ScreenCampaign(_APIModel):
     archived: bool = False
 
     @classmethod
-    def list_from_value(cls, value: JsonValue) -> list[Self]:
+    def list_from_value(cls, *, value: JsonValue) -> list[Self]:
         """Create campaigns from an API response value."""
         return [
             cls.from_dict(data=mapping)
@@ -99,7 +99,7 @@ class ScreenCampaign(_APIModel):
         ]
 
     @classmethod
-    def from_dict(cls, data: dict[str, JsonValue]) -> Self:
+    def from_dict(cls, *, data: dict[str, JsonValue]) -> Self:
         """Create a campaign from an API response."""
         return cls(
             id=_required_int(value=data["id"]),
@@ -151,7 +151,7 @@ class ScreenInvitationResult(_APIModel):
     test_url: str | None
 
     @classmethod
-    def from_dict(cls, data: dict[str, JsonValue]) -> Self:
+    def from_dict(cls, *, data: dict[str, JsonValue]) -> Self:
         """Create an invitation result from an API response."""
         return cls(
             id=_optional_int(value=data.get("id")),
@@ -167,7 +167,7 @@ class ScreenTestQuestion(_APIModel):
     last_activity_time: int | None
 
     @classmethod
-    def from_dict(cls, data: dict[str, JsonValue]) -> Self:
+    def from_dict(cls, *, data: dict[str, JsonValue]) -> Self:
         """Create a question from an API response."""
         return cls(
             id=_required_int(value=data["id"]),
@@ -524,7 +524,7 @@ class ScreenSkillResult(_APIModel):
     total_points: int | None
 
     @classmethod
-    def from_dict(cls, data: dict[str, JsonValue]) -> Self:
+    def from_dict(cls, *, data: dict[str, JsonValue]) -> Self:
         """Create a skill result from an API response."""
         return cls(
             points=_optional_int(value=data.get("points")),
@@ -544,7 +544,7 @@ class ScreenTechnologyResult(_APIModel):
     comparative_score: float | None
 
     @classmethod
-    def from_dict(cls, data: dict[str, JsonValue]) -> Self:
+    def from_dict(cls, *, data: dict[str, JsonValue]) -> Self:
         """Create a technology result from an API response."""
         typed_skills = _mapping(value=data.get("skills"))
         skills = (
@@ -585,7 +585,7 @@ class ScreenReport(_APIModel):
     environment_exit_count: int | None = None
 
     @classmethod
-    def from_dict(cls, data: dict[str, JsonValue]) -> Self:
+    def from_dict(cls, *, data: dict[str, JsonValue]) -> Self:
         """Create a report from an API response."""
         typed_technologies = _mapping(value=data.get("technologies"))
         technologies = (
@@ -659,7 +659,7 @@ class ScreenTest(_APIModel):
     approval_status: str | None = None
 
     @classmethod
-    def from_dict(cls, data: dict[str, JsonValue]) -> Self:
+    def from_dict(cls, *, data: dict[str, JsonValue]) -> Self:
         """Create a test session from an API response."""
         raw_report = _mapping(value=data.get("report"))
         typed_questions = _json_values(value=data.get("questions"))
@@ -714,7 +714,7 @@ class ScreenPagination(_APIModel):
     next_start: int | None
 
     @classmethod
-    def from_dict(cls, data: dict[str, JsonValue]) -> Self:
+    def from_dict(cls, *, data: dict[str, JsonValue]) -> Self:
         """Create pagination metadata from an API response."""
         return cls(
             start=_optional_int(value=data.get("start")),
@@ -733,7 +733,7 @@ class ScreenTestsPage(_APIModel):
     pagination: ScreenPagination | None
 
     @classmethod
-    def from_dict(cls, data: dict[str, JsonValue]) -> Self:
+    def from_dict(cls, *, data: dict[str, JsonValue]) -> Self:
         """Create a tests page from an API response."""
         typed_tests = _json_values(value=data.get("tests"))
         raw_pagination = _mapping(value=data.get("pagination"))
@@ -764,7 +764,7 @@ class ScreenWebhook(_APIModel):
     url: str | None
 
     @classmethod
-    def from_dict(cls, data: dict[str, JsonValue]) -> Self:
+    def from_dict(cls, *, data: dict[str, JsonValue]) -> Self:
         """Create webhook configuration from an API response."""
         return cls(url=_optional_str(value=data.get("url")))
 

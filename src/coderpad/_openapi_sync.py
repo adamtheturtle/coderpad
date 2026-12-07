@@ -65,7 +65,7 @@ def _as_string_key_mapping(value: object, /) -> dict[str, JsonValue] | None:
 
 
 @beartype
-def apply_postman_corrections(spec: dict[str, JsonValue]) -> list[str]:
+def apply_postman_corrections(*, spec: dict[str, JsonValue]) -> list[str]:
     """Move a misplaced ``PUT`` onto ``/api/pads/{id}``.
 
     Postman exports have historically placed the modify-pad ``PUT`` under
