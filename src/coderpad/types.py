@@ -194,7 +194,7 @@ class Team(_APIModel):
     name: str
 
     @classmethod
-    def from_dict(cls, data: TeamDict) -> Self:
+    def from_dict(cls, *, data: TeamDict) -> Self:
         """Create from an API response dictionary.
 
         Args:
@@ -231,6 +231,7 @@ class PadInterviewerNotification(_APIModel):
     @classmethod
     def from_dict(
         cls,
+        *,
         data: PadInterviewerNotificationDict,
     ) -> Self:
         """Create from an API response dictionary.
@@ -336,7 +337,7 @@ class Pad(_APIModel):
     )
 
     @classmethod
-    def from_dict(cls, data: PadDict) -> Self:
+    def from_dict(cls, *, data: PadDict) -> Self:
         """Create from an API response dictionary.
 
         Args:
@@ -425,6 +426,7 @@ class PadEvent(_APIModel):
     @classmethod
     def from_dict(
         cls,
+        *,
         data: PadEventDict,
     ) -> Self:
         """Create from an API response dictionary.
@@ -580,6 +582,7 @@ class FileContent(_APIModel):
     @classmethod
     def from_dict(
         cls,
+        *,
         data: FileContentDict,
     ) -> Self:
         """Create from an API response dictionary.
@@ -615,6 +618,7 @@ class PadEnvironment(_APIModel):
     @classmethod
     def from_dict(
         cls,
+        *,
         data: PadEnvironmentDict,
     ) -> Self:
         """Create from an API response dictionary.
@@ -710,13 +714,14 @@ class CandidateInstruction(_APIModel):
 
     @field_validator("default_visible", mode="before")
     @classmethod
-    def _none_is_not_visible(cls, value: object) -> object:
+    def _none_is_not_visible(cls, value: object, /) -> object:
         """Normalize a null API value to the legacy false default."""
         return False if value is None else value
 
     @classmethod
     def from_dict(
         cls,
+        *,
         data: CandidateInstructionDict,
     ) -> Self:
         """Create from an API response dictionary.
@@ -748,6 +753,7 @@ class TestCase(_APIModel):
     @classmethod
     def from_dict(
         cls,
+        *,
         data: TestCaseDict,
     ) -> Self:
         """Create from an API response dictionary.
@@ -779,6 +785,7 @@ class CustomFile(_APIModel):
     @classmethod
     def from_dict(
         cls,
+        *,
         data: CustomFileDict,
     ) -> Self:
         """Create from an API response dictionary.
@@ -810,6 +817,7 @@ class CustomDatabaseColumn(_APIModel):
     @classmethod
     def from_dict(
         cls,
+        *,
         data: CustomDatabaseColumnDict,
     ) -> Self:
         """Create from an API response dictionary.
@@ -838,6 +846,7 @@ class CustomDatabaseTable(_APIModel):
     @classmethod
     def from_dict(
         cls,
+        *,
         data: CustomDatabaseTableDict,
     ) -> Self:
         """Create from an API response dictionary.
@@ -867,6 +876,7 @@ class CustomDatabaseSchema(_APIModel):
     @classmethod
     def from_dict(
         cls,
+        *,
         data: CustomDatabaseSchemaDict,
     ) -> Self:
         """Create from an API response dictionary.
@@ -909,6 +919,7 @@ class CustomDatabase(_APIModel):
     @classmethod
     def from_dict(
         cls,
+        *,
         data: CustomDatabaseDict,
     ) -> Self:
         """Create from an API response dictionary.
@@ -969,6 +980,7 @@ class Question(_APIModel):
     @classmethod
     def from_dict(
         cls,
+        *,
         data: QuestionDict,
     ) -> Self:
         """Create from an API response dictionary.
@@ -1054,6 +1066,7 @@ class OrganizationUser(_APIModel):
     @classmethod
     def from_dict(
         cls,
+        *,
         data: OrganizationUserDict,
     ) -> Self:
         """Create from an API response dictionary.
@@ -1082,6 +1095,7 @@ class OrganizationStatsUser(_APIModel):
     @classmethod
     def from_dict(
         cls,
+        *,
         data: OrganizationStatsUserDict,
     ) -> Self:
         """Create from an API response dictionary.
@@ -1112,6 +1126,7 @@ class Quota(_APIModel):
     @classmethod
     def from_dict(
         cls,
+        *,
         data: QuotaDict,
     ) -> Self:
         """Create from an API response dictionary.
@@ -1161,6 +1176,7 @@ class Organization(_APIModel):
     @classmethod
     def from_dict(
         cls,
+        *,
         data: OrganizationDict,
     ) -> Self:
         """Create from an API response dictionary.
@@ -1205,6 +1221,7 @@ class OrganizationStats(_APIModel):
     @classmethod
     def from_dict(
         cls,
+        *,
         data: OrganizationStatsDict,
     ) -> Self:
         """Create from an API response dictionary.

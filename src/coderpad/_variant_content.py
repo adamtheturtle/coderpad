@@ -52,7 +52,7 @@ def variant_attributes(
 
 
 @beartype
-def require_json_transport(transport: object) -> JSONTransport:
+def require_json_transport(*, transport: object) -> JSONTransport:
     """Validate JSON keyword support without confusing callable
     protocols.
     """
@@ -65,7 +65,7 @@ def require_json_transport(transport: object) -> JSONTransport:
 
 
 @beartype
-def require_async_json_transport(transport: object) -> AsyncJSONTransport:
+def require_async_json_transport(*, transport: object) -> AsyncJSONTransport:
     """Validate JSON support on an asynchronous Interview transport."""
     if isinstance(transport, AsyncJSONTransport) and _accepts_json(
         transport=transport
@@ -76,7 +76,7 @@ def require_async_json_transport(transport: object) -> AsyncJSONTransport:
 
 
 @beartype
-def _accepts_json(transport: JSONTransport | AsyncJSONTransport) -> bool:
+def _accepts_json(*, transport: JSONTransport | AsyncJSONTransport) -> bool:
     """Return whether the callable accepts the JSON keyword."""
     parameters = signature(obj=transport).parameters
     return "json" in parameters or any(
