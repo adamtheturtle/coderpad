@@ -1,0 +1,22 @@
+src/coderpad/_openapi_sync.py
+    DOC501: Function `run_sync` has raise statements, but the docstring does not have a "Raises" section
+    DOC503: Function `run_sync` exceptions in the "Raises" section in the docstring do not match those in the function body. Raised exceptions in the docstring: []. Raised exceptions in the body: ['SystemExit'].
+--------------------
+src/coderpad/async_client.py
+    DOC501: Method `AsyncPadsNamespace.all` has raise statements, but the docstring does not have a "Raises" section
+    DOC503: Method `AsyncPadsNamespace.all` exceptions in the "Raises" section in the docstring do not match those in the function body. Raised exceptions in the docstring: []. Raised exceptions in the body: ['ValueError'].
+    DOC501: Method `AsyncPadsNamespace.create` has raise statements, but the docstring does not have a "Raises" section
+    DOC503: Method `AsyncPadsNamespace.create` exceptions in the "Raises" section in the docstring do not match those in the function body. Raised exceptions in the docstring: []. Raised exceptions in the body: ['ValueError'].
+    DOC501: Method `AsyncPadsNamespace.get_history` has raise statements, but the docstring does not have a "Raises" section
+    DOC503: Method `AsyncPadsNamespace.get_history` exceptions in the "Raises" section in the docstring do not match those in the function body. Raised exceptions in the docstring: []. Raised exceptions in the body: ['CoderPadError.from_response'].
+    DOC502: Method `AsyncCoderPad.from_env` has a "Raises" section in the docstring, but there are not "raise" statements in the body
+--------------------
+src/coderpad/client.py
+    DOC501: Method `PadsNamespace.all` has raise statements, but the docstring does not have a "Raises" section
+    DOC503: Method `PadsNamespace.all` exceptions in the "Raises" section in the docstring do not match those in the function body. Raised exceptions in the docstring: []. Raised exceptions in the body: ['ValueError'].
+    DOC501: Method `PadsNamespace.create` has raise statements, but the docstring does not have a "Raises" section
+    DOC503: Method `PadsNamespace.create` exceptions in the "Raises" section in the docstring do not match those in the function body. Raised exceptions in the docstring: []. Raised exceptions in the body: ['ValueError'].
+    DOC501: Method `PadsNamespace.get_history` has raise statements, but the docstring does not have a "Raises" section
+    DOC503: Method `PadsNamespace.get_history` exceptions in the "Raises" section in the docstring do not match those in the function body. Raised exceptions in the docstring: []. Raised exceptions in the body: ['CoderPadError.from_response'].
+    DOC502: Method `CoderPad.from_env` has a "Raises" section in the docstring, but there are not "raise" statements in the body
+--------------------
