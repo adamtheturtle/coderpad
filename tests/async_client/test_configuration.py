@@ -10,6 +10,7 @@ from coderpad.transports import (
     AsyncHTTPXTransport,
     TransportResponse,
 )
+from tests._process import run_python
 
 
 def test_default_base_url() -> None:
@@ -176,30 +177,36 @@ async def test_proxy_forwarded_to_default_transport() -> None:
     await client.aclose()
 
 
-@pytest.mark.asyncio
-async def test_from_env(monkeypatch: pytest.MonkeyPatch) -> None:
-    """From_env loads Interview and Screen keys from the
-    environment.
-    """
-    monkeypatch.setenv(name="CODERPAD_API_KEY", value="env-interview")
-    monkeypatch.setenv(name="CODERPAD_SCREEN_API_KEY", value="env-screen")
-    client = AsyncCoderPad.from_env()
-    assert client.pads.headers["Authorization"] == (
-        'Token token="env-interview"'
+def test_from_env() -> None:
+    """Load Interview and Screen keys from the process environment."""
+    run_python(
+        source="""import asyncio
+from coderpad import AsyncCoderPad
+client = AsyncCoderPad.from_env()
+assert client.pads.headers["Authorization"] == 'Token token="env-interview"'
+assert client.screen.headers["API-Key"] == "env-screen"
+asyncio.run(client.aclose())
+""",
+        environment={
+            "CODERPAD_API_KEY": "env-interview",
+            "CODERPAD_SCREEN_API_KEY": "env-screen",
+        },
     )
-    assert client.screen.headers["API-Key"] == "env-screen"
-    await client.aclose()
 
 
-@pytest.mark.asyncio
-async def test_from_env_requires_api_key(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    """From_env raises when CODERPAD_API_KEY is missing."""
-    monkeypatch.delenv(name="CODERPAD_API_KEY", raising=False)
-    monkeypatch.delenv(name="CODERPAD_SCREEN_API_KEY", raising=False)
-    with pytest.raises(expected_exception=KeyError):
-        _ = AsyncCoderPad.from_env()
+def test_from_env_requires_api_key() -> None:
+    """Raise when CODERPAD_API_KEY is missing from the environment."""
+    run_python(
+        source="""import pytest
+from coderpad import AsyncCoderPad
+with pytest.raises(KeyError):
+    AsyncCoderPad.from_env()
+""",
+        environment={
+            "CODERPAD_API_KEY": None,
+            "CODERPAD_SCREEN_API_KEY": None,
+        },
+    )
 
 
 @pytest.mark.asyncio

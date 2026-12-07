@@ -44,15 +44,8 @@ def test_pydantic_validation_and_serialization() -> None:
     assert team.model_dump() == {"id": "team-1", "name": "Backend"}
     with pytest.raises(expected_exception=ValidationError):
         _ = Team.model_validate(obj={"id": 1, "name": "Backend"})
-    with (
-        pytest.MonkeyPatch.context() as monkeypatch,
-        pytest.raises(expected_exception=ValidationError),
-    ):
-        monkeypatch.setattr(
-            target=team,
-            name="name",
-            value="Frontend",
-        )
+    with pytest.raises(expected_exception=ValidationError, match="frozen"):
+        team.name = "Frontend"
 
 
 def test_organization_user_from_dict() -> None:
