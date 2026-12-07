@@ -143,4 +143,5 @@ def setup(app: Sphinx) -> None:
         event="missing-reference", callback=_json_value_reference, priority=400
     )
 
+
 coverage_modules = ["coderpad"]
