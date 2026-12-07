@@ -27,7 +27,7 @@ from coderpad._pagination import next_page_number, next_page_position
 from coderpad._question_content import (
     question_list_request,
     question_setting_fields,
-    question_upload_files,
+    question_upload_file,
     validate_mutually_exclusive_question_content,
 )
 from coderpad._response import (
@@ -277,18 +277,20 @@ class AsyncPadsNamespace(_AsyncNamespace):
                 yield pad
             if page.next_page is None:
                 break
-            cursor, page_number = next_page_position(
+            position = next_page_position(
                 next_page=page.next_page,
                 base_url=self.base_url,
                 path="/api/pads/",
             )
-            position = (cursor, page_number)
-            if position in seen:
+            cursor = position.cursor
+            page_number = position.page
+            request_position = (cursor, page_number)
+            if request_position in seen:
                 message = (
                     "Pagination link repeats a previously requested position."
                 )
                 raise ValueError(message)
-            seen.add(position)
+            seen.add(request_position)
 
     async def create(
         self,
@@ -397,14 +399,20 @@ class AsyncPadsNamespace(_AsyncNamespace):
                 "replacement access lists."
             )
             raise ValueError(message)
-        archive = question_upload_files(zip_file=zip_file, directory=directory)
+        archive = question_upload_file(zip_file=zip_file, directory=directory)
         if archive is not None:
             response = await self._request(
                 method="POST",
                 url="/api/pads/",
                 params=None,
                 data={f"pad[{name}]": value for name, value in data.items()},
-                files={"pad[zip_file]": archive["question[zip_file]"]},
+                files={
+                    "pad[zip_file]": (
+                        archive.filename,
+                        archive.contents,
+                        "application/zip",
+                    )
+                },
             )
         else:
             response = await self._pad_request(
@@ -795,15 +803,15 @@ class AsyncQuestionsNamespace(_AsyncNamespace):
             params["page"] = page
         if text is not None:
             params["text"] = text
-        path, request_params = question_list_request(
+        request = question_list_request(
             path="/api/questions/",
             params=params,
             pad_types=pad_types,
         )
         response = await self._request(
             method="GET",
-            url=path,
-            params=request_params,
+            url=request.path,
+            params=request.params,
             data=None,
             files=None,
         )
@@ -922,10 +930,10 @@ class AsyncQuestionsNamespace(_AsyncNamespace):
             data["question[file_contents]"] = json.dumps(
                 obj=[fc.model_dump(exclude_none=True) for fc in file_contents],
             )
-        files = None
+        archive = None
         if directory is not None or zip_file is not None:
-            files = await asyncio.to_thread(
-                question_upload_files,
+            archive = await asyncio.to_thread(
+                question_upload_file,
                 zip_file=zip_file,
                 directory=directory,
             )
@@ -933,7 +941,17 @@ class AsyncQuestionsNamespace(_AsyncNamespace):
             method="POST",
             url="/api/questions/",
             data=data,
-            files=files,
+            files=(
+                None
+                if archive is None
+                else {
+                    "question[zip_file]": (
+                        archive.filename,
+                        archive.contents,
+                        "application/zip",
+                    )
+                }
+            ),
             params=None,
         )
         return Question.model_validate(obj=response.json())
@@ -1041,10 +1059,10 @@ class AsyncQuestionsNamespace(_AsyncNamespace):
             data["question[file_contents]"] = json.dumps(
                 obj=[fc.model_dump(exclude_none=True) for fc in file_contents],
             )
-        files = None
+        archive = None
         if directory is not None or zip_file is not None:
-            files = await asyncio.to_thread(
-                question_upload_files,
+            archive = await asyncio.to_thread(
+                question_upload_file,
                 zip_file=zip_file,
                 directory=directory,
             )
@@ -1052,7 +1070,17 @@ class AsyncQuestionsNamespace(_AsyncNamespace):
             method="PUT",
             url=f"/api/questions/{question_id}",
             data=data,
-            files=files,
+            files=(
+                None
+                if archive is None
+                else {
+                    "question[zip_file]": (
+                        archive.filename,
+                        archive.contents,
+                        "application/zip",
+                    )
+                }
+            ),
             params=None,
         )
 

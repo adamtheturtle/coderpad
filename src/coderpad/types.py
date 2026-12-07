@@ -2,6 +2,7 @@
 
 import enum
 from collections.abc import Iterable
+from dataclasses import dataclass
 from enum import Enum
 from typing import ClassVar, Literal, Self, TypeVar, override
 
@@ -504,16 +505,24 @@ class PadHistoryEntry(_APIModel):
         return "".join(updated)
 
 
+@dataclass(frozen=True, order=True, slots=True)
+class _HistorySortKey:
+    """An editor-history entry's order within a pad."""
+
+    timestamp: int
+    entry_id: str
+
+
 @beartype
-def _history_sort_key(  # noqa: NTR001
+def _history_sort_key(
     item: tuple[str, PadHistoryEntryDict],
     /,
-) -> tuple[int, str]:
+) -> _HistorySortKey:
     """Return the sort key for a Firebase history entry: timestamp, then
     ID.
     """
     entry_id, entry = item
-    return (entry["t"], entry_id)
+    return _HistorySortKey(timestamp=entry["t"], entry_id=entry_id)
 
 
 @beartype

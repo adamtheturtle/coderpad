@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from dataclasses import dataclass
 from pathlib import Path
 from typing import TypeGuard
 
@@ -17,6 +18,14 @@ _PADS_COLLECTION_PATH = "/api/pads/"
 _PADS_ITEM_PATH = "/api/pads/{id}"
 
 
+@dataclass(frozen=True, slots=True)
+class _SyncPaths:
+    """Input and output paths for the OpenAPI export."""
+
+    source: Path
+    target: Path
+
+
 class SyncArguments(argparse.Namespace):
     """Parsed command-line arguments."""
 
@@ -26,7 +35,7 @@ class SyncArguments(argparse.Namespace):
         self.source: Path | None = None
         self.target: Path | None = None
 
-    def paths(self) -> tuple[Path, Path]:  # noqa: NTR001
+    def paths(self) -> _SyncPaths:
         """Return both paths once the required arguments are populated.
 
         Returns:
@@ -38,7 +47,7 @@ class SyncArguments(argparse.Namespace):
         if self.source is None or self.target is None:
             message = "source and target paths are required"
             raise ValueError(message)
-        return self.source, self.target
+        return _SyncPaths(source=self.source, target=self.target)
 
 
 @beartype
@@ -126,14 +135,14 @@ def run_sync(*, arguments: list[str]) -> int:
         help="Output path for the normalized export to review",
     )
     args = parser.parse_args(args=arguments, namespace=SyncArguments())
-    source, target = args.paths()
-    loaded: object = json.loads(s=source.read_text(encoding="utf-8"))
+    paths = args.paths()
+    loaded: object = json.loads(s=paths.source.read_text(encoding="utf-8"))
     spec = _as_string_key_mapping(loaded)
     if spec is None:
         message = "OpenAPI document root must be a JSON object"
         raise SystemExit(message)
     notes = apply_postman_corrections(spec=spec)
-    _ = target.write_text(
+    _ = paths.target.write_text(
         data=json.dumps(obj=spec, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
@@ -145,5 +154,5 @@ def run_sync(*, arguments: list[str]) -> int:
         "Review contract changes in adamtheturtle/coderpad-openapi. "
         "Retain manually maintained question variant definitions.\n",
     )
-    _ = sys.stdout.write(f"{target}\n")
+    _ = sys.stdout.write(f"{paths.target}\n")
     return 0

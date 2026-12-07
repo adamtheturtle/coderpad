@@ -1,6 +1,7 @@
 """Question request fields, content validation, and ZIP packaging."""
 
 from collections.abc import Iterator, Sequence
+from dataclasses import dataclass
 from io import BytesIO
 from pathlib import Path
 from urllib.parse import urlencode
@@ -48,10 +49,18 @@ def validate_mutually_exclusive_question_content(
         raise ValueError(msg)
 
 
+@dataclass(frozen=True, slots=True)
+class _ArchiveEntry:
+    """A source file and where it belongs in the archive."""
+
+    path: Path
+    relative: Path
+
+
 @beartype
-def _directory_files(  # noqa: NTR001
+def _directory_files(
     *, directory: Path, prefix: Path
-) -> Iterator[tuple[Path, Path]]:
+) -> Iterator[_ArchiveEntry]:
     """Yield sorted file paths, rejecting symbolic links."""
     for path in sorted(directory.iterdir()):
         relative = prefix / path.name
@@ -61,13 +70,21 @@ def _directory_files(  # noqa: NTR001
         if path.is_dir():
             yield from _directory_files(directory=path, prefix=relative)
         else:
-            yield path, relative
+            yield _ArchiveEntry(path=path, relative=relative)
+
+
+@dataclass(frozen=True, slots=True)
+class _QuestionArchive:
+    """The filename and contents of an upload archive."""
+
+    filename: str
+    contents: bytes
 
 
 @beartype
-def question_upload_files(  # noqa: NTR001
+def question_upload_file(
     *, zip_file: Path | None, directory: Path | None
-) -> dict[str, tuple[str, bytes, str]] | None:
+) -> _QuestionArchive | None:
     """Build the multipart ZIP field without creating temporary files."""
     if directory is not None:
         if not directory.is_dir():
@@ -77,12 +94,12 @@ def question_upload_files(  # noqa: NTR001
             with ZipFile(
                 file=buffer, mode="w", compression=ZIP_DEFLATED
             ) as archive:
-                for path, relative in _directory_files(
+                for entry in _directory_files(
                     directory=directory, prefix=Path()
                 ):
                     archive.write(
-                        filename=path,
-                        arcname=relative.as_posix(),
+                        filename=entry.path,
+                        arcname=entry.relative.as_posix(),
                     )
             contents = buffer.getvalue()
         filename = "project.zip"
@@ -91,7 +108,7 @@ def question_upload_files(  # noqa: NTR001
         contents = zip_file.read_bytes()
     else:
         return None
-    return {"question[zip_file]": (filename, contents, "application/zip")}
+    return _QuestionArchive(filename=filename, contents=contents)
 
 
 @beartype
@@ -107,18 +124,28 @@ def question_setting_fields(
     return fields
 
 
+@dataclass(frozen=True, slots=True)
+class _QuestionListRequest:
+    """An endpoint and the query parameters sent alongside it."""
+
+    path: str
+    params: dict[str, str | int] | None
+
+
 @beartype
-def question_list_request(  # noqa: NTR001
+def question_list_request(
     *,
     path: str,
     params: dict[str, str | int],
     pad_types: Sequence[QuestionPadType] | None,
-) -> tuple[str, dict[str, str | int] | None]:
+) -> _QuestionListRequest:
     """Encode repeatable filters without changing scalar transport
     params.
     """
     if pad_types is None:
-        return path, params
+        return _QuestionListRequest(path=path, params=params)
     query = [(key, str(object=value)) for key, value in params.items()]
     query.extend(("pad_types[]", value) for value in pad_types)
-    return path + "?" + urlencode(query=query), None
+    return _QuestionListRequest(
+        path=path + "?" + urlencode(query=query), params=None
+    )
