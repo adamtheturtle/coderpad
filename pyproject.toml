@@ -383,6 +383,7 @@ ignore_names = [
     "copybutton_exclude",
     "correct_choice_indexes",
     "CPP",
+    "coverage_modules",
     "criteria",
     "CSHARP",
     "DART",
