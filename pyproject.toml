@@ -53,6 +53,7 @@ dev = [
     "doc8-inline-markup==2026.11.18.3",
     "doccmd==2026.9.16.1",
     "furo==2025.12.19",
+    "import-linter==2.17",
     "interrogate==1.7.0",
     "mypy==2.4.1",
     "mypy-pytest-parametrize==2026.10.5.1",
@@ -631,3 +632,19 @@ whitelines = 1
 [tool.no_defaults]
 private_only = true
 per_file_enforcement."tests/**" = "all"
+
+[tool.importlinter]
+root_package = "coderpad"
+
+[[tool.importlinter.contracts]]
+id = "sync-without-async"
+name = "Synchronous clients and Screen namespaces stay independent of async clients"
+type = "forbidden"
+source_modules = [
+    "coderpad.client",
+    "coderpad.screen",
+]
+forbidden_modules = [
+    "coderpad.async_client",
+    "coderpad.async_screen",
+]
