@@ -117,7 +117,7 @@ async def test_httpx2_configuration_types() -> None:
 
 
 @pytest.mark.asyncio
-async def test_real_httpx2_request(httpx2_mock: respx.Router) -> None:
+async def test_real_httpx2_request(*, httpx2_mock: respx.Router) -> None:
     """The transport makes a request through an HTTPX2 async
     client.
     """
@@ -149,6 +149,7 @@ async def test_real_httpx2_request(httpx2_mock: respx.Router) -> None:
 
 @pytest.mark.asyncio
 async def test_httpx2_exception_family(
+    *,
     httpx2_mock: respx.Router,
 ) -> None:
     """HTTPX2 transport exceptions propagate without conversion."""

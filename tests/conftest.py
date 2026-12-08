@@ -140,6 +140,7 @@ def fixture_openapi_spec() -> JSONMapping:
 
 @pytest.fixture(name="mock_coderpad_api")
 def fixture_mock_coderpad_api(
+    *,
     openapi_spec: JSONMapping,
 ) -> Generator[respx.MockRouter]:
     """Provide a respx mock router backed by the OpenAPI spec."""
@@ -157,6 +158,7 @@ def fixture_mock_coderpad_api(
 
 @pytest.fixture(name="coderpad_client")
 def fixture_coderpad_client(
+    *,
     mock_coderpad_api: respx.MockRouter,
 ) -> CoderPad:
     """Provide a CoderPad client configured against the mock API."""
@@ -171,6 +173,7 @@ def fixture_coderpad_client(
 
 @pytest.fixture(name="async_coderpad_client")
 def fixture_async_coderpad_client(
+    *,
     mock_coderpad_api: respx.MockRouter,
 ) -> AsyncCoderPad:
     """Provide an async CoderPad client against the mock API."""

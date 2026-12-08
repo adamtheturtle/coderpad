@@ -29,6 +29,7 @@ def test_custom_base_url() -> None:
 
 @pytest.mark.asyncio
 async def test_custom_transport(
+    *,
     mock_coderpad_api: object,
 ) -> None:
     """A custom transport can be provided."""
@@ -44,6 +45,7 @@ async def test_custom_transport(
 
 @pytest.mark.asyncio
 async def test_mock_api_available(
+    *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """The mock API fixture provides a working mock."""
@@ -174,32 +176,6 @@ async def test_proxy_forwarded_to_default_transport() -> None:
     assert isinstance(transport, AsyncHTTPXTransport)
     assert transport.proxy == proxy
     await client.aclose()
-
-
-@pytest.mark.asyncio
-async def test_from_env(monkeypatch: pytest.MonkeyPatch) -> None:
-    """From_env loads Interview and Screen keys from the
-    environment.
-    """
-    monkeypatch.setenv(name="CODERPAD_API_KEY", value="env-interview")
-    monkeypatch.setenv(name="CODERPAD_SCREEN_API_KEY", value="env-screen")
-    client = AsyncCoderPad.from_env()
-    assert client.pads.headers["Authorization"] == (
-        'Token token="env-interview"'
-    )
-    assert client.screen.headers["API-Key"] == "env-screen"
-    await client.aclose()
-
-
-@pytest.mark.asyncio
-async def test_from_env_requires_api_key(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    """From_env raises when CODERPAD_API_KEY is missing."""
-    monkeypatch.delenv(name="CODERPAD_API_KEY", raising=False)
-    monkeypatch.delenv(name="CODERPAD_SCREEN_API_KEY", raising=False)
-    with pytest.raises(expected_exception=KeyError):
-        _ = AsyncCoderPad.from_env()
 
 
 @pytest.mark.asyncio

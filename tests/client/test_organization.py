@@ -19,6 +19,7 @@ from coderpad.types import (
 
 
 def test_get_quota(
+    *,
     coderpad_client: CoderPad,
 ) -> None:
     """Quota information can be retrieved."""
@@ -27,6 +28,7 @@ def test_get_quota(
 
 
 def test_get_organization(
+    *,
     coderpad_client: CoderPad,
 ) -> None:
     """Organization information can be retrieved."""
@@ -35,6 +37,7 @@ def test_get_organization(
 
 
 def test_get_organization_stats(
+    *,
     coderpad_client: CoderPad,
 ) -> None:
     """Organization stats can be retrieved."""
@@ -43,6 +46,7 @@ def test_get_organization_stats(
 
 
 def test_get_organization_stats_with_params(
+    *,
     coderpad_client: CoderPad,
 ) -> None:
     """Organization stats can be filtered by time range."""
@@ -54,6 +58,7 @@ def test_get_organization_stats_with_params(
 
 
 def test_list_organization_pads(
+    *,
     coderpad_client: CoderPad,
 ) -> None:
     """Organization pads can be listed."""
@@ -62,6 +67,7 @@ def test_list_organization_pads(
 
 
 def test_list_organization_pads_with_params(
+    *,
     coderpad_client: CoderPad,
 ) -> None:
     """Organization pads can be listed with optional arguments."""
@@ -73,6 +79,7 @@ def test_list_organization_pads_with_params(
 
 
 def test_list_organization_questions(
+    *,
     coderpad_client: CoderPad,
 ) -> None:
     """Organization questions can be listed."""
@@ -82,6 +89,7 @@ def test_list_organization_questions(
 
 
 def test_list_organization_questions_with_params(
+    *,
     coderpad_client: CoderPad,
 ) -> None:
     """Organization questions can be listed with optional
@@ -95,6 +103,7 @@ def test_list_organization_questions_with_params(
 
 
 def test_list_organization_users(
+    *,
     coderpad_client: CoderPad,
 ) -> None:
     """Organization users can be listed and decoded."""
@@ -104,6 +113,7 @@ def test_list_organization_users(
 
 
 def test_list_organization_users_with_email(
+    *,
     coderpad_client: CoderPad,
     mock_coderpad_api: respx.MockRouter,
 ) -> None:

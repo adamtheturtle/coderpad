@@ -49,7 +49,7 @@ def validate_mutually_exclusive_question_content(
         raise ValueError(msg)
 
 
-@dataclass(frozen=True, slots=True)
+@dataclass(frozen=True, slots=True, kw_only=True)
 class _ArchiveEntry:
     """A source file and where it belongs in the archive."""
 
@@ -73,7 +73,7 @@ def _directory_files(
             yield _ArchiveEntry(path=path, relative=relative)
 
 
-@dataclass(frozen=True, slots=True)
+@dataclass(frozen=True, slots=True, kw_only=True)
 class _QuestionArchive:
     """The filename and contents of an upload archive."""
 
@@ -124,7 +124,7 @@ def question_setting_fields(
     return fields
 
 
-@dataclass(frozen=True, slots=True)
+@dataclass(frozen=True, slots=True, kw_only=True)
 class _QuestionListRequest:
     """An endpoint and the query parameters sent alongside it."""
 

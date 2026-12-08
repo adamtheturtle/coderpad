@@ -15,7 +15,7 @@ from beartype.door import TypeHint
 from coderpad.json_types import JsonValue
 
 
-@dataclass(frozen=True, slots=True)
+@dataclass(frozen=True, slots=True, kw_only=True)
 class _SyncPaths:
     """Input and output paths for the OpenAPI export."""
 
@@ -62,6 +62,10 @@ def run_sync(*, arguments: list[str]) -> int:
 
     Returns:
         Process exit code.
+
+    Raises:
+        SystemExit: If the arguments are invalid or the OpenAPI
+            document root is not a JSON object.
     """
     parser = argparse.ArgumentParser(
         description=(

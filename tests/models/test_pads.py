@@ -116,7 +116,7 @@ def _pad_dict(*, team_dict: TeamDict) -> PadDict:
     }
 
 
-def test_pad_from_dict(team_dict: TeamDict) -> None:
+def test_pad_from_dict(*, team_dict: TeamDict) -> None:
     """A Pad can be created from a dictionary."""
     data = _pad_dict(team_dict=team_dict)
     result = Pad.from_dict(data=data)
@@ -148,6 +148,7 @@ def test_pad_from_dict(team_dict: TeamDict) -> None:
 
 
 def test_from_dict_without_empirically_observed_fields(
+    *,
     team_dict: TeamDict,
 ) -> None:
     """A Pad remains compatible with published response fields."""
@@ -307,7 +308,7 @@ def test_paginated_list_prev_page_defaults_none() -> None:
     assert page.prev_page is None
 
 
-def test_pad_analytics(team_dict: TeamDict) -> None:
+def test_pad_analytics(*, team_dict: TeamDict) -> None:
     """Optional analytics preserve structured content and optional review
     fields.
     """
@@ -360,7 +361,7 @@ def test_pad_analytics(team_dict: TeamDict) -> None:
         assert pad.review_reports[0].user_id is None
 
 
-def test_pad_analytics_availability(team_dict: TeamDict) -> None:
+def test_pad_analytics_availability(*, team_dict: TeamDict) -> None:
     """Absent and empty analytics preserve source availability."""
     absent = Pad.from_dict(data=_pad_dict(team_dict=team_dict))
     assert absent.interview_highlights is None
