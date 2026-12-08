@@ -30,6 +30,7 @@ def _client(
 
 
 def test_campaigns_and_invitation(
+    *,
     screen_transport_stub: ScreenTransportStub,
 ) -> None:
     """Campaigns and invitations use Screen authentication and JSON."""
@@ -77,6 +78,7 @@ def test_malformed_optional_values_use_defaults() -> None:
 
 
 def test_tests_filters_pagination_and_decoding(
+    *,
     screen_transport_stub: ScreenTransportStub,
 ) -> None:
     """Test list filters, pagination, and nested models are preserved."""
@@ -143,6 +145,7 @@ def test_tests_filters_pagination_and_decoding(
 
 
 def test_get_actions_report_and_webhook(
+    *,
     screen_transport_stub: ScreenTransportStub,
 ) -> None:
     """Test retrieval, mutations, PDF bytes, and webhook operations."""
@@ -233,6 +236,7 @@ def test_tests_all_iterates_pages() -> None:
     ],
 )
 def test_optional_invitation_identity(
+    *,
     screen_transport_stub: ScreenTransportStub,
     invitation: ScreenInvitation,
     expected_payload: dict[str, str | bool],
@@ -292,8 +296,8 @@ def test_object_response_is_required() -> None:
     argnames="allow_duplicates", argvalues=[None, False, True]
 )
 def test_invitation_duplicate_policy(
-    screen_transport_stub: ScreenTransportStub,
     *,
+    screen_transport_stub: ScreenTransportStub,
     allow_duplicates: bool | None,
 ) -> None:
     """Explicit duplicate policy survives serialization without defaulting."""

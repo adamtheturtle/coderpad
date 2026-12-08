@@ -17,8 +17,8 @@ _ORIGIN = "https://interview.example.com"
 @pytest.mark.parametrize(argnames="organization", argvalues=[False, True])
 @pytest.mark.asyncio
 async def test_filtered_question_enumeration(
-    live_variant_response: Callable[..., TransportResponse],
     *,
+    live_variant_response: Callable[..., TransportResponse],
     organization: bool,
 ) -> None:
     """Both enumerators preserve filters and follow the exact next
@@ -34,7 +34,7 @@ async def test_filtered_question_enumeration(
     expected_ids = [42, 42]
     requests: list[Request] = []
 
-    def respond(request: Request) -> Response:
+    def respond(request: Request, /) -> Response:
         """Return a nonconsecutive second page."""
         requests.append(request)
         return Response(
@@ -120,7 +120,7 @@ def test_explicit_empty_question_filter() -> None:
 @pytest.mark.parametrize(
     argnames="next_page", argvalues=["?cursor=opaque", "?page=1"]
 )
-def test_question_pagination_requires_progress(next_page: str) -> None:
+def test_question_pagination_requires_progress(*, next_page: str) -> None:
     """Question enumeration requires a supported numeric page link."""
     with pytest.raises(
         expected_exception=ValueError, match="numeric"
@@ -150,7 +150,7 @@ def test_question_pagination_requires_progress(next_page: str) -> None:
         QuestionSortOrder.USED_DESC,
     ],
 )
-def test_question_sort_values(sort: QuestionSortOrder) -> None:
+def test_question_sort_values(*, sort: QuestionSortOrder) -> None:
     """Every question-specific sort value reaches the API unchanged."""
     with respx.mock() as router:
         route = router.get(url=_ORIGIN + "/api/questions/").mock(

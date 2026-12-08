@@ -84,7 +84,7 @@ def _request_validator(
     body.
     """
 
-    def validate_and_respond(request: httpx.Request) -> httpx.Response:
+    def validate_and_respond(request: httpx.Request, /) -> httpx.Response:
         """Validate the request and return the configured response."""
         _validate_request(
             request=request,
