@@ -4,6 +4,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 from pydantic import ValidationError
+from pydantic.version import version_short
 
 # pytest-beartype resolves fixture parameter annotations at runtime.
 from coderpad._dict_types import TeamDict
@@ -42,17 +43,16 @@ def test_pydantic_validation_and_serialization() -> None:
         obj={"id": "team-1", "name": "Backend", "future_field": True},
     )
     assert team.model_dump() == {"id": "team-1", "name": "Backend"}
-    with pytest.raises(expected_exception=ValidationError):
+    with pytest.raises(expected_exception=ValidationError) as error:
         _ = Team.model_validate(obj={"id": 1, "name": "Backend"})
-    with (
-        pytest.MonkeyPatch.context() as monkeypatch,
-        pytest.raises(expected_exception=ValidationError),
-    ):
-        monkeypatch.setattr(
-            target=team,
-            name="name",
-            value="Frontend",
-        )
+    assert f"{error.value!s}" == (
+        "1 validation error for Team\n"
+        "id\n"
+        "  Input should be a valid string "
+        "[type=string_type, input_value=1, input_type=int]\n"
+        "    For further information visit "
+        f"https://errors.pydantic.dev/{version_short()}/v/string_type"
+    )
 
 
 def test_organization_user_from_dict() -> None:

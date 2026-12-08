@@ -62,6 +62,7 @@ dev = [
     "no-defaults==2026.9.1",
     "no-tuple-returns==2026.12.7",
     "openapi-mock==2026.10.9",
+    "patch-linter==1.0.0",
     "prek==0.6.0",
     "pydoclint==0.12.0",
     "pydocstringformatter==1.0.0",
@@ -171,7 +172,7 @@ lint.per-file-ignores."tests/**/*.py" = [
 lint.unfixable = [
     "ERA001",
 ]
-lint.external = [ "NOD" ]
+lint.external = [ "NOD", "PATCH" ]
 lint.flake8-tidy-imports.banned-api."operator.attrgetter".msg = "operator.attrgetter is banned: use a lambda instead."
 lint.flake8-tidy-imports.banned-api."typing.cast".msg = """\
     typing.cast is banned: use explicit type narrowing or a typed variable instead.\

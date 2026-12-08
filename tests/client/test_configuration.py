@@ -166,28 +166,23 @@ def test_proxy_forwarded_to_default_transport() -> None:
     client.close()
 
 
-def test_from_env(*, monkeypatch: pytest.MonkeyPatch) -> None:
-    """From_env loads Interview and Screen keys from the
-    environment.
-    """
-    monkeypatch.setenv(name="CODERPAD_API_KEY", value="env-interview")
-    monkeypatch.setenv(name="CODERPAD_SCREEN_API_KEY", value="env-screen")
-    client = CoderPad.from_env()
-    assert client.pads.headers["Authorization"] == (
-        'Token token="env-interview"'
-    )
-    assert client.screen.headers["API-Key"] == "env-screen"
-    client.close()
+@pytest.mark.usefixtures("coderpad_api_keys_in_env")
+def test_from_env() -> None:
+    """Load Interview and Screen keys from the process environment."""
+    with CoderPad.from_env() as client:
+        assert client.pads.headers["Authorization"] == (
+            'Token token="env-interview"'
+        )
+        assert client.screen.headers["API-Key"] == "env-screen"
 
 
-def test_from_env_requires_api_key(
-    *,
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    """From_env raises when CODERPAD_API_KEY is missing."""
-    monkeypatch.delenv(name="CODERPAD_API_KEY", raising=False)
-    monkeypatch.delenv(name="CODERPAD_SCREEN_API_KEY", raising=False)
-    with pytest.raises(expected_exception=KeyError):
+@pytest.mark.usefixtures("missing_coderpad_api_key")
+def test_from_env_requires_api_key() -> None:
+    """Raise when CODERPAD_API_KEY is missing."""
+    with pytest.raises(
+        expected_exception=KeyError,
+        match=r"\A'CODERPAD_API_KEY'\Z",
+    ):
         _ = CoderPad.from_env()
 
 
