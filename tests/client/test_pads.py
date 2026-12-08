@@ -73,6 +73,7 @@ def test_list_pads_parses_prev_page() -> None:
     argvalues=_INVALID_PAD_RESPONSES,
 )
 def test_list_pads_rejects_invalid_responses(
+    *,
     payload: dict[str, object],
     expected_exception: type[Exception],
 ) -> None:
@@ -102,6 +103,7 @@ def test_list_pads_rejects_invalid_responses(
 
 
 def test_list_pads(
+    *,
     coderpad_client: CoderPad,
 ) -> None:
     """Pads can be listed."""
@@ -110,6 +112,7 @@ def test_list_pads(
 
 
 def test_list_pads_with_sort(
+    *,
     coderpad_client: CoderPad,
 ) -> None:
     """Pads can be listed with a sort parameter."""
@@ -120,6 +123,7 @@ def test_list_pads_with_sort(
 
 
 def test_list_pads_with_page(
+    *,
     coderpad_client: CoderPad,
 ) -> None:
     """Pads can be listed with a page parameter."""
@@ -128,6 +132,7 @@ def test_list_pads_with_page(
 
 
 def test_create_pad(
+    *,
     coderpad_client: CoderPad,
 ) -> None:
     """A pad can be created."""
@@ -139,6 +144,7 @@ def test_create_pad(
 
 
 def test_create_pad_all_params(
+    *,
     coderpad_client: CoderPad,
 ) -> None:
     """A pad can be created with all parameters."""
@@ -152,6 +158,7 @@ def test_create_pad_all_params(
 
 
 def test_create_pad_minimal(
+    *,
     coderpad_client: CoderPad,
 ) -> None:
     """A pad can be created with no parameters."""
@@ -160,6 +167,7 @@ def test_create_pad_minimal(
 
 
 def test_create_pad_with_language_enum(
+    *,
     coderpad_client: CoderPad,
 ) -> None:
     """A pad can be created with a Language enum value."""
@@ -171,6 +179,7 @@ def test_create_pad_with_language_enum(
 
 
 def test_create_pad_from_question(
+    *,
     coderpad_client: CoderPad,
     mock_coderpad_api: respx.MockRouter,
 ) -> None:
@@ -182,6 +191,7 @@ def test_create_pad_from_question(
 
 
 def test_get_pad(
+    *,
     coderpad_client: CoderPad,
 ) -> None:
     """A pad can be retrieved by id."""
@@ -192,6 +202,7 @@ def test_get_pad(
 
 
 def test_update_pad(
+    *,
     coderpad_client: CoderPad,
 ) -> None:
     """A pad can be updated."""
@@ -202,6 +213,7 @@ def test_update_pad(
 
 
 def test_update_pad_no_title(
+    *,
     coderpad_client: CoderPad,
 ) -> None:
     """A pad can be updated without a title."""
@@ -212,6 +224,7 @@ def test_update_pad_no_title(
 
 
 def test_update_pad_all_params(
+    *,
     coderpad_client: CoderPad,
 ) -> None:
     """A pad can be updated with all parameters."""
@@ -227,6 +240,7 @@ def test_update_pad_all_params(
 
 
 def test_get_pad_events(
+    *,
     coderpad_client: CoderPad,
 ) -> None:
     """Pad events can be retrieved."""
@@ -237,6 +251,7 @@ def test_get_pad_events(
 
 
 def test_get_pad_events_with_params(
+    *,
     coderpad_client: CoderPad,
 ) -> None:
     """Pad events can be retrieved with sort and page."""
@@ -249,6 +264,7 @@ def test_get_pad_events_with_params(
 
 
 def test_live_response_variant_rejects_unexpected_url(
+    *,
     live_variant_response: Callable[..., TransportResponse],
 ) -> None:
     """The synthetic response fixture rejects unsupported API URLs."""
@@ -261,6 +277,7 @@ def test_live_response_variant_rejects_unexpected_url(
 
 
 def test_get_pad_environment(
+    *,
     coderpad_client: CoderPad,
 ) -> None:
     """A pad environment can be retrieved."""
@@ -271,6 +288,7 @@ def test_get_pad_environment(
 
 
 def test_live_response_variants(
+    *,
     live_variant_organization_id: int,
     live_variant_response: Callable[..., TransportResponse],
 ) -> None:

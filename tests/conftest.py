@@ -28,6 +28,31 @@ _LIVE_VARIANT_ORGANIZATION_ID = 42
 _AI_ASSIST_CUSTOM_SYSTEM_PROMPT = "Only provide hints."
 
 
+@pytest.fixture(name="coderpad_api_keys_in_env")
+def fixture_coderpad_api_keys_in_env(
+    *, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Set both API keys for one test of process-environment configuration."""
+    # The process environment is the input to from_env().
+    monkeypatch.setenv(  # noqa: PATCH001
+        name="CODERPAD_API_KEY", value="env-interview"
+    )
+    monkeypatch.setenv(  # noqa: PATCH001
+        name="CODERPAD_SCREEN_API_KEY", value="env-screen"
+    )
+
+
+@pytest.fixture(name="missing_coderpad_api_key")
+def fixture_missing_coderpad_api_key(
+    *, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Remove the required API key for one test."""
+    # The process environment is the input to from_env().
+    monkeypatch.delenv(  # noqa: PATCH001
+        name="CODERPAD_API_KEY", raising=False
+    )
+
+
 @pytest.fixture(name="live_variant_organization_id")
 def fixture_live_variant_organization_id() -> int:
     """Organization id used by synthetic live-variant fixtures."""
@@ -140,6 +165,7 @@ def fixture_openapi_spec() -> JSONMapping:
 
 @pytest.fixture(name="mock_coderpad_api")
 def fixture_mock_coderpad_api(
+    *,
     openapi_spec: JSONMapping,
 ) -> Generator[respx.MockRouter]:
     """Provide a respx mock router backed by the OpenAPI spec."""
@@ -157,6 +183,7 @@ def fixture_mock_coderpad_api(
 
 @pytest.fixture(name="coderpad_client")
 def fixture_coderpad_client(
+    *,
     mock_coderpad_api: respx.MockRouter,
 ) -> CoderPad:
     """Provide a CoderPad client configured against the mock API."""
@@ -171,6 +198,7 @@ def fixture_coderpad_client(
 
 @pytest.fixture(name="async_coderpad_client")
 def fixture_async_coderpad_client(
+    *,
     mock_coderpad_api: respx.MockRouter,
 ) -> AsyncCoderPad:
     """Provide an async CoderPad client against the mock API."""

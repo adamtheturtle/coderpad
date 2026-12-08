@@ -10,7 +10,6 @@ from coderpad.transports import (
     AsyncHTTPXTransport,
     TransportResponse,
 )
-from tests._process import run_python
 
 
 def test_default_base_url() -> None:
@@ -30,6 +29,7 @@ def test_custom_base_url() -> None:
 
 @pytest.mark.asyncio
 async def test_custom_transport(
+    *,
     mock_coderpad_api: object,
 ) -> None:
     """A custom transport can be provided."""
@@ -45,6 +45,7 @@ async def test_custom_transport(
 
 @pytest.mark.asyncio
 async def test_mock_api_available(
+    *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """The mock API fixture provides a working mock."""
@@ -177,36 +178,22 @@ async def test_proxy_forwarded_to_default_transport() -> None:
     await client.aclose()
 
 
-def test_from_env() -> None:
+@pytest.mark.asyncio
+@pytest.mark.usefixtures("coderpad_api_keys_in_env")
+async def test_from_env() -> None:
     """Load Interview and Screen keys from the process environment."""
-    run_python(
-        source="""import asyncio
-from coderpad import AsyncCoderPad
-client = AsyncCoderPad.from_env()
-assert client.pads.headers["Authorization"] == 'Token token="env-interview"'
-assert client.screen.headers["API-Key"] == "env-screen"
-asyncio.run(client.aclose())
-""",
-        environment={
-            "CODERPAD_API_KEY": "env-interview",
-            "CODERPAD_SCREEN_API_KEY": "env-screen",
-        },
-    )
+    async with AsyncCoderPad.from_env() as client:
+        assert client.pads.headers["Authorization"] == (
+            'Token token="env-interview"'
+        )
+        assert client.screen.headers["API-Key"] == "env-screen"
 
 
+@pytest.mark.usefixtures("missing_coderpad_api_key")
 def test_from_env_requires_api_key() -> None:
-    """Raise when CODERPAD_API_KEY is missing from the environment."""
-    run_python(
-        source="""import pytest
-from coderpad import AsyncCoderPad
-with pytest.raises(KeyError):
-    AsyncCoderPad.from_env()
-""",
-        environment={
-            "CODERPAD_API_KEY": None,
-            "CODERPAD_SCREEN_API_KEY": None,
-        },
-    )
+    """Raise when CODERPAD_API_KEY is missing."""
+    with pytest.raises(expected_exception=KeyError, match="CODERPAD_API_KEY"):
+        _ = AsyncCoderPad.from_env()
 
 
 @pytest.mark.asyncio

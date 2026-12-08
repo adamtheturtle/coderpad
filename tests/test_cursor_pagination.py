@@ -7,7 +7,7 @@ import respx
 from httpx import Request, Response
 
 from coderpad import AsyncCoderPad, CoderPad, SortOrder
-from coderpad._pagination import next_page_position
+from coderpad._pagination import PagePosition, next_page_position
 
 _ORIGIN = "https://interview.example.com"
 _CURSOR = "opaque+/=token"
@@ -42,7 +42,7 @@ def _pages(*, router: respx.MockRouter) -> list[Request]:
         ]
     )
 
-    def respond(request: Request) -> Response:
+    def respond(request: Request, /) -> Response:
         """Record the typed request and return the next page."""
         requests.append(request)
         return next(responses)
@@ -106,7 +106,7 @@ async def test_async_cursor_enumeration() -> None:
         "/api/pads/",
     ],
 )
-def test_invalid_pagination_link(url: str) -> None:
+def test_invalid_pagination_link(*, url: str) -> None:
     """Other origins and malformed positions fail before any
     request.
     """
@@ -123,7 +123,7 @@ def test_blank_cursor_is_opaque() -> None:
     """A supplied empty cursor is preserved rather than interpreted."""
     assert next_page_position(
         next_page="?cursor=", base_url=_ORIGIN, path="/api/pads/"
-    ) == ("", None)
+    ) == PagePosition(cursor="", page=None)
 
 
 @pytest.mark.asyncio

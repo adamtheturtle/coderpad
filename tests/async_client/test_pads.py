@@ -20,6 +20,7 @@ from coderpad.types import (
 
 @pytest.mark.asyncio
 async def test_list_pads(
+    *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """Pads can be listed."""
@@ -29,6 +30,7 @@ async def test_list_pads(
 
 @pytest.mark.asyncio
 async def test_list_pads_with_sort(
+    *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """Pads can be listed with a sort parameter."""
@@ -40,6 +42,7 @@ async def test_list_pads_with_sort(
 
 @pytest.mark.asyncio
 async def test_list_pads_with_page(
+    *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """Pads can be listed with a page parameter."""
@@ -51,6 +54,7 @@ async def test_list_pads_with_page(
 
 @pytest.mark.asyncio
 async def test_create_pad(
+    *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """A pad can be created."""
@@ -63,6 +67,7 @@ async def test_create_pad(
 
 @pytest.mark.asyncio
 async def test_create_pad_all_params(
+    *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """A pad can be created with all parameters."""
@@ -77,6 +82,7 @@ async def test_create_pad_all_params(
 
 @pytest.mark.asyncio
 async def test_create_pad_minimal(
+    *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """A pad can be created with no parameters."""
@@ -86,6 +92,7 @@ async def test_create_pad_minimal(
 
 @pytest.mark.asyncio
 async def test_create_pad_with_language_enum(
+    *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """A pad can be created with a Language enum value."""
@@ -98,6 +105,7 @@ async def test_create_pad_with_language_enum(
 
 @pytest.mark.asyncio
 async def test_create_pad_from_question(
+    *,
     async_coderpad_client: AsyncCoderPad,
     mock_coderpad_api: respx.MockRouter,
 ) -> None:
@@ -110,6 +118,7 @@ async def test_create_pad_from_question(
 
 @pytest.mark.asyncio
 async def test_get_pad(
+    *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """A pad can be retrieved by id."""
@@ -121,6 +130,7 @@ async def test_get_pad(
 
 @pytest.mark.asyncio
 async def test_update_pad(
+    *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """A pad can be updated."""
@@ -132,6 +142,7 @@ async def test_update_pad(
 
 @pytest.mark.asyncio
 async def test_update_pad_no_title(
+    *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """A pad can be updated without a title."""
@@ -143,6 +154,7 @@ async def test_update_pad_no_title(
 
 @pytest.mark.asyncio
 async def test_update_pad_all_params(
+    *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """A pad can be updated with all parameters."""
@@ -159,6 +171,7 @@ async def test_update_pad_all_params(
 
 @pytest.mark.asyncio
 async def test_get_pad_events(
+    *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """Pad events can be retrieved."""
@@ -170,6 +183,7 @@ async def test_get_pad_events(
 
 @pytest.mark.asyncio
 async def test_get_pad_events_with_params(
+    *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """Pad events can be retrieved with sort and page."""
@@ -183,6 +197,7 @@ async def test_get_pad_events_with_params(
 
 @pytest.mark.asyncio
 async def test_get_pad_environment(
+    *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """A pad environment can be retrieved."""
@@ -194,6 +209,7 @@ async def test_get_pad_environment(
 
 @pytest.mark.asyncio
 async def test_live_response_variants(
+    *,
     live_variant_organization_id: int,
     live_variant_response: Callable[..., TransportResponse],
 ) -> None:

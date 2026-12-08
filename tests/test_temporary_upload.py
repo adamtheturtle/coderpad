@@ -55,7 +55,7 @@ def _assert_upload(*, request: httpx.Request, content: bytes) -> None:
     argvalues=[b"", _ARCHIVE, b"x" * _LIMIT],
     ids=["empty", "binary", "maximum-size"],
 )
-def test_upload(content: bytes) -> None:
+def test_upload(*, content: bytes) -> None:
     """Uploads include the exact limit and never JSON-encode archive bytes."""
     with respx.mock() as router:
         route = router.post(url=_URL).respond(
@@ -79,7 +79,7 @@ def test_upload(content: bytes) -> None:
     argvalues=[b"", _ARCHIVE, b"x" * _LIMIT],
     ids=["empty", "binary", "maximum-size"],
 )
-async def test_async_upload(content: bytes) -> None:
+async def test_async_upload(*, content: bytes) -> None:
     """Async uploads preserve the same size boundary and exact body
     bytes.
     """
@@ -100,7 +100,7 @@ async def test_async_upload(content: bytes) -> None:
         _assert_upload(request=route.calls.last.request, content=content)
 
 
-def test_httpx2_upload(httpx2_mock: respx.Router) -> None:
+def test_httpx2_upload(*, httpx2_mock: respx.Router) -> None:
     """HTTPX2 transports also support raw binary content."""
     route = httpx2_mock.post(url=_URL).respond(
         status_code=200, json={"id": _ID}
@@ -117,7 +117,7 @@ def test_httpx2_upload(httpx2_mock: respx.Router) -> None:
 
 
 @pytest.mark.asyncio
-async def test_async_httpx2_upload(httpx2_mock: respx.Router) -> None:
+async def test_async_httpx2_upload(*, httpx2_mock: respx.Router) -> None:
     """Asynchronous HTTPX2 requests use raw bytes without re-encoding."""
     route = httpx2_mock.post(url=_URL).respond(
         status_code=200, json={"id": _ID}
@@ -169,7 +169,7 @@ async def test_async_oversize_upload() -> None:
 
 
 @pytest.mark.parametrize(argnames="status", argvalues=[400, 403])
-def test_upload_api_errors(status: int) -> None:
+def test_upload_api_errors(*, status: int) -> None:
     """Bad archives and permission failures are never automatically
     retried.
     """
@@ -190,7 +190,7 @@ def test_upload_api_errors(status: int) -> None:
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize(argnames="status", argvalues=[400, 403])
-async def test_async_upload_api_errors(status: int) -> None:
+async def test_async_upload_api_errors(*, status: int) -> None:
     """Async uploads preserve permission and bad-request errors without
     retries.
     """
@@ -226,6 +226,7 @@ def test_upload_invalid_response() -> None:
 
 
 def test_json_only_transport(
+    *,
     screen_transport_stub: ScreenTransportStub,
 ) -> None:
     """A JSON-only custom transport remains usable until a raw upload is

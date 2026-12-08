@@ -10,7 +10,6 @@ from coderpad.transports import (
     HTTPXTransport,
     TransportResponse,
 )
-from tests._process import run_python
 
 
 def test_default_base_url() -> None:
@@ -29,6 +28,7 @@ def test_custom_base_url() -> None:
 
 
 def test_custom_transport(
+    *,
     mock_coderpad_api: object,
 ) -> None:
     """A custom transport can be provided."""
@@ -43,6 +43,7 @@ def test_custom_transport(
 
 
 def test_mock_api_available(
+    *,
     coderpad_client: CoderPad,
 ) -> None:
     """The mock API fixture provides a working mock router."""
@@ -165,35 +166,21 @@ def test_proxy_forwarded_to_default_transport() -> None:
     client.close()
 
 
+@pytest.mark.usefixtures("coderpad_api_keys_in_env")
 def test_from_env() -> None:
     """Load Interview and Screen keys from the process environment."""
-    run_python(
-        source="""from coderpad import CoderPad
-client = CoderPad.from_env()
-assert client.pads.headers["Authorization"] == 'Token token="env-interview"'
-assert client.screen.headers["API-Key"] == "env-screen"
-client.close()
-""",
-        environment={
-            "CODERPAD_API_KEY": "env-interview",
-            "CODERPAD_SCREEN_API_KEY": "env-screen",
-        },
-    )
+    with CoderPad.from_env() as client:
+        assert client.pads.headers["Authorization"] == (
+            'Token token="env-interview"'
+        )
+        assert client.screen.headers["API-Key"] == "env-screen"
 
 
+@pytest.mark.usefixtures("missing_coderpad_api_key")
 def test_from_env_requires_api_key() -> None:
-    """Raise when CODERPAD_API_KEY is missing from the environment."""
-    run_python(
-        source="""import pytest
-from coderpad import CoderPad
-with pytest.raises(KeyError):
-    CoderPad.from_env()
-""",
-        environment={
-            "CODERPAD_API_KEY": None,
-            "CODERPAD_SCREEN_API_KEY": None,
-        },
-    )
+    """Raise when CODERPAD_API_KEY is missing."""
+    with pytest.raises(expected_exception=KeyError, match="CODERPAD_API_KEY"):
+        _ = CoderPad.from_env()
 
 
 def test_screen_lazy_requires_api_key() -> None:
