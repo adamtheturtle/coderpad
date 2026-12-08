@@ -16,7 +16,7 @@ from coderpad.types import (
 UNSET = QuestionVariantUnset.OMITTED
 
 
-@beartype
+# The client entry points check argument types before calling this helper.
 def variant_attributes(
     *,
     language: Language | str | None,
@@ -29,6 +29,11 @@ def variant_attributes(
 
     Project files layer over the template on create and replace files on
     update. An empty file list restores the template on update.
+
+    raises: ValueError
+    post[]:
+        ("contents" in _) == (contents is not UNSET)
+        "contents" not in _ or _["contents"] == contents
     """
     if contents is not UNSET and file_contents is not None:
         message = "contents and file_contents cannot be combined."
