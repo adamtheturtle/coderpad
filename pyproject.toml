@@ -657,6 +657,15 @@ per_file_enforcement."tests/**" = "all"
 root_package = "coderpad"
 
 [[tool.importlinter.contracts]]
+id = "independent-clients"
+name = "Synchronous and asynchronous clients stay independent"
+type = "independence"
+modules = [
+    "coderpad.client",
+    "coderpad.async_client",
+]
+
+[[tool.importlinter.contracts]]
 id = "sync-without-async"
 name = "Synchronous clients and Screen namespaces stay independent of async clients"
 type = "forbidden"
