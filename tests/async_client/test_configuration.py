@@ -192,7 +192,10 @@ async def test_from_env() -> None:
 @pytest.mark.usefixtures("missing_coderpad_api_key")
 def test_from_env_requires_api_key() -> None:
     """Raise when CODERPAD_API_KEY is missing."""
-    with pytest.raises(expected_exception=KeyError, match="CODERPAD_API_KEY"):
+    with pytest.raises(
+        expected_exception=KeyError,
+        match=r"\A'CODERPAD_API_KEY'\Z",
+    ):
         _ = AsyncCoderPad.from_env()
 
 
