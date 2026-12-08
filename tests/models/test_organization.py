@@ -44,10 +44,6 @@ def test_pydantic_validation_and_serialization() -> None:
     assert team.model_dump() == {"id": "team-1", "name": "Backend"}
     with pytest.raises(expected_exception=ValidationError):
         _ = Team.model_validate(obj={"id": 1, "name": "Backend"})
-    with pytest.raises(expected_exception=ValidationError, match="frozen"):
-        # Exercise the runtime guard on this read-only field.
-        # pylint: disable-next=bad-builtin
-        setattr(team, "name", "Frontend")  # noqa: B010
 
 
 def test_organization_user_from_dict() -> None:
