@@ -17,17 +17,7 @@ Initialize the dependency before running tests:
 CI resolves the submodule during checkout.
 Tests and documentation examples read the local file without downloading it, while installed SDK operations run independently of the specification.
 
-The original specification was created from the CoderPad API at ``https://app.coderpad.io``.
-
-The spec was exported using Postman's export to OpenAPI feature.
-
-The exported spec required manual corrections.
-Postman's export grouped the ``PUT`` (modify pad) operation under the ``/api/pads/`` collection path instead of ``/api/pads/{id}``.
-This was because the Postman collection used a literal URL rather than a ``:id`` path variable.
-The spec has been corrected to place the ``PUT`` operation under ``/api/pads/{id}``.
-
-The shared spec also includes the question variant endpoints, which are absent from the Postman export.
-These additions describe JSON requests, starter files, and response fields that accept null values in the live API.
+The shared specification includes community-maintained details for question variants, including their JSON requests, starter files, and response fields that accept null values.
 Project variants return ``language: null`` and identify their environment using project template metadata.
 
 Updating the specification pin
@@ -51,20 +41,20 @@ Do not maintain a separate root ``openapi.json`` here.
 Preparing an upstream refresh
 -----------------------------
 
-CoderPad does not publish a stable OpenAPI download URL.
 To prepare a proposed shared specification refresh:
 
-#. Export the Interview API collection from Postman as OpenAPI JSON.
-#. Run the maintainer script against that export:
+#. Download CoderPad's published Interview OpenAPI document and format it for review:
 
    .. code-block:: console
 
-      $ python scripts/sync_openapi.py /path/to/postman-export.json --target /tmp/normalized-openapi.json
+      $ curl --fail --silent --show-error --location https://app.coderpad.io/api/openapi.json --output /tmp/coderpad-interview-openapi.json
+      $ python scripts/sync_openapi.py /tmp/coderpad-interview-openapi.json --target /tmp/normalized-openapi.json
 
-   The script requires an explicit output path and applies the known Postman path correction above.
-   It does not change the specification pin.
+   The script requires an explicit output path.
+   CoderPad includes ``/api`` in the server URL, while the shared specification includes it in the paths.
+   Account for that difference when comparing operations.
 #. Compare the output with the shared specification and propose the reviewed changes in ``coderpad-openapi``.
-   Retain the manually maintained question variant paths and component schema definitions that the export lacks.
+   Retain community-maintained contract details that the published document does not cover.
 #. After the shared changes merge, update the pin here and keep the empirically observed response fields below and synthetic fixtures in sync.
 
 Empirically observed response fields

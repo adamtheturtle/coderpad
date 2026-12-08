@@ -104,7 +104,7 @@ def test_httpx2_configuration_types() -> None:
         assert transport.timeout is timeout
 
 
-def test_real_httpx2_request(httpx2_mock: respx.Router) -> None:
+def test_real_httpx2_request(*, httpx2_mock: respx.Router) -> None:
     """The transport makes a request through an HTTPX2 client."""
     _ = httpx2_mock.post(url="https://api.example/items").respond(
         status_code=HTTPStatus.CREATED,
@@ -133,7 +133,7 @@ def test_real_httpx2_request(httpx2_mock: respx.Router) -> None:
     )
 
 
-def test_httpx2_exception_family(httpx2_mock: respx.Router) -> None:
+def test_httpx2_exception_family(*, httpx2_mock: respx.Router) -> None:
     """HTTPX2 transport exceptions propagate without conversion."""
     error = httpx2.ConnectError(message="HTTPX2 failed")
     _ = httpx2_mock.get(url="https://api.example/failure").mock(

@@ -53,20 +53,24 @@ dev = [
     "doc8-inline-markup==2026.11.18.3",
     "doccmd==2026.9.16.1",
     "furo==2025.12.19",
+    "import-linter==2.17",
     "interrogate==1.7.0",
     "mypy==2.4.1",
     "mypy-pytest-parametrize==2026.10.5.1",
     "mypy-strict-kwargs==2026.10.19",
     "myst-parser==5.2.0",
     "no-defaults==2026.9.1",
+    "no-tuple-returns==2026.12.7",
     "openapi-mock==2026.10.9",
-    "prek==0.5.12",
+    "patch-linter==1.0.0",
+    "prek==0.6.0",
+    "pydoclint==0.12.0",
     "pydocstringformatter==1.0.0",
     "pydocstyle==6.3",
     "pygments==2.21.0",
     "pylint[spelling]==4.1.5",
     "pylint-per-file-ignores==4.0.0",
-    "pyproject-fmt==2.31.3",
+    "pyproject-fmt==2.31.4",
     "pyprojroot==0.3.0",
     "pyrefly==1.4.1",
     "pyright==1.1.414",
@@ -94,16 +98,17 @@ dev = [
     # ``sphinxcontrib-towncrier`` renders unreleased news fragments
     # as Markdown in docs/source/unreleased.md during Sphinx builds.
     "sphinxcontrib-towncrier==0.5.0a0",
-    "strict-kwargs==2026.11.14",
+    "strict-kwargs==2026.12.7.post4",
     "sybil==10.2.0",
     "towncrier==26.9.0",
-    "ty==0.0.115",
+    "ty==1.2.0",
     "vale==3.29.0.0",
     "vulture==2.16",
     "yamlfix==1.19.1",
     "zizmor==1.33.1",
 ]
 crosshair = [ "crosshair-tool==0.0.115" ]
+format-dedent = [ "format-dedent==0.2.0" ]
 release = [ "check-wheel-contents==0.6.3", "towncrier==26.9.0" ]
 
 [tool.setuptools]
@@ -122,6 +127,11 @@ zip-safe = false
 #
 # Code to match this is in ``conf.py``.
 version_scheme = "post-release"
+
+[tool.uv]
+# Remove this source override when the fix ships on PyPI.
+# https://github.com/15r10nk/format-dedent/issues/6
+sources.format-dedent = { git = "https://github.com/adamtheturtle/format-dedent.git", rev = "3cb0f30cf028725f32b8dcd11151e69f997f108e" }
 
 [tool.ruff]
 line-length = 79
@@ -287,6 +297,17 @@ SPELLING.spelling-private-dict-file = "spelling_private_dict.txt"
 # --spelling-private-dict-file option instead of raising a message.
 SPELLING.spelling-store-unknown-words = "no"
 
+[tool.pydoclint]
+allow-init-docstring = true
+arg-type-hints-in-docstring = false
+check-class-attributes = false
+check-return-types = false
+check-style-mismatch = true
+check-yield-types = false
+include-stub-files = true
+skip-checking-raises = true
+style = "google"
+
 [tool.interrogate]
 fail-under = 100
 verbose = 2
@@ -374,6 +395,7 @@ ignore_names = [
     "copy_paste_blocked",
     "copybutton_exclude",
     "correct_choice_indexes",
+    "coverage_modules",
     "CPP",
     "criteria",
     "CSHARP",
@@ -631,3 +653,41 @@ whitelines = 1
 [tool.no_defaults]
 private_only = true
 per_file_enforcement."tests/**" = "all"
+
+[tool.importlinter]
+root_package = "coderpad"
+
+[[tool.importlinter.contracts]]
+id = "independent-clients"
+name = "Synchronous and asynchronous clients stay independent"
+type = "independence"
+modules = [
+    "coderpad.client",
+    "coderpad.async_client",
+]
+
+[[tool.importlinter.contracts]]
+id = "sync-without-async"
+name = "Synchronous clients and Screen namespaces stay independent of async clients"
+type = "forbidden"
+source_modules = [
+    "coderpad.client",
+    "coderpad.screen",
+]
+forbidden_modules = [
+    "coderpad.async_client",
+    "coderpad.async_screen",
+]
+
+[tool.strict_kwargs]
+select = [ "ALL" ]
+# Local stubs mirror third-party signatures.
+extend_exclude = [ "/typings/" ]
+force_exclude = true
+
+[tool.fixit]
+disable = [ "fixit.rules" ]
+enable = [
+    "fixit.rules:NoNamedTuple",
+    "fixit.rules.extra:ExplicitFrozenDataclass",
+]

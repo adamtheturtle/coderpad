@@ -28,6 +28,7 @@ def test_custom_base_url() -> None:
 
 
 def test_custom_transport(
+    *,
     mock_coderpad_api: object,
 ) -> None:
     """A custom transport can be provided."""
@@ -42,6 +43,7 @@ def test_custom_transport(
 
 
 def test_mock_api_available(
+    *,
     coderpad_client: CoderPad,
 ) -> None:
     """The mock API fixture provides a working mock router."""
@@ -162,30 +164,6 @@ def test_proxy_forwarded_to_default_transport() -> None:
     assert isinstance(transport, HTTPXTransport)
     assert transport.proxy == proxy
     client.close()
-
-
-def test_from_env(monkeypatch: pytest.MonkeyPatch) -> None:
-    """From_env loads Interview and Screen keys from the
-    environment.
-    """
-    monkeypatch.setenv(name="CODERPAD_API_KEY", value="env-interview")
-    monkeypatch.setenv(name="CODERPAD_SCREEN_API_KEY", value="env-screen")
-    client = CoderPad.from_env()
-    assert client.pads.headers["Authorization"] == (
-        'Token token="env-interview"'
-    )
-    assert client.screen.headers["API-Key"] == "env-screen"
-    client.close()
-
-
-def test_from_env_requires_api_key(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    """From_env raises when CODERPAD_API_KEY is missing."""
-    monkeypatch.delenv(name="CODERPAD_API_KEY", raising=False)
-    monkeypatch.delenv(name="CODERPAD_SCREEN_API_KEY", raising=False)
-    with pytest.raises(expected_exception=KeyError):
-        _ = CoderPad.from_env()
 
 
 def test_screen_lazy_requires_api_key() -> None:

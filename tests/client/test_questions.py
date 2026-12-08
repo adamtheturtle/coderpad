@@ -17,6 +17,7 @@ from coderpad.types import (
 
 
 def test_list_questions(
+    *,
     coderpad_client: CoderPad,
 ) -> None:
     """Questions can be listed."""
@@ -26,6 +27,7 @@ def test_list_questions(
 
 
 def test_list_questions_with_params(
+    *,
     coderpad_client: CoderPad,
 ) -> None:
     """Questions can be listed with sort and page."""
@@ -37,6 +39,7 @@ def test_list_questions_with_params(
 
 
 def test_create_question(
+    *,
     coderpad_client: CoderPad,
 ) -> None:
     """A question can be created."""
@@ -49,6 +52,7 @@ def test_create_question(
 
 
 def test_create_question_all_params(
+    *,
     coderpad_client: CoderPad,
 ) -> None:
     """A question can be created with all parameters."""
@@ -72,6 +76,7 @@ def test_create_question_all_params(
 
 
 def test_create_question_with_language_enum(
+    *,
     coderpad_client: CoderPad,
 ) -> None:
     """A question can be created with a Language enum."""
@@ -83,6 +88,7 @@ def test_create_question_with_language_enum(
 
 
 def test_create_question_with_file_contents(
+    *,
     coderpad_client: CoderPad,
 ) -> None:
     """A question can be created with file contents."""
@@ -104,6 +110,7 @@ def test_create_question_with_file_contents(
 
 
 def test_create_question_with_zip_file(
+    *,
     coderpad_client: CoderPad,
     tmp_path: Path,
 ) -> None:
@@ -119,6 +126,7 @@ def test_create_question_with_zip_file(
 
 
 def test_create_question_candidate_instructions_body(
+    *,
     coderpad_client: CoderPad,
     mock_coderpad_api: respx.MockRouter,
 ) -> None:
@@ -154,6 +162,7 @@ def test_create_question_candidate_instructions_body(
 
 
 def test_create_question_rejects_multiple_content_sources(
+    *,
     coderpad_client: CoderPad,
     tmp_path: Path,
 ) -> None:
@@ -182,6 +191,7 @@ def test_create_question_rejects_multiple_content_sources(
 
 
 def test_get_question(
+    *,
     coderpad_client: CoderPad,
 ) -> None:
     """A question can be retrieved by id."""
@@ -193,6 +203,7 @@ def test_get_question(
 
 
 def test_update_question(
+    *,
     coderpad_client: CoderPad,
 ) -> None:
     """A question can be updated."""
@@ -203,6 +214,7 @@ def test_update_question(
 
 
 def test_update_question_no_title(
+    *,
     coderpad_client: CoderPad,
 ) -> None:
     """A question can be updated without a title."""
@@ -213,6 +225,7 @@ def test_update_question_no_title(
 
 
 def test_update_question_all_params(
+    *,
     coderpad_client: CoderPad,
 ) -> None:
     """A question can be updated with all parameters."""
@@ -236,6 +249,7 @@ def test_update_question_all_params(
 
 
 def test_update_question_with_file_contents(
+    *,
     coderpad_client: CoderPad,
 ) -> None:
     """A question can be updated with file contents."""
@@ -251,6 +265,7 @@ def test_update_question_with_file_contents(
 
 
 def test_update_question_with_zip_file(
+    *,
     coderpad_client: CoderPad,
     tmp_path: Path,
 ) -> None:
@@ -264,6 +279,7 @@ def test_update_question_with_zip_file(
 
 
 def test_update_question_candidate_instructions_body(
+    *,
     coderpad_client: CoderPad,
     mock_coderpad_api: respx.MockRouter,
 ) -> None:
@@ -294,6 +310,7 @@ def test_update_question_candidate_instructions_body(
 
 
 def test_update_question_ai_assist_system_prompt_body(
+    *,
     coderpad_client: CoderPad,
     mock_coderpad_api: respx.MockRouter,
 ) -> None:
@@ -310,6 +327,7 @@ def test_update_question_ai_assist_system_prompt_body(
 
 
 def test_update_question_rejects_multiple_content_sources(
+    *,
     coderpad_client: CoderPad,
     tmp_path: Path,
 ) -> None:
@@ -325,6 +343,7 @@ def test_update_question_rejects_multiple_content_sources(
 
 
 def test_delete_question(
+    *,
     coderpad_client: CoderPad,
 ) -> None:
     """A question can be deleted."""
@@ -335,9 +354,9 @@ def test_delete_question(
 
 @pytest.mark.parametrize(argnames="shared", argvalues=[None, False, True])
 def test_question_sharing_and_database(
+    *,
     coderpad_client: CoderPad,
     mock_coderpad_api: respx.MockRouter,
-    *,
     shared: bool | None,
 ) -> None:
     """Question writes preserve optional sharing and database
@@ -375,6 +394,7 @@ def test_question_sharing_and_database(
 
 
 def test_project_question_file_overlays(
+    *,
     coderpad_client: CoderPad,
     mock_coderpad_api: respx.MockRouter,
 ) -> None:

@@ -18,6 +18,7 @@ from coderpad.types import (
 
 @pytest.mark.asyncio
 async def test_get_quota(
+    *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """Quota information can be retrieved."""
@@ -27,6 +28,7 @@ async def test_get_quota(
 
 @pytest.mark.asyncio
 async def test_get_organization(
+    *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """Organization information can be retrieved."""
@@ -36,6 +38,7 @@ async def test_get_organization(
 
 @pytest.mark.asyncio
 async def test_get_organization_stats(
+    *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """Organization stats can be retrieved."""
@@ -45,6 +48,7 @@ async def test_get_organization_stats(
 
 @pytest.mark.asyncio
 async def test_get_organization_stats_with_params(
+    *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """Organization stats can be filtered by time."""
@@ -57,6 +61,7 @@ async def test_get_organization_stats_with_params(
 
 @pytest.mark.asyncio
 async def test_list_organization_pads(
+    *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """Organization pads can be listed."""
@@ -66,6 +71,7 @@ async def test_list_organization_pads(
 
 @pytest.mark.asyncio
 async def test_list_organization_pads_with_params(
+    *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """Organization pads can be listed with optional arguments."""
@@ -78,6 +84,7 @@ async def test_list_organization_pads_with_params(
 
 @pytest.mark.asyncio
 async def test_list_organization_questions(
+    *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """Organization questions can be listed."""
@@ -88,6 +95,7 @@ async def test_list_organization_questions(
 
 @pytest.mark.asyncio
 async def test_list_org_questions_with_params(
+    *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """Organization questions can be listed with optional
@@ -102,6 +110,7 @@ async def test_list_org_questions_with_params(
 
 @pytest.mark.asyncio
 async def test_list_organization_users(
+    *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """Organization users can be listed and decoded."""
@@ -112,6 +121,7 @@ async def test_list_organization_users(
 
 @pytest.mark.asyncio
 async def test_list_organization_users_with_email(
+    *,
     async_coderpad_client: AsyncCoderPad,
     mock_coderpad_api: respx.MockRouter,
 ) -> None:

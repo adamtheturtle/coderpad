@@ -1,8 +1,17 @@
 """Validate API pagination links without forwarding credentials."""
 
+from dataclasses import dataclass
 from urllib.parse import parse_qs, urljoin, urlsplit
 
 from beartype import beartype
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class PagePosition:
+    """The cursor or numeric position of the next page."""
+
+    cursor: str | None
+    page: int | None
 
 
 @beartype
@@ -11,7 +20,7 @@ def next_page_position(
     next_page: str,
     base_url: str,
     path: str,
-) -> tuple[str | None, int | None]:
+) -> PagePosition:
     """Extract an opaque cursor or legacy page from the same API
     endpoint.
     """
@@ -27,7 +36,7 @@ def next_page_position(
     query = parse_qs(qs=target.query, keep_blank_values=True)
     cursor = query.get("cursor")
     if cursor is not None and len(cursor) == 1:
-        return cursor[0], None
+        return PagePosition(cursor=cursor[0], page=None)
     page = query.get("page")
     if (
         cursor is None
@@ -36,7 +45,7 @@ def next_page_position(
         and page[0].isdecimal()
         and int(page[0]) > 0
     ):
-        return None, int(page[0])
+        return PagePosition(cursor=None, page=int(page[0]))
     message = "Pagination link must contain one cursor or positive page."
     raise ValueError(message)
 
@@ -50,9 +59,9 @@ def next_page_number(
     after_page: int,
 ) -> int:
     """Follow a numeric link on endpoints without cursor pagination."""
-    _, page = next_page_position(
+    page = next_page_position(
         next_page=next_page, base_url=base_url, path=path
-    )
+    ).page
     if page is None or page <= after_page:
         message = (
             "This endpoint requires an advancing numeric pagination link."
