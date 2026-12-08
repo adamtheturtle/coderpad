@@ -29,6 +29,7 @@ def test_custom_base_url() -> None:
 
 @pytest.mark.asyncio
 async def test_custom_transport(
+    *,
     mock_coderpad_api: object,
 ) -> None:
     """A custom transport can be provided."""
@@ -44,6 +45,7 @@ async def test_custom_transport(
 
 @pytest.mark.asyncio
 async def test_mock_api_available(
+    *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """The mock API fixture provides a working mock."""
@@ -177,7 +179,7 @@ async def test_proxy_forwarded_to_default_transport() -> None:
 
 
 @pytest.mark.asyncio
-async def test_from_env(monkeypatch: pytest.MonkeyPatch) -> None:
+async def test_from_env(*, monkeypatch: pytest.MonkeyPatch) -> None:
     """From_env loads Interview and Screen keys from the
     environment.
     """
@@ -193,6 +195,7 @@ async def test_from_env(monkeypatch: pytest.MonkeyPatch) -> None:
 
 @pytest.mark.asyncio
 async def test_from_env_requires_api_key(
+    *,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """From_env raises when CODERPAD_API_KEY is missing."""

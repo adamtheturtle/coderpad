@@ -42,7 +42,7 @@ def _pages(*, router: respx.MockRouter) -> list[Request]:
         ]
     )
 
-    def respond(request: Request) -> Response:
+    def respond(request: Request, /) -> Response:
         """Record the typed request and return the next page."""
         requests.append(request)
         return next(responses)
@@ -106,7 +106,7 @@ async def test_async_cursor_enumeration() -> None:
         "/api/pads/",
     ],
 )
-def test_invalid_pagination_link(url: str) -> None:
+def test_invalid_pagination_link(*, url: str) -> None:
     """Other origins and malformed positions fail before any
     request.
     """

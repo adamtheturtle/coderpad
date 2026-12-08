@@ -126,7 +126,7 @@ def _assert_insights(*, result: ScreenQuestionInsights) -> None:
     argnames="question_id", argvalues=[_ID, UUID(hex=_ID)]
 )
 @pytest.mark.parametrize(argnames="language", argvalues=[None, "C++ & Python"])
-def test_insights(question_id: str | UUID, language: str | None) -> None:
+def test_insights(*, question_id: str | UUID, language: str | None) -> None:
     """Exact language filters and Screen credentials reach the insights
     route.
     """
@@ -155,7 +155,7 @@ def test_insights(question_id: str | UUID, language: str | None) -> None:
 )
 @pytest.mark.parametrize(argnames="language", argvalues=[None, "C++ & Python"])
 async def test_async_insights(
-    question_id: str | UUID, language: str | None
+    *, question_id: str | UUID, language: str | None
 ) -> None:
     """Asynchronous insight requests preserve the same typed data and
     query.
@@ -191,7 +191,7 @@ async def test_async_insights(
         {"usage": {"view_count": 0}},
     ],
 )
-def test_partial_insights(payload: dict[str, JsonValue]) -> None:
+def test_partial_insights(*, payload: dict[str, JsonValue]) -> None:
     """Omitted metrics, zero counts, and explicit empty lists survive
     decoding.
     """
@@ -217,7 +217,9 @@ def test_partial_insights(payload: dict[str, JsonValue]) -> None:
         {"usage": {"view_count": 0}},
     ],
 )
-async def test_async_partial_insights(payload: dict[str, JsonValue]) -> None:
+async def test_async_partial_insights(
+    *, payload: dict[str, JsonValue]
+) -> None:
     """Async partial insight responses preserve absence and explicit
     emptiness.
     """
@@ -231,7 +233,7 @@ async def test_async_partial_insights(payload: dict[str, JsonValue]) -> None:
 
 
 @pytest.mark.parametrize(argnames="status", argvalues=[400, 404])
-def test_insight_errors(status: int) -> None:
+def test_insight_errors(*, status: int) -> None:
     """Invalid languages and unavailable questions retain API error
     statuses.
     """
@@ -252,7 +254,7 @@ def test_insight_errors(status: int) -> None:
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize(argnames="status", argvalues=[400, 404])
-async def test_async_insight_errors(status: int) -> None:
+async def test_async_insight_errors(*, status: int) -> None:
     """Async HTTP errors use the same exception contract without
     retries.
     """

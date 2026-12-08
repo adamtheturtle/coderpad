@@ -15,6 +15,7 @@ _PROJECT_TEMPLATE_ID = 12
     argvalues=[QuestionVariant, QuestionVariantFileContent],
 )
 def test_response_schema_matches_model(
+    *,
     openapi_spec: JSONMapping,
     model: type[QuestionVariant] | type[QuestionVariantFileContent],
 ) -> None:
@@ -30,7 +31,7 @@ def test_response_schema_matches_model(
     assert schemas[model.__name__] == expected
 
 
-def test_project_variant_from_spec(coderpad_client: CoderPad) -> None:
+def test_project_variant_from_spec(*, coderpad_client: CoderPad) -> None:
     """The synchronous client parses project examples served by the
     spec.
     """
@@ -51,6 +52,7 @@ def test_project_variant_from_spec(coderpad_client: CoderPad) -> None:
 
 @pytest.mark.asyncio
 async def test_async_project_variant_from_spec(
+    *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """The asynchronous client parses project examples served by the

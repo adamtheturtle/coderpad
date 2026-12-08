@@ -97,7 +97,7 @@ def _assert_conversations(*, result: list[ScreenAIConversation]) -> None:
 @pytest.mark.parametrize(
     argnames="question_id", argvalues=[_QUESTION_ID, UUID(hex=_QUESTION_ID)]
 )
-def test_conversations(question_id: str | UUID) -> None:
+def test_conversations(*, question_id: str | UUID) -> None:
     """Synchronous requests use only the independent Screen key."""
     with respx.mock() as router:
         route = router.get(url=_URL).respond(status_code=200, json=_RESPONSE)
@@ -120,7 +120,7 @@ def test_conversations(question_id: str | UUID) -> None:
 @pytest.mark.parametrize(
     argnames="question_id", argvalues=[_QUESTION_ID, UUID(hex=_QUESTION_ID)]
 )
-async def test_async_conversations(question_id: str | UUID) -> None:
+async def test_async_conversations(*, question_id: str | UUID) -> None:
     """Asynchronous requests retain the same fields and credentials."""
     with respx.mock() as router:
         route = router.get(url=_URL).respond(status_code=200, json=_RESPONSE)
@@ -142,7 +142,7 @@ async def test_async_conversations(question_id: str | UUID) -> None:
 @pytest.mark.parametrize(
     argnames="payload", argvalues=[{}, {"conversations": []}]
 )
-def test_empty_conversations(payload: dict[str, JsonValue]) -> None:
+def test_empty_conversations(*, payload: dict[str, JsonValue]) -> None:
     """Missing and empty collections produce empty ordered lists."""
     with respx.mock() as router:
         _ = router.get(url=_URL).respond(status_code=200, json=payload)
@@ -166,6 +166,7 @@ def test_empty_conversations(payload: dict[str, JsonValue]) -> None:
     argnames="payload", argvalues=[{}, {"conversations": []}]
 )
 async def test_async_empty_conversations(
+    *,
     payload: dict[str, JsonValue],
 ) -> None:
     """Asynchronous empty collections have the same behavior."""
@@ -183,7 +184,7 @@ async def test_async_empty_conversations(
 
 
 @pytest.mark.parametrize(argnames="status", argvalues=[404, 409])
-def test_conversation_errors(status: int) -> None:
+def test_conversation_errors(*, status: int) -> None:
     """Missing projects and unfinished tests use the public API errors."""
     with respx.mock() as router:
         route = router.get(url=_URL).respond(
@@ -204,7 +205,7 @@ def test_conversation_errors(status: int) -> None:
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize(argnames="status", argvalues=[404, 409])
-async def test_async_conversation_errors(status: int) -> None:
+async def test_async_conversation_errors(*, status: int) -> None:
     """Asynchronous API errors have the same status and no retry."""
     with respx.mock() as router:
         route = router.get(url=_URL).respond(
@@ -250,7 +251,9 @@ def test_invalid_conversation_role() -> None:
     argnames=("test_id", "question_id"),
     argvalues=[(0, _QUESTION_ID), (11, "invalid/path")],
 )
-def test_invalid_conversation_identity(test_id: int, question_id: str) -> None:
+def test_invalid_conversation_identity(
+    *, test_id: int, question_id: str
+) -> None:
     """Malformed resource identities fail before sending credentials."""
     with (
         respx.mock() as router,

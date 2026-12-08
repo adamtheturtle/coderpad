@@ -38,7 +38,7 @@ def _assert_request(*, request: httpx.Request) -> None:
 
 
 @pytest.mark.parametrize(argnames="question_id", argvalues=_QUESTION_IDS)
-def test_archive(question_id: str | UUID) -> None:
+def test_archive(*, question_id: str | UUID) -> None:
     """Return unchanged bytes through the configured timeout."""
     with respx.mock() as router:
         route = router.get(url=_URL).respond(
@@ -60,7 +60,7 @@ def test_archive(question_id: str | UUID) -> None:
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize(argnames="question_id", argvalues=_QUESTION_IDS)
-async def test_async_archive(question_id: str | UUID) -> None:
+async def test_async_archive(*, question_id: str | UUID) -> None:
     """Asynchronous downloads have identical bytes, paths, and
     timeouts.
     """
@@ -83,7 +83,7 @@ async def test_async_archive(question_id: str | UUID) -> None:
 
 
 @pytest.mark.parametrize(argnames="status", argvalues=[400, 404])
-def test_archive_api_errors(status: int) -> None:
+def test_archive_api_errors(*, status: int) -> None:
     """JSON errors retain the public exception contract rather than
     bytes.
     """
@@ -108,7 +108,7 @@ def test_archive_api_errors(status: int) -> None:
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize(argnames="status", argvalues=[400, 404])
-async def test_async_archive_api_errors(status: int) -> None:
+async def test_async_archive_api_errors(*, status: int) -> None:
     """Asynchronous HTTP errors use the same public exception contract."""
     with respx.mock() as router:
         route = router.get(url=_URL).respond(
@@ -131,7 +131,7 @@ async def test_async_archive_api_errors(status: int) -> None:
     argnames=("test_id", "question_id"),
     argvalues=[(0, _QUESTION_ID), (11, "invalid/path")],
 )
-def test_archive_invalid_identity(test_id: int, question_id: str) -> None:
+def test_archive_invalid_identity(*, test_id: int, question_id: str) -> None:
     """Malformed identities fail before any network request."""
     with (
         respx.mock() as router,
@@ -154,7 +154,7 @@ def test_archive_invalid_identity(test_id: int, question_id: str) -> None:
     argvalues=[(0, _QUESTION_ID), (11, "invalid/path")],
 )
 async def test_async_archive_invalid_identity(
-    test_id: int, question_id: str
+    *, test_id: int, question_id: str
 ) -> None:
     """Asynchronous invalid identities also fail before networking."""
     with respx.mock() as router:
@@ -194,11 +194,11 @@ def test_archive_timeout() -> None:
 @pytest.mark.parametrize(
     argnames="failure", argvalues=["timeout", "cancellation"]
 )
-async def test_async_archive_transport_errors(failure: str) -> None:
+async def test_async_archive_transport_errors(*, failure: str) -> None:
     """Timeouts and task cancellation propagate without retries."""
     attempts: list[str] = []
 
-    async def interrupt(request: httpx.Request) -> NoReturn:
+    async def interrupt(request: httpx.Request, /) -> NoReturn:
         """Interrupt the real HTTP transport during archive generation."""
         attempts.append(str(object=request.url))
         if failure == "timeout":

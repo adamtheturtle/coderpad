@@ -28,6 +28,7 @@ def test_custom_base_url() -> None:
 
 
 def test_custom_transport(
+    *,
     mock_coderpad_api: object,
 ) -> None:
     """A custom transport can be provided."""
@@ -42,6 +43,7 @@ def test_custom_transport(
 
 
 def test_mock_api_available(
+    *,
     coderpad_client: CoderPad,
 ) -> None:
     """The mock API fixture provides a working mock router."""
@@ -164,7 +166,7 @@ def test_proxy_forwarded_to_default_transport() -> None:
     client.close()
 
 
-def test_from_env(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_from_env(*, monkeypatch: pytest.MonkeyPatch) -> None:
     """From_env loads Interview and Screen keys from the
     environment.
     """
@@ -179,6 +181,7 @@ def test_from_env(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def test_from_env_requires_api_key(
+    *,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """From_env raises when CODERPAD_API_KEY is missing."""

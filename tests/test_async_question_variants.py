@@ -199,7 +199,7 @@ async def test_file_payload(
 
 @pytest.mark.parametrize(argnames="contents", argvalues=["", None])
 @pytest.mark.asyncio
-async def test_conflicting_sources(contents: str | None) -> None:
+async def test_conflicting_sources(*, contents: str | None) -> None:
     """Explicit contents conflict with files even when blank or null."""
     async with AsyncCoderPad(api_key="key") as client:
         with pytest.raises(

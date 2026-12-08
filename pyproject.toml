@@ -670,7 +670,7 @@ forbidden_modules = [
 
 [tool.strict_kwargs]
 select = [ "ALL" ]
-definition_paths = [ "src" ]
+definition_paths = [ "conftest.py", "docs", "scripts", "src", "tests" ]
 
 [tool.fixit]
 disable = [ "fixit.rules" ]

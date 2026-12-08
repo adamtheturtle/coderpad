@@ -90,7 +90,7 @@ async def test_campaign_definition() -> None:
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize(argnames="status", argvalues=[401, 404])
-async def test_campaign_errors(status: int) -> None:
+async def test_campaign_errors(*, status: int) -> None:
     """Missing campaigns and invalid credentials keep the public error
     contract.
     """
@@ -122,7 +122,7 @@ async def test_campaign_errors(status: int) -> None:
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize(argnames="campaign_id", argvalues=[0, -1, True])
-async def test_campaign_invalid_id(campaign_id: int) -> None:
+async def test_campaign_invalid_id(*, campaign_id: int) -> None:
     """Reject invalid integer identities without sending requests."""
     with respx.mock() as router:
         with (

@@ -10,7 +10,7 @@ from coderpad import SCREEN_US_BASE_URL, AsyncCoderPad, CoderPad
 from coderpad.exceptions import AuthenticationError
 
 
-def _routes(router: respx.MockRouter, *, name: str | None) -> None:
+def _routes(*, router: respx.MockRouter, name: str | None) -> None:
     """Register independent account responses for both products."""
     _ = router.get(url="https://app.coderpad.io/api/user").mock(
         return_value=Response(
@@ -34,7 +34,7 @@ def _routes(router: respx.MockRouter, *, name: str | None) -> None:
     )
 
 
-def _assert_headers(router: respx.MockRouter) -> None:
+def _assert_headers(*, router: respx.MockRouter) -> None:
     """Each request uses its own API key and endpoint."""
     interview = router.routes[0].calls.last.request
     screen = router.routes[1].calls.last.request
@@ -50,7 +50,7 @@ def _assert_headers(router: respx.MockRouter) -> None:
 
 
 @pytest.mark.parametrize(argnames="name", argvalues=[None, "", "Ada"])
-def test_account_introspection(name: str | None) -> None:
+def test_account_introspection(*, name: str | None) -> None:
     """Optional names and empty metadata survive synchronous decoding."""
     with respx.mock() as router:
         _routes(router=router, name=name)
@@ -93,7 +93,7 @@ async def test_async_account_introspection() -> None:
         SCREEN_US_BASE_URL + "/assessment/api/v1.1/me",
     ],
 )
-def test_account_authentication_errors(path: str) -> None:
+def test_account_authentication_errors(*, path: str) -> None:
     """Invalid keys retain the existing authentication error hierarchy."""
     with respx.mock() as router:
         _ = router.get(url=path).mock(
@@ -120,7 +120,7 @@ def test_account_authentication_errors(path: str) -> None:
         SCREEN_US_BASE_URL + "/assessment/api/v1.1/me",
     ],
 )
-async def test_async_account_authentication_errors(path: str) -> None:
+async def test_async_account_authentication_errors(*, path: str) -> None:
     """Async invalid keys retain the same authentication errors."""
     with respx.mock() as router:
         _ = router.get(url=path).mock(
