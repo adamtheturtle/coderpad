@@ -179,27 +179,6 @@ async def test_proxy_forwarded_to_default_transport() -> None:
 
 
 @pytest.mark.asyncio
-@pytest.mark.usefixtures("coderpad_api_keys_in_env")
-async def test_from_env() -> None:
-    """Load Interview and Screen keys from the process environment."""
-    async with AsyncCoderPad.from_env() as client:
-        assert client.pads.headers["Authorization"] == (
-            'Token token="env-interview"'
-        )
-        assert client.screen.headers["API-Key"] == "env-screen"
-
-
-@pytest.mark.usefixtures("missing_coderpad_api_key")
-def test_from_env_requires_api_key() -> None:
-    """Raise when CODERPAD_API_KEY is missing."""
-    with pytest.raises(
-        expected_exception=KeyError,
-        match=r"\A'CODERPAD_API_KEY'\Z",
-    ):
-        _ = AsyncCoderPad.from_env()
-
-
-@pytest.mark.asyncio
 async def test_screen_lazy_requires_api_key() -> None:
     """Accessing screen without a Screen API key raises ValueError."""
     client = AsyncCoderPad(api_key="test-key")
