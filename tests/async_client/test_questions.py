@@ -18,6 +18,7 @@ from coderpad.types import (
 
 @pytest.mark.asyncio
 async def test_list_questions(
+    *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """Questions can be listed."""
@@ -28,6 +29,7 @@ async def test_list_questions(
 
 @pytest.mark.asyncio
 async def test_list_questions_with_params(
+    *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """Questions can be listed with sort and page."""
@@ -40,6 +42,7 @@ async def test_list_questions_with_params(
 
 @pytest.mark.asyncio
 async def test_create_question(
+    *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """A question can be created."""
@@ -53,6 +56,7 @@ async def test_create_question(
 
 @pytest.mark.asyncio
 async def test_create_question_all_params(
+    *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """A question can be created with all parameters."""
@@ -77,6 +81,7 @@ async def test_create_question_all_params(
 
 @pytest.mark.asyncio
 async def test_create_question_with_language_enum(
+    *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """A question can be created with a Language enum."""
@@ -89,6 +94,7 @@ async def test_create_question_with_language_enum(
 
 @pytest.mark.asyncio
 async def test_create_question_with_file_contents(
+    *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """A question can be created with file contents."""
@@ -111,6 +117,7 @@ async def test_create_question_with_file_contents(
 
 @pytest.mark.asyncio
 async def test_create_question_with_zip_file(
+    *,
     async_coderpad_client: AsyncCoderPad,
     tmp_path: Path,
 ) -> None:
@@ -127,6 +134,7 @@ async def test_create_question_with_zip_file(
 
 @pytest.mark.asyncio
 async def test_create_question_candidate_instructions_body(
+    *,
     async_coderpad_client: AsyncCoderPad,
     mock_coderpad_api: respx.MockRouter,
 ) -> None:
@@ -163,6 +171,7 @@ async def test_create_question_candidate_instructions_body(
 
 @pytest.mark.asyncio
 async def test_create_question_rejects_multiple_content_sources(
+    *,
     async_coderpad_client: AsyncCoderPad,
     tmp_path: Path,
 ) -> None:
@@ -192,6 +201,7 @@ async def test_create_question_rejects_multiple_content_sources(
 
 @pytest.mark.asyncio
 async def test_get_question(
+    *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """A question can be retrieved by id."""
@@ -204,6 +214,7 @@ async def test_get_question(
 
 @pytest.mark.asyncio
 async def test_update_question(
+    *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """A question can be updated."""
@@ -215,6 +226,7 @@ async def test_update_question(
 
 @pytest.mark.asyncio
 async def test_update_question_no_title(
+    *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """A question can be updated without a title."""
@@ -226,6 +238,7 @@ async def test_update_question_no_title(
 
 @pytest.mark.asyncio
 async def test_update_question_all_params(
+    *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """A question can be updated with all params."""
@@ -250,6 +263,7 @@ async def test_update_question_all_params(
 
 @pytest.mark.asyncio
 async def test_update_question_with_file_contents(
+    *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """A question can be updated with file contents."""
@@ -266,6 +280,7 @@ async def test_update_question_with_file_contents(
 
 @pytest.mark.asyncio
 async def test_update_question_with_zip_file(
+    *,
     async_coderpad_client: AsyncCoderPad,
     tmp_path: Path,
 ) -> None:
@@ -280,6 +295,7 @@ async def test_update_question_with_zip_file(
 
 @pytest.mark.asyncio
 async def test_update_question_candidate_instructions_body(
+    *,
     async_coderpad_client: AsyncCoderPad,
     mock_coderpad_api: respx.MockRouter,
 ) -> None:
@@ -311,6 +327,7 @@ async def test_update_question_candidate_instructions_body(
 
 @pytest.mark.asyncio
 async def test_update_question_ai_assist_system_prompt_body(
+    *,
     async_coderpad_client: AsyncCoderPad,
     mock_coderpad_api: respx.MockRouter,
 ) -> None:
@@ -328,6 +345,7 @@ async def test_update_question_ai_assist_system_prompt_body(
 
 @pytest.mark.asyncio
 async def test_update_question_rejects_multiple_content_sources(
+    *,
     async_coderpad_client: AsyncCoderPad,
     tmp_path: Path,
 ) -> None:
@@ -344,6 +362,7 @@ async def test_update_question_rejects_multiple_content_sources(
 
 @pytest.mark.asyncio
 async def test_delete_question(
+    *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """A question can be deleted."""
@@ -355,9 +374,9 @@ async def test_delete_question(
 @pytest.mark.asyncio
 @pytest.mark.parametrize(argnames="shared", argvalues=[None, False, True])
 async def test_question_sharing_and_database(
+    *,
     async_coderpad_client: AsyncCoderPad,
     mock_coderpad_api: respx.MockRouter,
-    *,
     shared: bool | None,
 ) -> None:
     """Question writes preserve optional sharing and database
@@ -396,6 +415,7 @@ async def test_question_sharing_and_database(
 
 @pytest.mark.asyncio
 async def test_project_question_file_overlays(
+    *,
     async_coderpad_client: AsyncCoderPad,
     mock_coderpad_api: respx.MockRouter,
 ) -> None:

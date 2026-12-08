@@ -26,7 +26,7 @@ if TYPE_CHECKING:
     )
 
 
-def test_team_from_dict(team_dict: TeamDict) -> None:
+def test_team_from_dict(*, team_dict: TeamDict) -> None:
     """A Team can be created from a dictionary."""
     data = team_dict
     result = Team.from_dict(data=data)
@@ -98,7 +98,7 @@ def test_quota_from_dict() -> None:
     assert result.overages_enabled == data["overages_enabled"]
 
 
-def test_organization_from_dict(team_dict: TeamDict) -> None:
+def test_organization_from_dict(*, team_dict: TeamDict) -> None:
     """An Organization can be created from a dictionary."""
     data: OrganizationDict = {
         "id": 123,

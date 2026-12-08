@@ -25,6 +25,7 @@ from tests.pad_fixtures import pad_payload
 )
 @pytest.mark.parametrize(argnames="emails", argvalues=[None, []])
 async def test_project_pad(
+    *,
     client_type: type[CoderPad] | type[AsyncCoderPad],
     source: str,
     emails: list[str] | None,
@@ -128,6 +129,7 @@ async def test_project_pad(
     argnames="source", argvalues=["contents", "files", "zip", "directory"]
 )
 async def test_question_seed_rejects_starter_content(
+    *,
     client_type: type[CoderPad] | type[AsyncCoderPad],
     source: str,
     tmp_path: Path,

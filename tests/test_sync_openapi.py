@@ -116,7 +116,7 @@ def test_apply_postman_corrections_removes_duplicate_put() -> None:
     assert item_path == {"put": {"summary": "canonical"}}
 
 
-def test_main_writes_normalized_spec(tmp_path: Path) -> None:
+def test_main_writes_normalized_spec(*, tmp_path: Path) -> None:
     """The sync entry point writes a corrected OpenAPI document."""
     source = Path(tmp_path, "export.json")
     target = tmp_path / "openapi.json"
@@ -143,6 +143,7 @@ def test_main_writes_normalized_spec(tmp_path: Path) -> None:
 
 
 def test_main_reports_when_no_corrections_needed(
+    *,
     tmp_path: Path,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
@@ -173,7 +174,7 @@ def test_main_reports_when_no_corrections_needed(
     )
 
 
-def test_main_rejects_non_object_root(tmp_path: Path) -> None:
+def test_main_rejects_non_object_root(*, tmp_path: Path) -> None:
     """A non-object OpenAPI root fails fast."""
     source = Path(tmp_path, "export.json")
     _ = source.write_text(data="[]", encoding="utf-8")
@@ -187,7 +188,7 @@ def test_main_rejects_non_object_root(tmp_path: Path) -> None:
         )
 
 
-def test_main_requires_explicit_target(tmp_path: Path) -> None:
+def test_main_requires_explicit_target(*, tmp_path: Path) -> None:
     """A refresh cannot silently replace the consumer's contract."""
     with pytest.raises(expected_exception=SystemExit) as exception:
         _ = run_sync(arguments=[str(object=tmp_path / "export.json")])
@@ -195,7 +196,7 @@ def test_main_requires_explicit_target(tmp_path: Path) -> None:
     assert exception.value.code == expected_exit_code
 
 
-def test_main_requires_source(tmp_path: Path) -> None:
+def test_main_requires_source(*, tmp_path: Path) -> None:
     """A missing input path is rejected before the namespace is used."""
     with pytest.raises(expected_exception=SystemExit) as exception:
         _ = run_sync(arguments=["--target", str(object=tmp_path / "out")])
@@ -212,6 +213,7 @@ def test_main_requires_source(tmp_path: Path) -> None:
     ],
 )
 def test_incomplete_arguments_have_no_paths(
+    *,
     source: Path | None,
     target: Path | None,
 ) -> None:

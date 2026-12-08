@@ -84,7 +84,7 @@ def _assert_request(
 @pytest.mark.parametrize(argnames="emails", argvalues=_EMAIL_CASES)
 @pytest.mark.parametrize(argnames="enabled", argvalues=[False, True])
 def test_pad_controls(
-    operation: str, emails: list[str] | None, *, enabled: bool
+    *, operation: str, emails: list[str] | None, enabled: bool
 ) -> None:
     """Synchronous mutations preserve omitted, empty, and populated
     lists.
@@ -145,7 +145,7 @@ def test_pad_controls(
 @pytest.mark.parametrize(argnames="emails", argvalues=_EMAIL_CASES)
 @pytest.mark.parametrize(argnames="enabled", argvalues=[False, True])
 async def test_async_pad_controls(
-    operation: str, emails: list[str] | None, *, enabled: bool
+    *, operation: str, emails: list[str] | None, enabled: bool
 ) -> None:
     """Asynchronous mutations use the same exact fields and encoding."""
     with respx.mock() as router:
@@ -199,7 +199,7 @@ async def test_async_pad_controls(
 
 
 @pytest.mark.parametrize(argnames="operation", argvalues=["create", "update"])
-def test_pad_control_errors(operation: str) -> None:
+def test_pad_control_errors(*, operation: str) -> None:
     """JSON access-list mutations surface API errors without retries."""
     with respx.mock() as router:
         route = router.request(
@@ -220,7 +220,7 @@ def test_pad_control_errors(operation: str) -> None:
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize(argnames="operation", argvalues=["create", "update"])
-async def test_async_pad_control_errors(operation: str) -> None:
+async def test_async_pad_control_errors(*, operation: str) -> None:
     """Async JSON mutations surface the same API errors without
     retries.
     """
@@ -242,7 +242,7 @@ async def test_async_pad_control_errors(operation: str) -> None:
 
 
 @pytest.mark.parametrize(argnames="emails", argvalues=_EMAIL_CASES)
-def test_pad_access_metadata(emails: list[str] | None) -> None:
+def test_pad_access_metadata(*, emails: list[str] | None) -> None:
     """Both pad decoders preserve optional response lists exactly."""
     payload = pad_payload()
     payload["allowed_interviewer_emails"] = (

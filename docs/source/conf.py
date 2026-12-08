@@ -125,7 +125,7 @@ rst_prolog = f"""
 
 
 def _json_value_reference(
-    _app: object, _env: object, node: pending_xref, _contnode: object
+    _app: object, _env: object, node: pending_xref, _contnode: object, /
 ) -> None:
     """Resolve the JSON type alias through its data inventory entry."""
     if (
@@ -136,7 +136,7 @@ def _json_value_reference(
         node["reftype"] = "data"
 
 
-def setup(app: Sphinx) -> None:
+def setup(app: Sphinx, /) -> None:
     """Correct the alias role before external references are resolved."""
     _ = app.connect(
         event="missing-reference", callback=_json_value_reference, priority=400
