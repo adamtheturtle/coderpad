@@ -116,6 +116,10 @@ def run_sync(*, arguments: list[str]) -> int:
 
     Returns:
         Process exit code.
+
+    Raises:
+        SystemExit: If the arguments are invalid or the OpenAPI
+            document root is not a JSON object.
     """
     parser = argparse.ArgumentParser(
         description=(

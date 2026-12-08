@@ -19,6 +19,7 @@ project = _pyproject_config.name
 author = _pyproject_config.author
 
 extensions = [
+    "sphinx.ext.coverage",
     "myst_parser",
     "sphinx_copybutton",
     "sphinx.ext.autodoc",
@@ -141,3 +142,6 @@ def setup(app: Sphinx) -> None:
     _ = app.connect(
         event="missing-reference", callback=_json_value_reference, priority=400
     )
+
+
+coverage_modules = ["coderpad"]
