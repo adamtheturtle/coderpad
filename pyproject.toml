@@ -8,7 +8,7 @@ requires = [
 [project]
 name = "coderpad-py"
 description = "Interact with the CoderPad Interview API."
-readme = { file = "README.rst", content-type = "text/x-rst" }
+readme = { file = "README.md", content-type = "text/markdown" }
 keywords = [
     "client",
     "coderpad",
@@ -234,7 +234,7 @@ lint.preview = true
 "MESSAGES CONTROL".per-file-ignores = [
     "docs/source/conf.py:invalid-name",
     "docs/source/doccmd_*.py:invalid-name",
-    "doccmd_README_rst_*.py:invalid-name",
+    "doccmd_README_md_*.py:invalid-name",
 ]
 DEPRECATED_BUILTINS.bad-functions = [
     # Use Pylint until Ruff can ban bare builtin calls, or until custom rules
