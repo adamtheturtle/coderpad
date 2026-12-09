@@ -6,7 +6,7 @@ from urllib.parse import parse_qs, urljoin, urlsplit
 from beartype import beartype
 
 
-@dataclass(frozen=True, slots=True)
+@dataclass(frozen=True, slots=True, kw_only=True)
 class PagePosition:
     """The cursor or numeric position of the next page."""
 

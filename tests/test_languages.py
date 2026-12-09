@@ -15,6 +15,7 @@ from coderpad.json_types import JsonValue
     argnames="client_type", argvalues=[CoderPad, AsyncCoderPad]
 )
 async def test_language_catalog(
+    *,
     client_type: type[CoderPad] | type[AsyncCoderPad],
 ) -> None:
     """Return complete catalog and starter metadata without narrowing
@@ -66,7 +67,7 @@ async def test_language_catalog(
 
 
 async def _language(
-    client: CoderPad | AsyncCoderPad, language: str | None
+    *, client: CoderPad | AsyncCoderPad, language: str | None
 ) -> JsonValue:
     """Read through either public client with its declared result type."""
     if isinstance(client, AsyncCoderPad):

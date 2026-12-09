@@ -101,10 +101,10 @@ def _archive_contents(*, router: respx.MockRouter) -> dict[str, bytes]:
 )
 @pytest.mark.parametrize(argnames="create", argvalues=[True, False])
 async def test_directory_preserves_files(
+    *,
     client_type: type[CoderPad] | type[AsyncCoderPad],
     mock_coderpad_api: respx.MockRouter,
     tmp_path: Path,
-    *,
     create: bool,
 ) -> None:
     """Preserve nested paths, hidden files, binary bytes and empty
@@ -143,10 +143,10 @@ async def test_directory_preserves_files(
 )
 @pytest.mark.parametrize(argnames="create", argvalues=[True, False])
 async def test_staged_directory(
+    *,
     client_type: type[CoderPad] | type[AsyncCoderPad],
     mock_coderpad_api: respx.MockRouter,
     tmp_path: Path,
-    *,
     create: bool,
 ) -> None:
     """Callers can filter files with ``copytree`` before uploading."""
@@ -202,10 +202,10 @@ async def test_staged_directory(
 )
 @pytest.mark.parametrize(argnames="create", argvalues=[True, False])
 async def test_empty_directory(
+    *,
     client_type: type[CoderPad] | type[AsyncCoderPad],
     mock_coderpad_api: respx.MockRouter,
     tmp_path: Path,
-    *,
     create: bool,
 ) -> None:
     """An empty directory still produces a valid ZIP upload."""
@@ -230,10 +230,10 @@ async def test_empty_directory(
 @pytest.mark.parametrize(argnames="create", argvalues=[True, False])
 @pytest.mark.parametrize(argnames="existing_file", argvalues=[True, False])
 async def test_invalid_directory(
+    *,
     client_type: type[CoderPad] | type[AsyncCoderPad],
     mock_coderpad_api: respx.MockRouter,
     tmp_path: Path,
-    *,
     create: bool,
     existing_file: bool,
 ) -> None:
@@ -269,11 +269,11 @@ async def test_invalid_directory(
     argnames="source", argvalues=["contents", "file_contents", "zip_file"]
 )
 async def test_conflicting_directory_content(
+    *,
     client_type: type[CoderPad] | type[AsyncCoderPad],
     mock_coderpad_api: respx.MockRouter,
     tmp_path: Path,
     source: str,
-    *,
     create: bool,
 ) -> None:
     """Even empty content sources conflict with a directory upload."""
@@ -301,10 +301,10 @@ async def test_conflicting_directory_content(
 @pytest.mark.parametrize(argnames="create", argvalues=[True, False])
 @pytest.mark.parametrize(argnames="target_directory", argvalues=[True, False])
 async def test_directory_symlinks(
+    *,
     client_type: type[CoderPad] | type[AsyncCoderPad],
     mock_coderpad_api: respx.MockRouter,
     tmp_path: Path,
-    *,
     create: bool,
     target_directory: bool,
 ) -> None:

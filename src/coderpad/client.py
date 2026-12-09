@@ -2,7 +2,6 @@
 
 import builtins
 import json
-import os
 from collections.abc import Iterator, Sequence
 from http import HTTPStatus
 from pathlib import Path
@@ -265,6 +264,9 @@ class PadsNamespace(_Namespace):
 
         Yields:
             Each pad from successive pages until ``next_page`` is absent.
+
+        Raises:
+            ValueError: If the API repeats a pagination position.
         """
         page_number: int | None = 1
         cursor: str | None = None
@@ -340,6 +342,9 @@ class PadsNamespace(_Namespace):
 
         Returns:
             The created pad.
+
+        Raises:
+            ValueError: If question_id is combined with starter content.
         """
         validate_mutually_exclusive_question_content(
             contents=contents,
@@ -585,6 +590,9 @@ class PadsNamespace(_Namespace):
         Returns:
             The chronologically ordered editor history. An empty
             history is returned when Firebase responds with ``null``.
+
+        Raises:
+            CoderPadError: If the history request fails.
         """
         response = self.transport(
             method="GET",
@@ -1465,25 +1473,6 @@ class CoderPad:
                 default_headers=self._default_headers,
             )
         return self._screen
-
-    @classmethod
-    def from_env(cls) -> Self:
-        """Create a client using ``CODERPAD_API_KEY`` and optional Screen
-        key.
-
-        Reads ``CODERPAD_API_KEY`` (required) and
-        ``CODERPAD_SCREEN_API_KEY`` (optional) from the environment.
-
-        Returns:
-            A new client configured from environment variables.
-
-        Raises:
-            KeyError: If ``CODERPAD_API_KEY`` is not set.
-        """
-        return cls(
-            api_key=os.environ["CODERPAD_API_KEY"],
-            screen_api_key=os.environ.get(key="CODERPAD_SCREEN_API_KEY"),
-        )
 
     def close(self) -> None:
         """Close the underlying transport if it supports closing."""

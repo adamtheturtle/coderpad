@@ -16,7 +16,7 @@ from coderpad.types import (
 UNSET = QuestionVariantUnset.OMITTED
 
 
-@beartype
+# The client entry points check argument types before calling this helper.
 def variant_attributes(
     *,
     language: Language | str | None,
@@ -29,6 +29,11 @@ def variant_attributes(
 
     Project files layer over the template on create and replace files on
     update. An empty file list restores the template on update.
+
+    raises: ValueError
+    post[]:
+        ("contents" in _) == (contents is not UNSET)
+        "contents" not in _ or _["contents"] == contents
     """
     if contents is not UNSET and file_contents is not None:
         message = "contents and file_contents cannot be combined."
@@ -52,7 +57,7 @@ def variant_attributes(
 
 
 @beartype
-def require_json_transport(transport: object) -> JSONTransport:
+def require_json_transport(*, transport: object) -> JSONTransport:
     """Validate JSON keyword support without confusing callable
     protocols.
     """
@@ -65,7 +70,7 @@ def require_json_transport(transport: object) -> JSONTransport:
 
 
 @beartype
-def require_async_json_transport(transport: object) -> AsyncJSONTransport:
+def require_async_json_transport(*, transport: object) -> AsyncJSONTransport:
     """Validate JSON support on an asynchronous Interview transport."""
     if isinstance(transport, AsyncJSONTransport) and _accepts_json(
         transport=transport
@@ -76,7 +81,7 @@ def require_async_json_transport(transport: object) -> AsyncJSONTransport:
 
 
 @beartype
-def _accepts_json(transport: JSONTransport | AsyncJSONTransport) -> bool:
+def _accepts_json(*, transport: JSONTransport | AsyncJSONTransport) -> bool:
     """Return whether the callable accepts the JSON keyword."""
     parameters = signature(obj=transport).parameters
     return "json" in parameters or any(

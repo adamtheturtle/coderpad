@@ -62,6 +62,7 @@ def test_supports_inline_extensible_schema() -> None:
     ],
 )
 def test_rejects_unmatched_method_or_path(
+    *,
     mock_coderpad_api: object,
     method: str,
     url: str,
@@ -73,6 +74,7 @@ def test_rejects_unmatched_method_or_path(
 
 
 def test_rejects_unsupported_content_type(
+    *,
     mock_coderpad_api: object,
 ) -> None:
     """The content type must be declared by the operation."""
@@ -89,6 +91,7 @@ def test_rejects_unsupported_content_type(
 
 
 def test_rejects_missing_required_field(
+    *,
     mock_coderpad_api: object,
 ) -> None:
     """Required form fields must be present."""
@@ -104,6 +107,7 @@ def test_rejects_missing_required_field(
 
 
 def test_rejects_unexpected_field(
+    *,
     mock_coderpad_api: object,
 ) -> None:
     """Form fields not declared by the schema are rejected."""
@@ -123,6 +127,7 @@ def test_rejects_unexpected_field(
 
 
 def test_rejects_invalid_field_value(
+    *,
     mock_coderpad_api: object,
 ) -> None:
     """A form value must satisfy its field schema."""

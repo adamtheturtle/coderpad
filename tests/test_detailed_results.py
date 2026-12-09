@@ -125,7 +125,7 @@ _PAYLOAD: dict[str, JsonValue] = {
 }
 
 
-def _assert_detail(result: ScreenTest) -> None:
+def _assert_detail(*, result: ScreenTest) -> None:
     """Keep identities, order, explicit values, and pending reviews intact."""
     assert result.id == _TEST_ID
     assert result.status == "need review"
@@ -256,7 +256,7 @@ async def test_async_detailed_get() -> None:
     argnames="questions", argvalues=[None, [], [{"id": _ID}]]
 )
 def test_partial_detail(
-    timer: str | None, questions: list[JsonValue] | None
+    *, timer: str | None, questions: list[JsonValue] | None
 ) -> None:
     """Restricted and unfinished reports preserve absent timers and
     answers.
@@ -310,7 +310,7 @@ def test_list_summary_compatibility() -> None:
 
 
 @pytest.mark.parametrize(argnames="status", argvalues=[400, 403, 404])
-def test_detail_errors(status: int) -> None:
+def test_detail_errors(*, status: int) -> None:
     """Detail failures keep their status and are never retried."""
     with respx.mock() as router:
         route = router.get(url=_URL).respond(
@@ -356,7 +356,7 @@ async def test_async_detail_error() -> None:
         {"id": _ID, "warnings": [{"type": "custom", "level": "INVALID"}]},
     ],
 )
-def test_invalid_detail_types(payload: dict[str, JsonValue]) -> None:
+def test_invalid_detail_types(*, payload: dict[str, JsonValue]) -> None:
     """Malformed known fields fail instead of coercing scores or
     indexes.
     """
@@ -502,7 +502,9 @@ def test_invalid_detail_types(payload: dict[str, JsonValue]) -> None:
         },
     ],
 )
-def test_answer_and_evaluation_formats(question: dict[str, JsonValue]) -> None:
+def test_answer_and_evaluation_formats(
+    *, question: dict[str, JsonValue]
+) -> None:
     """All submission and grading blocks survive detail response
     decoding.
     """
@@ -543,7 +545,7 @@ def test_unknown_fields_do_not_break_detail() -> None:
 @pytest.mark.parametrize(
     argnames="flag", argvalues=[True, False, None, "false"]
 )
-def test_report_activity_flags(flag: JsonValue) -> None:
+def test_report_activity_flags(*, flag: JsonValue) -> None:
     """Only Boolean values become recruiter flags, preserving false and
     zero.
     """

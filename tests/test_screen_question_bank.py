@@ -122,7 +122,7 @@ _PARAMS = {
 }
 
 
-def _assert_details(question: ScreenQuestionDetails) -> None:
+def _assert_details(*, question: ScreenQuestionDetails) -> None:
     """Preserve multilingual text, metadata, nested resources, and false
     flags.
     """
@@ -146,7 +146,7 @@ def _assert_details(question: ScreenQuestionDetails) -> None:
 @pytest.mark.parametrize(
     argnames="question_id", argvalues=[_ID, UUID(hex=_ID)]
 )
-def test_question_get(question_id: str | UUID) -> None:
+def test_question_get(*, question_id: str | UUID) -> None:
     """Full reads use a normalized UUID path and the independent Screen
     key.
     """
@@ -182,7 +182,7 @@ async def test_async_question_get() -> None:
 @pytest.mark.parametrize(
     argnames="location", argvalues=[None, f"{_URL}/{_ID}"]
 )
-def test_create_question(location: str | None) -> None:
+def test_create_question(*, location: str | None) -> None:
     """Creation accepts 201, retains Location, and sends only writable
     content.
     """
@@ -265,7 +265,9 @@ async def test_async_update_question() -> None:
         ScreenQuestionFilters(from_coderpad_question_bank=True),
     ],
 )
-def test_list_question_filters(filters: ScreenQuestionFilters | None) -> None:
+def test_list_question_filters(
+    *, filters: ScreenQuestionFilters | None
+) -> None:
     """Every filter is preserved, including boolean strings and zero
     bounds.
     """
@@ -332,7 +334,7 @@ async def test_async_empty_page() -> None:
         {"pagination": {"has_more_items": True, "next_start": None}},
     ],
 )
-def test_question_pagination(last_page: dict[str, JsonValue]) -> None:
+def test_question_pagination(*, last_page: dict[str, JsonValue]) -> None:
     """Iteration retains filters and stops when another page is
     unavailable.
     """
@@ -387,7 +389,7 @@ async def test_async_question_pagination() -> None:
 
 
 @pytest.mark.parametrize(argnames="next_start", argvalues=[0, -1])
-def test_repeated_question_offsets(next_start: int) -> None:
+def test_repeated_question_offsets(*, next_start: int) -> None:
     """Malformed pagination cannot make an iterator request pages
     forever.
     """
@@ -427,7 +429,7 @@ def _question_operation(*, client: CoderPad, operation: str) -> None:
 @pytest.mark.parametrize(
     argnames="operation", argvalues=["get", "create", "update"]
 )
-def test_question_errors(status: int, operation: str) -> None:
+def test_question_errors(*, status: int, operation: str) -> None:
     """Permission, validation, and conflict errors retain status without
     retries.
     """
@@ -465,7 +467,9 @@ def test_question_errors(status: int, operation: str) -> None:
         {"type": "PROJECT", "evaluation": {"test_report": {"test_cases": []}}},
     ],
 )
-def test_save_rejects_read_only_fields(payload: dict[str, JsonValue]) -> None:
+def test_save_rejects_read_only_fields(
+    *, payload: dict[str, JsonValue]
+) -> None:
     """Read-only metadata is rejected at the top level and nested save
     blocks.
     """
@@ -488,7 +492,7 @@ def test_save_rejects_read_only_fields(payload: dict[str, JsonValue]) -> None:
         "COURSE",
     ],
 )
-def test_read_question_types(kind: str) -> None:
+def test_read_question_types(*, kind: str) -> None:
     """Read models include legacy kinds without making them writable."""
     question = ScreenQuestionDetails.model_validate(
         obj={"id": _ID, "type": kind, "unknown_new_field": True}
@@ -625,7 +629,9 @@ def test_read_question_types(kind: str) -> None:
         {"type": "VIDEO", "video_details": {"recording_media": "AUDIO"}},
     ],
 )
-def test_type_specific_question_content(details: dict[str, JsonValue]) -> None:
+def test_type_specific_question_content(
+    *, details: dict[str, JsonValue]
+) -> None:
     """Read content retains localized choices, authoring data, and grading
     settings.
     """
@@ -636,7 +642,7 @@ def test_type_specific_question_content(details: dict[str, JsonValue]) -> None:
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize(argnames="operation", argvalues=["create", "update"])
-async def test_async_write_conflicts(operation: str) -> None:
+async def test_async_write_conflicts(*, operation: str) -> None:
     """Asynchronous writes surface business-rule conflicts after one
     request.
     """

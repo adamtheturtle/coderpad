@@ -31,7 +31,7 @@ def _is_objects(
 
 
 @beartype
-def _optional_string(value: object) -> str | None:
+def _optional_string(*, value: object) -> str | None:
     """Return an optional string response value."""
     if value is None or isinstance(value, str):
         return value
@@ -41,6 +41,7 @@ def _optional_string(value: object) -> str | None:
 
 @beartype
 def object_response(
+    *,
     value: object,
 ) -> dict[str, JsonValue]:
     """Return a runtime-validated API response object."""
@@ -49,8 +50,8 @@ def object_response(
 
 @beartype
 def page_response(
-    value: object,
     *,
+    value: object,
     item_key: str,
 ) -> Page:
     """Decode and validate a paginated API response."""
@@ -72,7 +73,7 @@ def page_response(
 
 
 @beartype
-def object_list(value: object) -> list[dict[str, JsonValue]]:
+def object_list(*, value: object) -> list[dict[str, JsonValue]]:
     """Return a runtime-validated list of API response objects."""
     if not _is_objects(value):
         message = "Expected a list of objects."
