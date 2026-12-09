@@ -486,6 +486,7 @@ class AsyncHTTPXTransport:
 
     async def aclose(self) -> None:
         """Close the underlying async HTTP client."""
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         await self._client.aclose()
 
     async def __aenter__(self) -> Self:
@@ -504,6 +505,7 @@ class AsyncHTTPXTransport:
         /,
     ) -> None:
         """Exit the async context manager and close."""
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         await self.aclose()
 
     async def __call__(
@@ -534,6 +536,7 @@ class AsyncHTTPXTransport:
             A ``TransportResponse`` populated from the httpx
             response.
         """
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         response = await self._client.request(
             method=method,
             url=url,
@@ -588,6 +591,7 @@ class AsyncHTTPX2Transport:
 
     async def aclose(self) -> None:
         """Close the underlying asynchronous HTTP client."""
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         await self._client.aclose()
 
     async def __aenter__(self) -> Self:
@@ -606,6 +610,7 @@ class AsyncHTTPX2Transport:
         /,
     ) -> None:
         """Exit the async context manager and close."""
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         await self.aclose()
 
     async def __call__(
@@ -635,6 +640,7 @@ class AsyncHTTPX2Transport:
         Returns:
             A ``TransportResponse`` populated from the HTTPX2 response.
         """
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         response = await self._client.request(
             method=method,
             url=url,

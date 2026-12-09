@@ -164,6 +164,7 @@ def test_question_get(*, question_id: str | UUID) -> None:
         assert route.call_count == 1
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_async_question_get() -> None:
     """Asynchronous reads expose the same nested question details."""
@@ -174,6 +175,7 @@ async def test_async_question_get() -> None:
         async with AsyncCoderPad(
             api_key="interview", screen_api_key="screen"
         ) as client:
+            # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
             question = await client.screen.questions.get(question_id=_ID)
         _assert_details(question=question)
         assert route.call_count == 1
@@ -201,6 +203,7 @@ def test_create_question(*, location: str | None) -> None:
         assert route.call_count == 1
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_async_create_question() -> None:
     """Asynchronous creation preserves raw HTML and explicit empty
@@ -215,6 +218,7 @@ async def test_async_create_question() -> None:
         async with AsyncCoderPad(
             api_key="interview", screen_api_key="screen"
         ) as client:
+            # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
             result = await client.screen.questions.create(question=_SAVE)
         _assert_details(question=result.question)
         assert result.location == f"{_URL}/{_ID}"
@@ -238,6 +242,7 @@ def test_update_question() -> None:
         assert route.call_count == 1
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_async_update_question() -> None:
     """Asynchronous updates keep omitted default and optional fields
@@ -250,6 +255,7 @@ async def test_async_update_question() -> None:
         async with AsyncCoderPad(
             api_key="interview", screen_api_key="screen"
         ) as client:
+            # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
             question = await client.screen.questions.update(
                 question_id=_ID, question=_SAVE
             )
@@ -308,6 +314,7 @@ def test_list_question_filters(
         assert page.pagination.next_start == 1
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_async_empty_page() -> None:
     """Absent pagination and empty pages decode without fabricated
@@ -320,6 +327,7 @@ async def test_async_empty_page() -> None:
         async with AsyncCoderPad(
             api_key="interview", screen_api_key="screen"
         ) as client:
+            # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
             page = await client.screen.questions.list()
         assert page.questions == list[ScreenQuestionSummary]()
         assert page.pagination is None
@@ -359,6 +367,7 @@ def test_question_pagination(*, last_page: dict[str, JsonValue]) -> None:
         assert (first.call_count, second.call_count) == (1, 1)
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_async_question_pagination() -> None:
     """Asynchronous iteration also follows advancing offsets with all
@@ -640,7 +649,9 @@ def test_type_specific_question_content(
     assert question.model_dump(exclude_unset=True) == payload
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.parametrize(argnames="operation", argvalues=["create", "update"])
 async def test_async_write_conflicts(*, operation: str) -> None:
     """Asynchronous writes surface business-rule conflicts after one
@@ -656,9 +667,11 @@ async def test_async_write_conflicts(*, operation: str) -> None:
         ) as client:
             if operation == "create":
                 with pytest.raises(expected_exception=CoderPadError):
+                    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
                     _ = await client.screen.questions.create(question=_SAVE)
             else:
                 with pytest.raises(expected_exception=CoderPadError):
+                    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
                     _ = await client.screen.questions.update(
                         question_id=_ID, question=_SAVE
                     )

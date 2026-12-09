@@ -70,6 +70,7 @@ def _questions() -> list[ScreenCampaignQuestion | ScreenRandomQuestionSet]:
     ]
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_create_campaign() -> None:
     """Both clients send identical JSON and decode HTTP 201 IDs."""
@@ -130,6 +131,7 @@ async def test_create_campaign() -> None:
         async with AsyncCoderPad(
             api_key="interview-key", screen_api_key="screen-key"
         ) as client:
+            # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
             result = await client.screen.campaigns.create(
                 name="Backend Engineer",
                 questions=_questions(),
@@ -141,6 +143,7 @@ async def test_create_campaign() -> None:
         assert route.call_count == expected_call_count
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_create_campaign_defaults_and_feature_error() -> None:
     """Defaults stay omitted and forbidden creation is never retried."""
@@ -170,6 +173,7 @@ async def test_create_campaign_defaults_and_feature_error() -> None:
             api_key="key", screen_api_key="screen-key"
         ) as client:
             with pytest.raises(expected_exception=ForbiddenError) as error:
+                # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
                 _ = await client.screen.campaigns.create(
                     name="Default team",
                     questions=[

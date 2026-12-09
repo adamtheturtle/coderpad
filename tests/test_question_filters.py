@@ -14,7 +14,9 @@ from coderpad.transports import TransportResponse
 _ORIGIN = "https://interview.example.com"
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.parametrize(argnames="organization", argvalues=[False, True])
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_filtered_question_enumeration(
     *,

@@ -75,6 +75,7 @@ def test_cursor_enumeration() -> None:
         _assert_requests(requests=requests)
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_async_cursor_enumeration() -> None:
     """Async enumeration follows identical links and query parameters."""
@@ -126,6 +127,7 @@ def test_blank_cursor_is_opaque() -> None:
     ) == PagePosition(cursor="", page=None)
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_explicit_cursor_overrides_page_and_sort() -> None:
     """Both list methods send only the caller's opaque cursor."""
@@ -145,6 +147,7 @@ async def test_explicit_cursor_overrides_page_and_sort() -> None:
             "cursor": [_CURSOR]
         }
         async with AsyncCoderPad(api_key="key", base_url=_ORIGIN) as client:
+            # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
             _ = await client.pads.list(
                 sort=SortOrder.UPDATED_AT_ASC, page=99, cursor=_CURSOR
             )
@@ -154,6 +157,7 @@ async def test_explicit_cursor_overrides_page_and_sort() -> None:
         assert route.call_count == expected_call_count
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_repeated_cursor_is_rejected() -> None:
     """A repeated position stops both iterators before a third request."""

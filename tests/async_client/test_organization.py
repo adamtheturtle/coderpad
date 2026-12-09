@@ -16,42 +16,50 @@ from coderpad.types import (
 )
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_get_quota(
     *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """Quota information can be retrieved."""
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     result = await async_coderpad_client.organization.get_quota()
     assert result.pads_used >= 0
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_get_organization(
     *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """Organization information can be retrieved."""
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     result = await async_coderpad_client.organization.get()
     assert bool(result.organization_name)
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_get_organization_stats(
     *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """Organization stats can be retrieved."""
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     result = await async_coderpad_client.organization.get_stats()
     assert result.pads_created >= 0
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_get_organization_stats_with_params(
     *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """Organization stats can be filtered by time."""
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     result = await async_coderpad_client.organization.get_stats(
         start_time="2023-07-01T00:00:00Z",
         end_time="2023-07-31T00:00:00Z",
@@ -59,22 +67,26 @@ async def test_get_organization_stats_with_params(
     assert result.pads_created >= 0
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_list_organization_pads(
     *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """Organization pads can be listed."""
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     result = await async_coderpad_client.organization.pads.list()
     assert result.total >= 0
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_list_organization_pads_with_params(
     *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """Organization pads can be listed with optional arguments."""
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     result = await async_coderpad_client.organization.pads.list(
         sort=SortOrder.UPDATED_AT_ASC,
         page=1,
@@ -82,17 +94,20 @@ async def test_list_organization_pads_with_params(
     assert result.total >= 0
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_list_organization_questions(
     *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """Organization questions can be listed."""
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     result = await async_coderpad_client.organization.questions.list()
     assert result.total >= 0
     assert result[0].ai_assist_custom_system_prompt == "Only provide hints."
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_list_org_questions_with_params(
     *,
@@ -101,6 +116,7 @@ async def test_list_org_questions_with_params(
     """Organization questions can be listed with optional
     arguments.
     """
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     result = await async_coderpad_client.organization.questions.list(
         sort=SortOrder.CREATED_AT_DESC,
         page=1,
@@ -108,17 +124,20 @@ async def test_list_org_questions_with_params(
     assert result.total >= 0
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_list_organization_users(
     *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """Organization users can be listed and decoded."""
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     result = await async_coderpad_client.organization.users.list()
     assert bool(result)
     assert all(isinstance(item, OrganizationUser) for item in result)
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_list_organization_users_with_email(
     *,
@@ -127,6 +146,7 @@ async def test_list_organization_users_with_email(
 ) -> None:
     """Organization users can be filtered by email."""
     email = "buddy@company.io"
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     result = await async_coderpad_client.organization.users.list(
         email=email,
     )
@@ -135,6 +155,7 @@ async def test_list_organization_users_with_email(
     assert all(isinstance(item, OrganizationUser) for item in result)
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_list_organization_users_empty() -> None:
     """An empty organization user response decodes to an empty
@@ -158,10 +179,13 @@ async def test_list_organization_users_empty() -> None:
             content=b'{"status": "OK", "users": []}',
         )
 
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     client = AsyncCoderPad(api_key="test-key", transport=_empty_transport)
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     assert await client.organization.users.list() == []
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_list_organization_users_maps_http_errors() -> None:
     """Organization user HTTP failures use the client error
@@ -185,6 +209,8 @@ async def test_list_organization_users_maps_http_errors() -> None:
             content=b"Not Found",
         )
 
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     client = AsyncCoderPad(api_key="test-key", transport=_error_transport)
     with pytest.raises(expected_exception=NotFoundError):
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         await client.organization.users.list()

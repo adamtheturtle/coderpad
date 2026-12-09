@@ -58,7 +58,9 @@ def test_archive(*, question_id: str | UUID) -> None:
         _assert_request(request=route.calls.last.request)
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.parametrize(argnames="question_id", argvalues=_QUESTION_IDS)
 async def test_async_archive(*, question_id: str | UUID) -> None:
     """Asynchronous downloads have identical bytes, paths, and
@@ -74,6 +76,7 @@ async def test_async_archive(*, question_id: str | UUID) -> None:
             screen_base_url=SCREEN_EU_BASE_URL,
             timeout=0.125,
         ) as client:
+            # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
             result = await client.screen.tests.project_archive(
                 test_id=11, question_id=question_id
             )
@@ -106,7 +109,9 @@ def test_archive_api_errors(*, status: int) -> None:
         assert route.call_count == 1
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.parametrize(argnames="status", argvalues=[400, 404])
 async def test_async_archive_api_errors(*, status: int) -> None:
     """Asynchronous HTTP errors use the same public exception contract."""
@@ -120,6 +125,7 @@ async def test_async_archive_api_errors(*, status: int) -> None:
             screen_base_url=SCREEN_EU_BASE_URL,
         ) as client:
             with pytest.raises(expected_exception=CoderPadError) as error:
+                # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
                 _ = await client.screen.tests.project_archive(
                     test_id=11, question_id=_QUESTION_ID
                 )
@@ -148,7 +154,9 @@ def test_archive_invalid_identity(*, test_id: int, question_id: str) -> None:
         assert router.calls.call_count == 0
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.parametrize(
     argnames=("test_id", "question_id"),
     argvalues=[(0, _QUESTION_ID), (11, "invalid/path")],
@@ -164,6 +172,7 @@ async def test_async_archive_invalid_identity(
             with pytest.raises(
                 expected_exception=ValueError, match=r"positive integer|UUID"
             ):
+                # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
                 _ = await client.screen.tests.project_archive(
                     test_id=test_id, question_id=question_id
                 )
@@ -190,7 +199,9 @@ def test_archive_timeout() -> None:
         assert route.call_count == 1
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.parametrize(
     argnames="failure", argvalues=["timeout", "cancellation"]
 )
@@ -209,6 +220,7 @@ async def test_async_archive_transport_errors(*, failure: str) -> None:
         httpx.ReadTimeout if failure == "timeout" else asyncio.CancelledError
     )
     with respx.mock(assert_all_called=False) as router:
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         _ = router.get(url=_URL).mock(side_effect=interrupt)
         async with AsyncCoderPad(
             api_key="interview-key",
@@ -216,6 +228,7 @@ async def test_async_archive_transport_errors(*, failure: str) -> None:
             screen_base_url=SCREEN_EU_BASE_URL,
         ) as client:
             with pytest.raises(expected_exception=exception):
+                # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
                 _ = await client.screen.tests.project_archive(
                     test_id=11, question_id=_QUESTION_ID
                 )

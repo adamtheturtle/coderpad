@@ -50,6 +50,7 @@ def _client(transport: _AsyncScreenTransport, /) -> AsyncCoderPad:
     )
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_async_screen_matches_sync_surface() -> None:
     """The asynchronous namespaces expose equivalent operations."""
@@ -60,7 +61,9 @@ async def test_async_screen_matches_sync_surface() -> None:
     recorder = _AsyncScreenTransport(error=False)
     client = _client(recorder)
     screen = client.screen
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     campaigns = await screen.campaigns.list()
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     invitation = await screen.campaigns.send_invitation(
         campaign_id=campaign_id,
         invitation=ScreenInvitation(
@@ -68,26 +71,36 @@ async def test_async_screen_matches_sync_surface() -> None:
             candidate_name="Ada",
         ),
     )
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     page = await screen.tests.list(start=0, limit=1)
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     test = await screen.tests.get(
         test_id=test_id,
         with_community_stats=True,
     )
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     await screen.tests.cancel(test_id=test_id)
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     await screen.tests.resend(test_id=test_id)
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     await screen.tests.delete(test_id=test_id)
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     report = await screen.tests.report(
         test_id=test_id,
         report_type="full",
         anonymous=True,
         include_rank=False,
     )
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     typed_report = await screen.tests.report_json(
         test_id=test_id,
         with_community_stats=True,
     )
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     webhook = await screen.webhook.get()
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     await screen.webhook.set(url="https://example.com/hook")
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     await screen.webhook.delete()
     assert campaigns[0].id == campaign_id
     assert invitation.id == expected_invitation_id
@@ -102,18 +115,22 @@ async def test_async_screen_matches_sync_surface() -> None:
         "include_rank": "false",
     }
     assert webhook.url == "https://example.com/hook"
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     await client.aclose()
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_async_screen_errors_use_existing_hierarchy() -> None:
     """Async Screen failures map to the shared exception hierarchy."""
     recorder = _AsyncScreenTransport(error=True)
     screen = _client(recorder).screen
     with pytest.raises(expected_exception=AuthenticationError):
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         await screen.campaigns.list()
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_async_report_json_raises_when_no_report() -> None:
     """Async report_json raises LookupError when the test has no
@@ -125,9 +142,11 @@ async def test_async_report_json_raises_when_no_report() -> None:
         expected_exception=LookupError,
         match="Screen test 99 has no scored report",
     ):
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         await screen.tests.report_json(test_id=99)
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_async_tests_all_iterates_pages() -> None:
     """Async tests.all() yields tests across pagination pages."""
@@ -137,9 +156,11 @@ async def test_async_tests_all_iterates_pages() -> None:
         test.candidate_name async for test in client.screen.tests.all(limit=1)
     ]
     assert names == ["Ada", "Grace"]
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     await client.aclose()
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_async_empty_screen_api_key_fails_fast() -> None:
     """Async Screen requests fail before transport when api_key is
@@ -156,16 +177,20 @@ async def test_async_empty_screen_api_key_fails_fast() -> None:
         expected_exception=ValueError,
         match="Screen API key is required",
     ):
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         await client.screen.campaigns.list()
     assert not bool(recorder.transport.calls)
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     await client.aclose()
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_async_manual_invitation() -> None:
     """A manual invitation is sent without invented candidate identity."""
     recorder = _AsyncScreenTransport(error=False)
     async with _client(recorder) as client:
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         _ = await client.screen.campaigns.send_invitation(
             campaign_id=7,
             invitation=ScreenInvitation(send_invitation_email=False),
@@ -175,7 +200,9 @@ async def test_async_manual_invitation() -> None:
     }
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.parametrize(
     argnames="allow_duplicates", argvalues=[None, False, True]
 )
@@ -188,6 +215,7 @@ async def test_async_invitation_duplicate_policy(
     """
     recorder = _AsyncScreenTransport(error=False)
     async with _client(recorder) as client:
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         _ = await client.screen.campaigns.send_invitation(
             campaign_id=7,
             invitation=ScreenInvitation(

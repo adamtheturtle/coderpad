@@ -111,6 +111,7 @@ class AsyncScreenCampaignsNamespace(_AsyncScreenNamespace):
 
     async def list(self) -> builtins.list[ScreenCampaign]:
         """List assessment campaigns."""
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         response = await self._request(
             method="GET", path="/campaigns", params=None, json=None
         )
@@ -123,6 +124,7 @@ class AsyncScreenCampaignsNamespace(_AsyncScreenNamespace):
         if isinstance(campaign_id, bool) or campaign_id <= 0:
             message = "campaign_id must be a positive integer"
             raise ValueError(message)
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         response = await self._request(
             method="GET",
             path=f"/campaigns/{campaign_id}",
@@ -150,6 +152,7 @@ class AsyncScreenCampaignsNamespace(_AsyncScreenNamespace):
             settings=settings,
             team_id=team_id,
         )
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         response = await self._request(
             method="POST",
             path="/campaigns",
@@ -165,6 +168,7 @@ class AsyncScreenCampaignsNamespace(_AsyncScreenNamespace):
         invitation: ScreenInvitation,
     ) -> ScreenInvitationResult:
         """Create a test session and optionally email the candidate."""
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         response = await self._request(
             method="POST",
             path=f"/campaigns/{campaign_id}/actions/send",
@@ -215,6 +219,7 @@ class AsyncScreenTestsNamespace(_AsyncScreenNamespace):
         params.update(
             (key, value) for key, value in values if value is not None
         )
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         response = await self._request(
             method="GET",
             path="/tests",
@@ -256,6 +261,7 @@ class AsyncScreenTestsNamespace(_AsyncScreenNamespace):
         """
         start: int | None = None
         while True:
+            # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
             page = await self.list(
                 campaign_id=campaign_id,
                 status=status,
@@ -289,6 +295,7 @@ class AsyncScreenTestsNamespace(_AsyncScreenNamespace):
         params: dict[str, str | int] = (
             {"withCommunityStats": "true"} if with_community_stats else {}
         )
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         response = await self._request(
             method="GET",
             path=f"/tests/{test_id}",
@@ -299,6 +306,7 @@ class AsyncScreenTestsNamespace(_AsyncScreenNamespace):
 
     async def cancel(self, *, test_id: int) -> None:
         """Cancel a test invitation."""
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         await self._request(
             method="POST",
             path=f"/tests/{test_id}/actions/cancel",
@@ -308,6 +316,7 @@ class AsyncScreenTestsNamespace(_AsyncScreenNamespace):
 
     async def resend(self, *, test_id: int) -> None:
         """Resend a test invitation."""
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         await self._request(
             method="POST",
             path=f"/tests/{test_id}/actions/resend",
@@ -317,6 +326,7 @@ class AsyncScreenTestsNamespace(_AsyncScreenNamespace):
 
     async def delete(self, *, test_id: int) -> None:
         """Delete a test session."""
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         await self._request(
             method="DELETE", path=f"/tests/{test_id}", params=None, json=None
         )
@@ -332,6 +342,7 @@ class AsyncScreenTestsNamespace(_AsyncScreenNamespace):
         that is still running raises the normal 409 error.
         """
         path = screen_question_path(test_id=test_id, question_id=question_id)
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         response = await self._request(
             method="GET",
             path=path + "/ai-assist-conversations",
@@ -354,6 +365,7 @@ class AsyncScreenTestsNamespace(_AsyncScreenNamespace):
         HTTP and transport errors use the same contract as report downloads.
         """
         path = screen_question_path(test_id=test_id, question_id=question_id)
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         response = await self._request(
             method="GET", path=path + "/project", params=None, json=None
         )
@@ -381,6 +393,7 @@ class AsyncScreenTestsNamespace(_AsyncScreenNamespace):
                 params[key] = "true" if value else "false"
             elif value is not None:
                 params[key] = value
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         response = await self._request(
             method="GET",
             path=f"/tests/{test_id}/report",
@@ -413,6 +426,7 @@ class AsyncScreenTestsNamespace(_AsyncScreenNamespace):
         Raises:
             LookupError: If the test exists but has no report yet.
         """
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         test = await self.get(
             test_id=test_id,
             with_community_stats=with_community_stats,
@@ -435,6 +449,7 @@ class AsyncScreenQuestionsNamespace(_AsyncScreenNamespace):
         limit: int | None = None,
     ) -> ScreenQuestionsPage:
         """List summaries with offset pagination and explicit filters."""
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         response = await self._request(
             method="GET",
             path="/questions",
@@ -456,6 +471,7 @@ class AsyncScreenQuestionsNamespace(_AsyncScreenNamespace):
         offsets.
         """
         while True:
+            # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
             page = await self.list(filters=filters, start=start, limit=limit)
             for question in page.questions:
                 yield question
@@ -466,6 +482,7 @@ class AsyncScreenQuestionsNamespace(_AsyncScreenNamespace):
 
     async def get(self, *, question_id: str | UUID) -> ScreenQuestionDetails:
         """Retrieve a complete question by UUID."""
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         response = await self._request(
             method="GET",
             path=screen_bank_question_path(question_id=question_id),
@@ -480,6 +497,7 @@ class AsyncScreenQuestionsNamespace(_AsyncScreenNamespace):
         """Create a question once, returning details and the Location
         header.
         """
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         response = await self._request(
             method="POST",
             path="/questions",
@@ -494,6 +512,7 @@ class AsyncScreenQuestionsNamespace(_AsyncScreenNamespace):
         """Save new content using only explicit writable fields, without
         retries.
         """
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         response = await self._request(
             method="PUT",
             path=screen_bank_question_path(question_id=question_id),
@@ -513,6 +532,7 @@ class AsyncScreenQuestionsNamespace(_AsyncScreenNamespace):
         params: dict[str, str | int] = {}
         if programming_language is not None:
             params["programming_language"] = programming_language
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         response = await self._request(
             method="GET", path=path + "/insights", params=params, json=None
         )
@@ -551,6 +571,7 @@ class AsyncScreenWebhookNamespace(_AsyncScreenNamespace):
 
     async def get(self) -> ScreenWebhook:
         """Retrieve webhook configuration."""
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         response = await self._request(
             method="GET", path="/webhook", params=None, json=None
         )
@@ -558,12 +579,14 @@ class AsyncScreenWebhookNamespace(_AsyncScreenNamespace):
 
     async def set(self, *, url: str) -> None:
         """Set or replace the webhook URL."""
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         await self._request(
             method="POST", path="/webhook", json=url, params=None
         )
 
     async def delete(self) -> None:
         """Delete the webhook configuration."""
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         await self._request(
             method="DELETE", path="/webhook", params=None, json=None
         )
@@ -575,6 +598,7 @@ class AsyncScreenNamespace(_AsyncScreenNamespace):
 
     async def me(self) -> ScreenAccount:
         """Retrieve the Screen key owner and available teams."""
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         response = await self._request(
             method="GET", path="/me", params=None, json=None
         )

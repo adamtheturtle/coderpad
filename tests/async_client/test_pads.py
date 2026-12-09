@@ -18,46 +18,54 @@ from coderpad.types import (
 )
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_list_pads(
     *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """Pads can be listed."""
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     result = await async_coderpad_client.pads.list()
     assert result.total >= 0
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_list_pads_with_sort(
     *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """Pads can be listed with a sort parameter."""
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     result = await async_coderpad_client.pads.list(
         sort=SortOrder.UPDATED_AT_DESC,
     )
     assert result.total >= 0
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_list_pads_with_page(
     *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """Pads can be listed with a page parameter."""
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     result = await async_coderpad_client.pads.list(
         page=2,
     )
     assert result.total >= 0
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_create_pad(
     *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """A pad can be created."""
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     result = await async_coderpad_client.pads.create(
         title="Test Pad",
         language="python",
@@ -65,12 +73,14 @@ async def test_create_pad(
     assert bool(result.id)
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_create_pad_all_params(
     *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """A pad can be created with all parameters."""
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     result = await async_coderpad_client.pads.create(
         title="Test Pad",
         language="python",
@@ -80,22 +90,26 @@ async def test_create_pad_all_params(
     assert bool(result.id)
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_create_pad_minimal(
     *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """A pad can be created with no parameters."""
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     result = await async_coderpad_client.pads.create()
     assert bool(result.id)
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_create_pad_with_language_enum(
     *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """A pad can be created with a Language enum value."""
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     result = await async_coderpad_client.pads.create(
         title="Test Pad",
         language=Language.PYTHON,
@@ -103,6 +117,7 @@ async def test_create_pad_with_language_enum(
     assert bool(result.id)
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_create_pad_from_question(
     *,
@@ -110,54 +125,63 @@ async def test_create_pad_from_question(
     mock_coderpad_api: respx.MockRouter,
 ) -> None:
     """A pad can be spawned from an existing question id."""
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     result = await async_coderpad_client.pads.create(question_id=54321)
     assert bool(result.id)
     request = mock_coderpad_api.calls.last.request
     assert request.content == b"question_id=54321"
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_get_pad(
     *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """A pad can be retrieved by id."""
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     result = await async_coderpad_client.pads.get(
         pad_id="ABC1234",
     )
     assert bool(result.id)
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_update_pad(
     *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """A pad can be updated."""
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     await async_coderpad_client.pads.update(
         pad_id="ABC1234",
         title="Updated Title",
     )
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_update_pad_no_title(
     *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """A pad can be updated without a title."""
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     await async_coderpad_client.pads.update(
         pad_id="ABC1234",
         language="python",
     )
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_update_pad_all_params(
     *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """A pad can be updated with all parameters."""
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     await async_coderpad_client.pads.update(
         pad_id="ABC1234",
         title="Updated Title",
@@ -169,24 +193,28 @@ async def test_update_pad_all_params(
     )
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_get_pad_events(
     *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """Pad events can be retrieved."""
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     result = await async_coderpad_client.pads.get_events(
         pad_id="ABC1234",
     )
     assert result.total >= 0
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_get_pad_events_with_params(
     *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """Pad events can be retrieved with sort and page."""
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     result = await async_coderpad_client.pads.get_events(
         pad_id="ABC1234",
         sort=SortOrder.CREATED_AT_ASC,
@@ -195,18 +223,21 @@ async def test_get_pad_events_with_params(
     assert result.total >= 0
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_get_pad_environment(
     *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """A pad environment can be retrieved."""
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     result = await async_coderpad_client.pads.get_environment(
         environment_id="123",
     )
     assert bool(result.id)
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_live_response_variants(
     *,
@@ -230,20 +261,26 @@ async def test_live_response_variants(
         del headers, params, data, files
         return live_variant_response(method=method, url=url)
 
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     client = AsyncCoderPad(api_key="test-key", transport=_transport)
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     environment = await client.pads.get_environment(
         environment_id="binary",
     )
     assert environment.file_contents[0].contents is None
     assert environment.file_contents[0].binary is True
 
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     organization = await client.organization.get()
     assert organization.id == live_variant_organization_id
     assert organization.single_sign_in_url is None
 
     questions = [
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         await client.questions.get(question_id="custom"),
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         (await client.questions.list())[0],
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         await client.questions.create(
             title="FizzBuzz",
             language="python",
@@ -255,6 +292,7 @@ async def test_live_response_variants(
     )
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_get_history() -> None:
     """Editor history can be retrieved and replayed."""
@@ -290,12 +328,15 @@ async def test_get_history() -> None:
 
     client = AsyncCoderPad(
         api_key="test-key",
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         transport=_history_transport,
     )
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     history = await client.pads.get_history(history_url=history_url)
     assert history.replay() == "hi"
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_get_empty_history() -> None:
     """A Firebase null response becomes an empty history."""
@@ -319,14 +360,17 @@ async def test_get_empty_history() -> None:
 
     client = AsyncCoderPad(
         api_key="test-key",
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         transport=_empty_history_transport,
     )
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     history = await client.pads.get_history(
         history_url="https://example.com/history.json",
     )
     assert not bool(history)
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_get_history_error() -> None:
     """Firebase HTTP errors use the client exception hierarchy."""
@@ -350,14 +394,17 @@ async def test_get_history_error() -> None:
 
     client = AsyncCoderPad(
         api_key="test-key",
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         transport=_error_transport,
     )
     with pytest.raises(expected_exception=NotFoundError):
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         await client.pads.get_history(
             history_url="https://example.com/history.json",
         )
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_all_yields_pads_across_pages() -> None:
     """All() follows pagination until next_page is absent."""
@@ -427,4 +474,5 @@ async def test_all_yields_pads_across_pages() -> None:
     client = AsyncCoderPad(api_key="test-key", transport=_Transport())
     titles = [item.title async for item in client.pads.all()]
     assert titles == ["One", "Two"]
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     await client.aclose()

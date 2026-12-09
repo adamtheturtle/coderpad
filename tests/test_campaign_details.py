@@ -19,6 +19,7 @@ _DURATION = 60
 _CALL_COUNT = 2
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_campaign_definition() -> None:
     """Both clients retain order, nested values, and additive response
@@ -66,6 +67,7 @@ async def test_campaign_definition() -> None:
             screen_api_key="screen-key",
             screen_base_url=SCREEN_EU_BASE_URL,
         ) as async_client:
+            # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
             async_result = await async_client.screen.campaigns.get(
                 campaign_id=121
             )
@@ -88,7 +90,9 @@ async def test_campaign_definition() -> None:
         assert request.content == b""
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.parametrize(argnames="status", argvalues=[401, 404])
 async def test_campaign_errors(*, status: int) -> None:
     """Missing campaigns and invalid credentials keep the public error
@@ -116,11 +120,14 @@ async def test_campaign_errors(*, status: int) -> None:
             with pytest.raises(
                 expected_exception=CoderPadError
             ) as async_error:
+                # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
                 _ = await async_client.screen.campaigns.get(campaign_id=121)
         assert async_error.value.status_code == status
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.parametrize(argnames="campaign_id", argvalues=[0, -1, True])
 async def test_campaign_invalid_id(*, campaign_id: int) -> None:
     """Reject invalid integer identities without sending requests."""
@@ -138,6 +145,7 @@ async def test_campaign_invalid_id(*, campaign_id: int) -> None:
             with pytest.raises(
                 expected_exception=ValueError, match="positive integer"
             ):
+                # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
                 _ = await async_client.screen.campaigns.get(
                     campaign_id=campaign_id
                 )

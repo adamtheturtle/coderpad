@@ -11,6 +11,7 @@ from coderpad.transports import (
 )
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_client_raises_specific_exception() -> None:
     """The async client raises specific exceptions."""
@@ -34,9 +35,11 @@ async def test_client_raises_specific_exception() -> None:
 
     client = AsyncCoderPad(
         api_key="test-key",
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         transport=_error_transport,
     )
     with pytest.raises(
         expected_exception=NotFoundError,
     ):
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         await client.pads.get(pad_id="nonexistent")

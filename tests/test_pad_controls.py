@@ -140,9 +140,13 @@ def test_pad_controls(
         )
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.parametrize(argnames="operation", argvalues=["create", "update"])
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.parametrize(argnames="emails", argvalues=_EMAIL_CASES)
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.parametrize(argnames="enabled", argvalues=[False, True])
 async def test_async_pad_controls(
     *, operation: str, emails: list[str] | None, enabled: bool
@@ -155,6 +159,7 @@ async def test_async_pad_controls(
         ).respond(status_code=200, json=pad_payload())
         async with AsyncCoderPad(api_key="synthetic-key") as client:
             if operation == "create":
+                # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
                 pad = await client.pads.create(
                     title="Interview",
                     language="python3",
@@ -174,6 +179,7 @@ async def test_async_pad_controls(
                 # The empty response list differs from absent metadata.
                 assert pad.allowed_interviewer_emails == []
             else:
+                # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
                 await client.pads.update(
                     pad_id="abcdefgh",
                     title="Interview",
@@ -218,7 +224,9 @@ def test_pad_control_errors(*, operation: str) -> None:
         assert route.call_count == 1
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.parametrize(argnames="operation", argvalues=["create", "update"])
 async def test_async_pad_control_errors(*, operation: str) -> None:
     """Async JSON mutations surface the same API errors without
@@ -232,9 +240,11 @@ async def test_async_pad_control_errors(*, operation: str) -> None:
         async with AsyncCoderPad(api_key="synthetic-key") as client:
             if operation == "create":
                 with pytest.raises(expected_exception=CoderPadError):
+                    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
                     _ = await client.pads.create(allowed_interviewer_emails=[])
             else:
                 with pytest.raises(expected_exception=CoderPadError):
+                    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
                     await client.pads.update(
                         pad_id="abcdefgh", allowed_interviewer_emails=[]
                     )
