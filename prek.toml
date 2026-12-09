@@ -686,7 +686,7 @@ hooks = [
     entry = "uv run --group=dev no-tuple-returns",
     language = "python",
     additional_dependencies = ["uv==0.11.7"],
-    files = { glob = "src/**" },
+    files = { glob = ["src/**", "conftest.py", "docs/**", "scripts/**", "tests/**"] },
     types_or = ["python", "pyi"],
     stages = ["pre-commit"],
     require_serial = true,
@@ -714,12 +714,12 @@ hooks = [
   {
     id = "pydoclint",
     name = "Check Python docstrings",
-    entry = "uv run --group=dev pydoclint src",
+    entry = "uv run --group=dev pydoclint src conftest.py docs scripts tests",
     language = "python",
     pass_filenames = false,
     additional_dependencies = ["uv==0.11.7"],
     stages = ["pre-commit"],
-    files = { glob = ["src/**", "prek.toml", ".pre-commit-config.yaml", "pyproject.toml"] },
+    files = { glob = ["src/**", "prek.toml", ".pre-commit-config.yaml", "pyproject.toml", "conftest.py", "docs/**", "scripts/**", "tests/**"] },
     groups = ["lint-pre-commit"],
   },
   {
@@ -740,12 +740,12 @@ hooks = [
   {
     id = "fixit",
     name = "Check Python code with Fixit",
-    entry = "uv run --project .github/fixit --locked --isolated fixit lint src",
+    entry = "uv run --project .github/fixit --locked --isolated fixit lint src conftest.py docs scripts tests",
     language = "python",
     pass_filenames = false,
     additional_dependencies = ["uv==0.11.7"],
     stages = ["pre-commit"],
-    files = { glob = ["src/**", "pyproject.toml", "prek.toml", ".github/fixit/**"] },
+    files = { glob = ["src/**", "pyproject.toml", "prek.toml", ".github/fixit/**", "conftest.py", "docs/**", "scripts/**", "tests/**"] },
     groups = ["lint-pre-commit"],
   },
 ]
