@@ -143,6 +143,7 @@ class AsyncLanguagesNamespace(_AsyncNamespace):
 
     async def list(self) -> JsonValue:
         """Retrieve the available language and project environments."""
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         response = await self._request(
             method="GET",
             url="/api/languages",
@@ -158,6 +159,7 @@ class AsyncLanguagesNamespace(_AsyncNamespace):
             message = "language must be a nonempty environment identifier."
             raise ValueError(message)
         identifier = quote(string=language, safe="")
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         response = await self._request(
             method="GET",
             url=f"/api/languages/{identifier}",
@@ -174,6 +176,7 @@ class AsyncUserNamespace(_AsyncNamespace):
 
     async def get(self) -> User:
         """Retrieve the key owner's display name and capabilities."""
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         response = await self._request(
             method="GET", url="/api/user", params=None, data=None, files=None
         )
@@ -196,6 +199,7 @@ class AsyncPadsNamespace(_AsyncNamespace):
         list.
         """
         if allowed_interviewer_emails is None:
+            # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
             return await self._request(
                 method=method, url=url, data=data, params=None, files=None
             )
@@ -239,6 +243,7 @@ class AsyncPadsNamespace(_AsyncNamespace):
             params["sort"] = sort
         if cursor is None and page is not None:
             params["page"] = page
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         response = await self._request(
             method="GET",
             url="/api/pads/",
@@ -274,6 +279,7 @@ class AsyncPadsNamespace(_AsyncNamespace):
         cursor: str | None = None
         seen: set[tuple[str | None, int | None]] = {(None, 1)}
         while True:
+            # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
             page = await self.list(sort=sort, page=page_number, cursor=cursor)
             for pad in page:
                 yield pad
@@ -406,6 +412,7 @@ class AsyncPadsNamespace(_AsyncNamespace):
             raise ValueError(message)
         archive = question_upload_file(zip_file=zip_file, directory=directory)
         if archive is not None:
+            # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
             response = await self._request(
                 method="POST",
                 url="/api/pads/",
@@ -420,6 +427,7 @@ class AsyncPadsNamespace(_AsyncNamespace):
                 },
             )
         else:
+            # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
             response = await self._pad_request(
                 method="POST",
                 url="/api/pads/",
@@ -439,6 +447,7 @@ class AsyncPadsNamespace(_AsyncNamespace):
         Returns:
             The pad.
         """
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         response = await self._request(
             method="GET",
             url=f"/api/pads/{pad_id}",
@@ -510,6 +519,7 @@ class AsyncPadsNamespace(_AsyncNamespace):
                 }
             )
         )
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         _ = await self._pad_request(
             method="PUT",
             url=f"/api/pads/{pad_id}",
@@ -540,6 +550,7 @@ class AsyncPadsNamespace(_AsyncNamespace):
             params["sort"] = sort
         if page is not None:
             params["page"] = page
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         response = await self._request(
             method="GET",
             url=f"/api/pads/{pad_id}/events",
@@ -568,6 +579,7 @@ class AsyncPadsNamespace(_AsyncNamespace):
         Returns:
             The pad environment.
         """
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         response = await self._request(
             method="GET",
             url=f"/api/pad_environments/{environment_id}",
@@ -670,6 +682,7 @@ class AsyncQuestionVariantsNamespace:
         self, *, question_id: str | int
     ) -> builtins.list[QuestionVariant]:
         """List the question's language and project-template variants."""
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         response = await self._variant_request(
             method="GET",
             question_id=question_id,
@@ -688,6 +701,7 @@ class AsyncQuestionVariantsNamespace:
         self, *, question_id: str | int, variant_id: str | int
     ) -> QuestionVariant:
         """Fetch a variant belonging to the question."""
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         response = await self._variant_request(
             method="GET",
             question_id=question_id,
@@ -719,6 +733,7 @@ class AsyncQuestionVariantsNamespace:
             file_contents=file_contents,
             solution=solution,
         )
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         response = await self._variant_request(
             method="POST",
             question_id=question_id,
@@ -751,6 +766,7 @@ class AsyncQuestionVariantsNamespace:
             file_contents=file_contents,
             solution=solution,
         )
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         response = await self._variant_request(
             method="PUT",
             question_id=question_id,
@@ -763,6 +779,7 @@ class AsyncQuestionVariantsNamespace:
         self, *, question_id: str | int, variant_id: str | int
     ) -> None:
         """Delete a variant without requiring a JSON response body."""
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         _ = await self._variant_request(
             method="DELETE",
             question_id=question_id,
@@ -816,6 +833,7 @@ class AsyncQuestionsNamespace(_AsyncNamespace):
             params=params,
             pad_types=pad_types,
         )
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         response = await self._request(
             method="GET",
             url=request.path,
@@ -841,6 +859,7 @@ class AsyncQuestionsNamespace(_AsyncNamespace):
         """Yield questions incrementally with filters on every page."""
         page_number = 1
         while True:
+            # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
             page = await self.list(
                 sort=sort, page=page_number, text=text, pad_types=pad_types
             )
@@ -940,11 +959,13 @@ class AsyncQuestionsNamespace(_AsyncNamespace):
             )
         archive = None
         if directory is not None or zip_file is not None:
+            # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
             archive = await asyncio.to_thread(
                 question_upload_file,
                 zip_file=zip_file,
                 directory=directory,
             )
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         response = await self._request(
             method="POST",
             url="/api/questions/",
@@ -977,6 +998,7 @@ class AsyncQuestionsNamespace(_AsyncNamespace):
         Returns:
             The question.
         """
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         response = await self._request(
             method="GET",
             url=f"/api/questions/{question_id}",
@@ -1069,11 +1091,13 @@ class AsyncQuestionsNamespace(_AsyncNamespace):
             )
         archive = None
         if directory is not None or zip_file is not None:
+            # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
             archive = await asyncio.to_thread(
                 question_upload_file,
                 zip_file=zip_file,
                 directory=directory,
             )
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         await self._request(
             method="PUT",
             url=f"/api/questions/{question_id}",
@@ -1102,6 +1126,7 @@ class AsyncQuestionsNamespace(_AsyncNamespace):
         Args:
             question_id: The id of the question.
         """
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         await self._request(
             method="DELETE",
             url=f"/api/questions/{question_id}",
@@ -1135,6 +1160,7 @@ class AsyncOrganizationPadsNamespace(_AsyncNamespace):
             params["sort"] = sort
         if page is not None:
             params["page"] = page
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         response = await self._request(
             method="GET",
             url="/api/organization/pads",
@@ -1188,6 +1214,7 @@ class AsyncOrganizationQuestionsNamespace(
             params["pad_type"] = pad_type
         if language is not None:
             params["language"] = str(object=language)
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         response = await self._request(
             method="GET",
             url="/api/organization/questions",
@@ -1213,6 +1240,7 @@ class AsyncOrganizationQuestionsNamespace(
         """Yield questions incrementally with filters on every page."""
         page_number = 1
         while True:
+            # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
             page = await self.list(
                 sort=sort,
                 page=page_number,
@@ -1251,6 +1279,7 @@ class AsyncOrganizationUsersNamespace(_AsyncNamespace):
         params: dict[str, str | int] = {}
         if email is not None:
             params["email"] = email
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         response = await self._request(
             method="GET",
             url="/api/organization/users",
@@ -1316,6 +1345,7 @@ class AsyncOrganizationNamespace(_AsyncNamespace):
         Returns:
             The organization details.
         """
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         response = await self._request(
             method="GET",
             url="/api/organization",
@@ -1350,6 +1380,7 @@ class AsyncOrganizationNamespace(_AsyncNamespace):
             params["start_time"] = start_time
         if end_time is not None:
             params["end_time"] = end_time
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         response = await self._request(
             method="GET",
             url="/api/organization/stats",
@@ -1369,6 +1400,7 @@ class AsyncOrganizationNamespace(_AsyncNamespace):
         Returns:
             The quota details.
         """
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         response = await self._request(
             method="GET",
             url="/api/quota",
@@ -1460,14 +1492,18 @@ class AsyncCoderPad:
             resolved_transport,
             (AsyncHTTPXTransport, AsyncHTTPX2Transport),
         ):
+            # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
             self._aclose = resolved_transport.aclose
         else:
+            # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
             self._aclose = _noop
         if isinstance(
             screen_transport, (AsyncHTTPXTransport, AsyncHTTPX2Transport)
         ):
+            # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
             self._screen_aclose = screen_transport.aclose
         else:
+            # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
             self._screen_aclose = _noop
         self.organization: AsyncOrganizationNamespace = (
             AsyncOrganizationNamespace(
@@ -1501,6 +1537,7 @@ class AsyncCoderPad:
                 resolved_screen_transport,
                 (AsyncHTTPXTransport, AsyncHTTPX2Transport),
             ):
+                # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
                 self._screen_aclose = resolved_screen_transport.aclose
             self._screen_transport = resolved_screen_transport
             self._screen = AsyncScreenNamespace(
@@ -1513,7 +1550,9 @@ class AsyncCoderPad:
 
     async def aclose(self) -> None:
         """Close the underlying transport."""
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         await self._aclose()
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         await self._screen_aclose()
 
     async def __aenter__(self) -> Self:
@@ -1532,4 +1571,5 @@ class AsyncCoderPad:
         /,
     ) -> None:
         """Exit the async context manager and close."""
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         await self.aclose()

@@ -235,6 +235,7 @@ def test_detailed_get() -> None:
         assert request.headers.get(key="Authorization") is None
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_async_detailed_get() -> None:
     """The asynchronous client exposes the same detailed report models."""
@@ -243,6 +244,7 @@ async def test_async_detailed_get() -> None:
         async with AsyncCoderPad(
             api_key="interview-key", screen_api_key="screen-key"
         ) as client:
+            # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
             result = await client.screen.tests.get(test_id=42)
         _assert_detail(result=result)
         assert dict(route.calls.last.request.url.params) == dict[str, str]()
@@ -327,6 +329,7 @@ def test_detail_errors(*, status: int) -> None:
         assert route.call_count == 1
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_async_detail_error() -> None:
     """Asynchronous permission failures use the same exception
@@ -340,6 +343,7 @@ async def test_async_detail_error() -> None:
             api_key="interview-key", screen_api_key="screen-key"
         ) as client:
             with pytest.raises(expected_exception=CoderPadError) as error:
+                # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
                 _ = await client.screen.tests.get(test_id=42)
         assert error.value.response.status_code == _FORBIDDEN
         assert route.call_count == 1

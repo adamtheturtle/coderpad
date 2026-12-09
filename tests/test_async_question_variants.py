@@ -27,6 +27,7 @@ _VARIANT: dict[str, JsonValue] = {
 }
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_variant_crud(*, respx_mock: respx.MockRouter) -> None:
     """All five operations use nested routes and JSON mutations."""
@@ -36,8 +37,10 @@ async def test_variant_crud(*, respx_mock: respx.MockRouter) -> None:
     updating = respx_mock.put(url=_BASE + "/7").respond(json=_VARIANT)
     deleting = respx_mock.delete(url=_BASE + "/7").respond(status_code=204)
     async with AsyncCoderPad(api_key="variant-key") as client:
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         variants = await client.questions.variants.list(question_id=42)
         assert [variant.id for variant in variants] == [7]
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         variant = await client.questions.variants.get(
             question_id=42, variant_id=7
         )
@@ -45,6 +48,7 @@ async def test_variant_crud(*, respx_mock: respx.MockRouter) -> None:
         assert variant.project_template_id is None
         assert variant.project_template_slug is None
         assert variant.display == "Ruby"
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         created = await client.questions.variants.create(
             question_id=42,
             language="ruby",
@@ -52,12 +56,14 @@ async def test_variant_crud(*, respx_mock: respx.MockRouter) -> None:
             solution="puts 2",
         )
         assert created == variant
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         updated = await client.questions.variants.update(
             question_id=42,
             variant_id=7,
             language="python3",
         )
         assert updated.id == variant.id
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         await client.questions.variants.delete(question_id=42, variant_id=7)
     assert listing.call_count == 1
     assert showing.call_count == 1
@@ -80,10 +86,12 @@ async def test_variant_crud(*, respx_mock: respx.MockRouter) -> None:
     )
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.parametrize(
     argnames="project_template_slug",
     argvalues=["multifile_python", "multifile_typescript"],
 )
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_project_variant_crud(
     *, respx_mock: respx.MockRouter, project_template_slug: str
@@ -110,15 +118,19 @@ async def test_project_variant_crud(
         ),
     ]
     async with AsyncCoderPad(api_key="variant-key") as client:
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         variants = await client.questions.variants.list(question_id=42)
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         variant = await client.questions.variants.get(
             question_id=42, variant_id=7
         )
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         created = await client.questions.variants.create(
             question_id=42,
             language=project_template_slug,
             file_contents=files,
         )
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         updated = await client.questions.variants.update(
             question_id=42, variant_id=7, file_contents=files
         )
@@ -137,7 +149,9 @@ async def test_project_variant_crud(
     }
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.parametrize(argnames="contents", argvalues=["", None])
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_explicit_code_state(
     *, respx_mock: respx.MockRouter, contents: str | None
@@ -147,6 +161,7 @@ async def test_explicit_code_state(
     """
     route = respx_mock.put(url=_BASE + "/7").respond(json=_VARIANT)
     async with AsyncCoderPad(api_key="key") as client:
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         _ = await client.questions.variants.update(
             question_id=42,
             variant_id=7,
@@ -157,6 +172,7 @@ async def test_explicit_code_state(
     }
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.parametrize(
     argnames="files",
     argvalues=[
@@ -172,6 +188,7 @@ async def test_explicit_code_state(
         "[]",
     ],
 )
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_file_payload(
     *,
@@ -181,6 +198,7 @@ async def test_file_payload(
     """File payloads retain overlay flags and decoded paths."""
     route = respx_mock.post(url=_BASE).respond(json=_VARIANT)
     async with AsyncCoderPad(api_key="key") as client:
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         _ = await client.questions.variants.create(
             question_id=42,
             language="react",
@@ -197,7 +215,9 @@ async def test_file_payload(
     }
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.parametrize(argnames="contents", argvalues=["", None])
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_conflicting_sources(*, contents: str | None) -> None:
     """Explicit contents conflict with files even when blank or null."""
@@ -205,6 +225,7 @@ async def test_conflicting_sources(*, contents: str | None) -> None:
         with pytest.raises(
             expected_exception=ValueError, match="cannot be combined"
         ):
+            # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
             _ = await client.questions.variants.create(
                 question_id=42,
                 language="react",
@@ -213,6 +234,7 @@ async def test_conflicting_sources(*, contents: str | None) -> None:
             )
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_flat_list_and_file_response(
     *, respx_mock: respx.MockRouter
@@ -230,6 +252,7 @@ async def test_flat_list_and_file_response(
     }
     _ = respx_mock.get(url=_BASE).respond(json=[payload])
     async with AsyncCoderPad(api_key="key") as client:
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         variants = await client.questions.variants.list(question_id=42)
     assert variants[0].file_contents is not None
     assert variants[0].file_contents[0].hidden is True
@@ -242,6 +265,7 @@ async def test_flat_list_and_file_response(
     ]
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_variant_error(*, respx_mock: respx.MockRouter) -> None:
     """Nested request errors use the existing exception mapping."""
@@ -250,6 +274,7 @@ async def test_variant_error(*, respx_mock: respx.MockRouter) -> None:
     )
     async with AsyncCoderPad(api_key="key") as client:
         with pytest.raises(expected_exception=NotFoundError):
+            # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
             _ = await client.questions.variants.get(
                 question_id=42, variant_id=7
             )
@@ -290,18 +315,21 @@ class _KeywordJSONTransport:
         )
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_legacy_custom_transport() -> None:
     """Legacy form operations work and variants fail before a request."""
     async with AsyncCoderPad(
         api_key="key", transport=_FormOnlyTransport()
     ) as client:
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         page = await client.questions.list()
         assert page.total == 0
         with pytest.raises(expected_exception=TypeError, match="JSON-capable"):
             _ = client.questions.variants
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_custom_keyword_json_transport() -> None:
     """Custom keyword transports can create variants with language
@@ -310,6 +338,7 @@ async def test_custom_keyword_json_transport() -> None:
     async with AsyncCoderPad(
         api_key="key", transport=_KeywordJSONTransport()
     ) as client:
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         variant = await client.questions.variants.create(
             question_id=42, language=Language.RUBY
         )

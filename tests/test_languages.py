@@ -10,7 +10,9 @@ from coderpad import AsyncCoderPad, AuthenticationError, CoderPad
 from coderpad.json_types import JsonValue
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.parametrize(
     argnames="client_type", argvalues=[CoderPad, AsyncCoderPad]
 )
@@ -61,6 +63,7 @@ async def test_language_catalog(
         with pytest.raises(expected_exception=AuthenticationError):
             await _language(client=client, language=None)
     if isinstance(client, AsyncCoderPad):
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         await client.aclose()
     else:
         client.close()
@@ -72,9 +75,10 @@ async def _language(
     """Read through either public client with its declared result type."""
     if isinstance(client, AsyncCoderPad):
         return (
+            # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
             await client.languages.list()
             if language is None
-            else await client.languages.get(language=language)
+            else await client.languages.get(language=language)  # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         )
     return (
         client.languages.list()

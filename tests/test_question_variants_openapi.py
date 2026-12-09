@@ -50,6 +50,7 @@ def test_project_variant_from_spec(*, coderpad_client: CoderPad) -> None:
     ]
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_async_project_variant_from_spec(
     *,
@@ -58,9 +59,11 @@ async def test_async_project_variant_from_spec(
     """The asynchronous client parses project examples served by the
     spec.
     """
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     variants = await async_coderpad_client.questions.variants.list(
         question_id=42
     )
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     variant = await async_coderpad_client.questions.variants.get(
         question_id=42, variant_id=7
     )

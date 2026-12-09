@@ -16,23 +16,27 @@ from coderpad.types import (
 )
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_list_questions(
     *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """Questions can be listed."""
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     result = await async_coderpad_client.questions.list()
     assert result.total >= 0
     assert result[0].ai_assist_custom_system_prompt == "Only provide hints."
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_list_questions_with_params(
     *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """Questions can be listed with sort and page."""
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     result = await async_coderpad_client.questions.list(
         sort=SortOrder.UPDATED_AT_DESC,
         page=1,
@@ -40,12 +44,14 @@ async def test_list_questions_with_params(
     assert result.total >= 0
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_create_question(
     *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """A question can be created."""
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     result = await async_coderpad_client.questions.create(
         title="Test Question",
         language="python",
@@ -54,12 +60,14 @@ async def test_create_question(
     assert result.ai_assist_custom_system_prompt == "Only provide hints."
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_create_question_all_params(
     *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """A question can be created with all parameters."""
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     result = await async_coderpad_client.questions.create(
         title="Test Question",
         language="python",
@@ -79,12 +87,14 @@ async def test_create_question_all_params(
     assert bool(result.id)
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_create_question_with_language_enum(
     *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """A question can be created with a Language enum."""
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     result = await async_coderpad_client.questions.create(
         title="Test Question",
         language=Language.PYTHON,
@@ -92,12 +102,14 @@ async def test_create_question_with_language_enum(
     assert bool(result.id)
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_create_question_with_file_contents(
     *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """A question can be created with file contents."""
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     result = await async_coderpad_client.questions.create(
         title="Multi-file Question",
         language=Language.MULTIFILE_PYTHON,
@@ -115,6 +127,7 @@ async def test_create_question_with_file_contents(
     assert bool(result.id)
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_create_question_with_zip_file(
     *,
@@ -124,6 +137,7 @@ async def test_create_question_with_zip_file(
     """A question can be created with a zip file."""
     zip_path = tmp_path / "project.zip"
     _ = zip_path.write_bytes(data=b"PK\x03\x04fake-zip")
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     result = await async_coderpad_client.questions.create(
         title="Zip Question",
         language=Language.MULTIFILE_JAVA,
@@ -132,6 +146,7 @@ async def test_create_question_with_zip_file(
     assert bool(result.id)
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_create_question_candidate_instructions_body(
     *,
@@ -139,6 +154,7 @@ async def test_create_question_candidate_instructions_body(
     mock_coderpad_api: respx.MockRouter,
 ) -> None:
     """Candidate instructions are serialized into the form body."""
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     await async_coderpad_client.questions.create(
         title="Live Question",
         language="python",
@@ -169,6 +185,7 @@ async def test_create_question_candidate_instructions_body(
     ]
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_create_question_rejects_multiple_content_sources(
     *,
@@ -182,6 +199,7 @@ async def test_create_question_rejects_multiple_content_sources(
         expected_exception=ValueError,
         match="at most one of contents, file_contents, zip_file",
     ):
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         await async_coderpad_client.questions.create(
             title="Conflict",
             language="python",
@@ -191,6 +209,7 @@ async def test_create_question_rejects_multiple_content_sources(
             ],
         )
     with pytest.raises(expected_exception=ValueError, match="zip_file"):
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         await async_coderpad_client.questions.create(
             title="Conflict",
             language="python",
@@ -199,12 +218,14 @@ async def test_create_question_rejects_multiple_content_sources(
         )
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_get_question(
     *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """A question can be retrieved by id."""
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     result = await async_coderpad_client.questions.get(
         question_id="123",
     )
@@ -212,36 +233,42 @@ async def test_get_question(
     assert result.ai_assist_custom_system_prompt == "Only provide hints."
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_update_question(
     *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """A question can be updated."""
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     await async_coderpad_client.questions.update(
         question_id="123",
         title="Updated Question",
     )
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_update_question_no_title(
     *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """A question can be updated without a title."""
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     await async_coderpad_client.questions.update(
         question_id="123",
         language="ruby",
     )
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_update_question_all_params(
     *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """A question can be updated with all params."""
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     await async_coderpad_client.questions.update(
         question_id="123",
         title="Updated",
@@ -261,12 +288,14 @@ async def test_update_question_all_params(
     )
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_update_question_with_file_contents(
     *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """A question can be updated with file contents."""
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     await async_coderpad_client.questions.update(
         question_id="123",
         file_contents=[
@@ -278,6 +307,7 @@ async def test_update_question_with_file_contents(
     )
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_update_question_with_zip_file(
     *,
@@ -287,12 +317,14 @@ async def test_update_question_with_zip_file(
     """A question can be updated with a zip file."""
     zip_path = tmp_path / "project.zip"
     _ = zip_path.write_bytes(data=b"PK\x03\x04fake-zip")
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     await async_coderpad_client.questions.update(
         question_id="123",
         zip_file=zip_path,
     )
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_update_question_candidate_instructions_body(
     *,
@@ -300,6 +332,7 @@ async def test_update_question_candidate_instructions_body(
     mock_coderpad_api: respx.MockRouter,
 ) -> None:
     """Candidate instructions are serialized into the form body."""
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     await async_coderpad_client.questions.update(
         question_id="123",
         candidate_instructions=[
@@ -325,6 +358,7 @@ async def test_update_question_candidate_instructions_body(
     ]
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_update_question_ai_assist_system_prompt_body(
     *,
@@ -332,6 +366,7 @@ async def test_update_question_ai_assist_system_prompt_body(
     mock_coderpad_api: respx.MockRouter,
 ) -> None:
     """AI Assist's system prompt is serialized into the form body."""
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     await async_coderpad_client.questions.update(
         question_id="123",
         ai_assist_custom_system_prompt="Only provide hints.",
@@ -343,6 +378,7 @@ async def test_update_question_ai_assist_system_prompt_body(
     ]
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_update_question_rejects_multiple_content_sources(
     *,
@@ -353,6 +389,7 @@ async def test_update_question_rejects_multiple_content_sources(
     zip_path = tmp_path / "project.zip"
     _ = zip_path.write_bytes(data=b"PK\x03\x04fake-zip")
     with pytest.raises(expected_exception=ValueError, match="at most one"):
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         await async_coderpad_client.questions.update(
             question_id="1",
             contents="print(1)",
@@ -360,18 +397,22 @@ async def test_update_question_rejects_multiple_content_sources(
         )
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_delete_question(
     *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """A question can be deleted."""
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     await async_coderpad_client.questions.delete(
         question_id="123",
     )
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.parametrize(argnames="shared", argvalues=[None, False, True])
 async def test_question_sharing_and_database(
     *,
@@ -382,6 +423,7 @@ async def test_question_sharing_and_database(
     """Question writes preserve optional sharing and database
     association.
     """
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     _ = await async_coderpad_client.questions.create(
         title="Question",
         language="python",
@@ -399,6 +441,7 @@ async def test_question_sharing_and_database(
     if shared is not None:
         expected_create["question[shared]"] = [str(object=shared).lower()]
     assert create_body == expected_create
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     await async_coderpad_client.questions.update(
         question_id="123",
         shared=shared,
@@ -413,6 +456,7 @@ async def test_question_sharing_and_database(
     assert update_body == expected_update
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_project_question_file_overlays(
     *,
@@ -427,6 +471,7 @@ async def test_project_question_file_overlays(
         QuestionFileContent(path="obsolete.py", deleted=True),
         QuestionFileContent(path="empty.py", contents="", hidden=False),
     ]
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     _ = await async_coderpad_client.questions.create(
         title="Project", language="python", file_contents=files
     )
@@ -444,6 +489,7 @@ async def test_project_question_file_overlays(
         {"path": "empty.py", "contents": "", "hidden": False},
     ]
     assert json.loads(s=create_body["question[file_contents]"][0]) == expected
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     await async_coderpad_client.questions.update(
         question_id="123", file_contents=files
     )
@@ -451,6 +497,7 @@ async def test_project_question_file_overlays(
         qs=mock_coderpad_api.calls.last.request.content.decode()
     )
     assert json.loads(s=update_body["question[file_contents]"][0]) == expected
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     await async_coderpad_client.questions.update(
         question_id="123", file_contents=[]
     )

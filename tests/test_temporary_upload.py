@@ -73,7 +73,9 @@ def test_upload(*, content: bytes) -> None:
         _assert_upload(request=route.calls.last.request, content=content)
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.parametrize(
     argnames="content",
     argvalues=[b"", _ARCHIVE, b"x" * _LIMIT],
@@ -92,6 +94,7 @@ async def test_async_upload(*, content: bytes) -> None:
             screen_api_key="screen-key",
             default_headers=_HEADERS,
         ) as client:
+            # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
             result = await client.screen.temporary_files.upload(
                 content=content
             )
@@ -116,6 +119,7 @@ def test_httpx2_upload(*, httpx2_mock: respx.Router) -> None:
     assert route.call_count == 1
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_async_httpx2_upload(*, httpx2_mock: respx.Router) -> None:
     """Asynchronous HTTPX2 requests use raw bytes without re-encoding."""
@@ -129,7 +133,7 @@ async def test_async_httpx2_upload(*, httpx2_mock: respx.Router) -> None:
         default_headers=_HEADERS,
     ) as client:
         assert (
-            await client.screen.temporary_files.upload(content=_ARCHIVE)
+            await client.screen.temporary_files.upload(content=_ARCHIVE)  # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         ).id == _ID
     _assert_upload(request=route.calls.last.request, content=_ARCHIVE)
     assert route.call_count == 1
@@ -150,6 +154,7 @@ def test_oversize_upload() -> None:
         assert router.calls.call_count == 0
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_async_oversize_upload() -> None:
     """Async oversize bodies also fail locally before networking
@@ -162,6 +167,7 @@ async def test_async_oversize_upload() -> None:
             with pytest.raises(
                 expected_exception=ValueError, match="52428800"
             ):
+                # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
                 _ = await client.screen.temporary_files.upload(
                     content=b"x" * (_LIMIT + 1)
                 )
@@ -188,7 +194,9 @@ def test_upload_api_errors(*, status: int) -> None:
         assert route.call_count == 1
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.parametrize(argnames="status", argvalues=[400, 403])
 async def test_async_upload_api_errors(*, status: int) -> None:
     """Async uploads preserve permission and bad-request errors without
@@ -202,6 +210,7 @@ async def test_async_upload_api_errors(*, status: int) -> None:
             api_key="interview-key", screen_api_key="screen-key"
         ) as client:
             with pytest.raises(expected_exception=CoderPadError) as error:
+                # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
                 _ = await client.screen.temporary_files.upload(
                     content=_ARCHIVE
                 )
@@ -256,6 +265,7 @@ def test_non_callable_binary_transports() -> None:
         _ = require_async_binary_transport(transport=object())
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_async_json_only_transport() -> None:
     """A JSON-only async transport remains usable for existing
@@ -285,13 +295,16 @@ async def test_async_json_only_transport() -> None:
     async with AsyncCoderPad(
         api_key="interview-key",
         screen_api_key="screen-key",
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         screen_transport=json_only,
     ) as client:
         expected_id = 7
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         assert (await client.screen.campaigns.list())[0].id == expected_id
         with pytest.raises(
             expected_exception=TypeError, match="binary-capable"
         ):
+            # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
             _ = await client.screen.temporary_files.upload(content=_ARCHIVE)
     assert calls == [
         ("GET", f"{SCREEN_US_BASE_URL}/assessment/api/v1.1/campaigns")

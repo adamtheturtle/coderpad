@@ -70,6 +70,7 @@ def test_account_introspection(*, name: str | None) -> None:
         _assert_headers(router=router)
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_async_account_introspection() -> None:
     """Async calls use the same independent contracts."""
@@ -78,7 +79,9 @@ async def test_async_account_introspection() -> None:
         async with AsyncCoderPad(
             api_key="interview-key", screen_api_key="screen-key"
         ) as client:
+            # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
             user = await client.user.get()
+            # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
             account = await client.screen.me()
         assert user.name is None
         assert user.allow_pad_creation is False
@@ -112,7 +115,9 @@ def test_account_authentication_errors(*, path: str) -> None:
             assert error.value.status_code == HTTPStatus.UNAUTHORIZED
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.parametrize(
     argnames="path",
     argvalues=[
@@ -132,6 +137,7 @@ async def test_async_account_authentication_errors(*, path: str) -> None:
             api_key="bad", screen_api_key="bad"
         ) as client:
             operation = (
+                # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
                 client.user.get if path.endswith("/user") else client.screen.me
             )
             with pytest.raises(

@@ -16,13 +16,17 @@ from tests.openapi_mock import parse_json_mapping
 from tests.pad_fixtures import pad_payload
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.parametrize(
     argnames="client_type", argvalues=[CoderPad, AsyncCoderPad]
 )
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.parametrize(
     argnames="source", argvalues=["template", "files", "zip", "directory"]
 )
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.parametrize(argnames="emails", argvalues=[None, []])
 async def test_project_pad(
     *,
@@ -63,6 +67,7 @@ async def test_project_pad(
                     allowed_interviewer_emails=emails,
                 )
             if isinstance(client, AsyncCoderPad):
+                # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
                 await client.aclose()
             else:
                 client.close()
@@ -84,6 +89,7 @@ async def test_project_pad(
             allowed_interviewer_emails=emails,
         )
         if isinstance(client, AsyncCoderPad):
+            # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
             await client.aclose()
         else:
             client.close()
@@ -121,10 +127,13 @@ async def test_project_pad(
                 ]
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.parametrize(
     argnames="client_type", argvalues=[CoderPad, AsyncCoderPad]
 )
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.parametrize(
     argnames="source", argvalues=["contents", "files", "zip", "directory"]
 )
@@ -148,6 +157,7 @@ async def test_question_seed_rejects_starter_content(
             allowed_interviewer_emails=None,
         )
     if isinstance(client, AsyncCoderPad):
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         await client.aclose()
     else:
         client.close()
@@ -166,6 +176,7 @@ async def _create(
 ) -> Pad:
     """Exercise each public client without losing its declared result type."""
     if isinstance(client, AsyncCoderPad):
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         return await client.pads.create(
             language=language,
             contents=contents,

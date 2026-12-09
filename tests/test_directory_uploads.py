@@ -46,6 +46,7 @@ async def _upload(
     """Upload using one of the four public create/update methods."""
     result: Question | Awaitable[Question] | Awaitable[None] | None
     if create:
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         result = client.questions.create(
             title="Directory upload",
             language="multifile_python",
@@ -55,6 +56,7 @@ async def _upload(
             zip_file=zip_file,
         )
     else:
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         result = client.questions.update(
             question_id="123",
             directory=directory,
@@ -93,12 +95,15 @@ def _archive_contents(*, router: respx.MockRouter) -> dict[str, bytes]:
         return {name: archive.read(name=name) for name in archive.namelist()}
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.parametrize(
     argnames="client_type",
     argvalues=[CoderPad, AsyncCoderPad],
     ids=["sync", "async"],
 )
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.parametrize(argnames="create", argvalues=[True, False])
 async def test_directory_preserves_files(
     *,
@@ -135,12 +140,15 @@ async def test_directory_preserves_files(
         assert _archive_contents(router=mock_coderpad_api) == expected
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.parametrize(
     argnames="client_type",
     argvalues=[CoderPad, AsyncCoderPad],
     ids=["sync", "async"],
 )
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.parametrize(argnames="create", argvalues=[True, False])
 async def test_staged_directory(
     *,
@@ -194,12 +202,15 @@ async def test_staged_directory(
         }
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.parametrize(
     argnames="client_type",
     argvalues=[CoderPad, AsyncCoderPad],
     ids=["sync", "async"],
 )
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.parametrize(argnames="create", argvalues=[True, False])
 async def test_empty_directory(
     *,
@@ -221,13 +232,17 @@ async def test_empty_directory(
         assert _archive_contents(router=mock_coderpad_api) == {}
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.parametrize(
     argnames="client_type",
     argvalues=[CoderPad, AsyncCoderPad],
     ids=["sync", "async"],
 )
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.parametrize(argnames="create", argvalues=[True, False])
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.parametrize(argnames="existing_file", argvalues=[True, False])
 async def test_invalid_directory(
     *,
@@ -258,13 +273,17 @@ async def test_invalid_directory(
         assert len(mock_coderpad_api.calls) == 0
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.parametrize(
     argnames="client_type",
     argvalues=[CoderPad, AsyncCoderPad],
     ids=["sync", "async"],
 )
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.parametrize(argnames="create", argvalues=[True, False])
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.parametrize(
     argnames="source", argvalues=["contents", "file_contents", "zip_file"]
 )
@@ -292,13 +311,17 @@ async def test_conflicting_directory_content(
         assert len(mock_coderpad_api.calls) == 0
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.parametrize(
     argnames="client_type",
     argvalues=[CoderPad, AsyncCoderPad],
     ids=["sync", "async"],
 )
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.parametrize(argnames="create", argvalues=[True, False])
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.parametrize(argnames="target_directory", argvalues=[True, False])
 async def test_directory_symlinks(
     *,

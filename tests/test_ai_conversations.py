@@ -116,7 +116,9 @@ def test_conversations(*, question_id: str | UUID) -> None:
         assert request.headers["API-Key"] == "screen-key"
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.parametrize(
     argnames="question_id", argvalues=[_QUESTION_ID, UUID(hex=_QUESTION_ID)]
 )
@@ -127,6 +129,7 @@ async def test_async_conversations(*, question_id: str | UUID) -> None:
         async with AsyncCoderPad(
             api_key="interview-key", screen_api_key="screen-key"
         ) as client:
+            # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
             result = await client.screen.tests.ai_assist_conversations(
                 test_id=11, question_id=question_id
             )
@@ -161,7 +164,9 @@ def test_empty_conversations(*, payload: dict[str, JsonValue]) -> None:
     )
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.parametrize(
     argnames="payload", argvalues=[{}, {"conversations": []}]
 )
@@ -176,6 +181,7 @@ async def test_async_empty_conversations(
             api_key="interview-key", screen_api_key="screen-key"
         ) as client:
             assert (
+                # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
                 await client.screen.tests.ai_assist_conversations(
                     test_id=11, question_id=_QUESTION_ID
                 )
@@ -203,7 +209,9 @@ def test_conversation_errors(*, status: int) -> None:
         assert route.call_count == 1
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.parametrize(argnames="status", argvalues=[404, 409])
 async def test_async_conversation_errors(*, status: int) -> None:
     """Asynchronous API errors have the same status and no retry."""
@@ -215,6 +223,7 @@ async def test_async_conversation_errors(*, status: int) -> None:
             api_key="interview-key", screen_api_key="screen-key"
         ) as client:
             with pytest.raises(expected_exception=CoderPadError) as error:
+                # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
                 _ = await client.screen.tests.ai_assist_conversations(
                     test_id=11, question_id=_QUESTION_ID
                 )

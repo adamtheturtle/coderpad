@@ -149,10 +149,13 @@ def test_insights(*, question_id: str | UUID, language: str | None) -> None:
         assert request.content == b""
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.parametrize(
     argnames="question_id", argvalues=[_ID, UUID(hex=_ID)]
 )
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.parametrize(argnames="language", argvalues=[None, "C++ & Python"])
 async def test_async_insights(
     *, question_id: str | UUID, language: str | None
@@ -165,6 +168,7 @@ async def test_async_insights(
         async with AsyncCoderPad(
             api_key="interview-key", screen_api_key="screen-key"
         ) as client:
+            # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
             result = await client.screen.questions.insights(
                 question_id=question_id, programming_language=language
             )
@@ -204,7 +208,9 @@ def test_partial_insights(*, payload: dict[str, JsonValue]) -> None:
         assert result.model_dump(exclude_unset=True) == payload
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.parametrize(
     argnames="payload",
     argvalues=[
@@ -228,6 +234,7 @@ async def test_async_partial_insights(
         async with AsyncCoderPad(
             api_key="interview-key", screen_api_key="screen-key"
         ) as client:
+            # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
             result = await client.screen.questions.insights(question_id=_ID)
         assert result.model_dump(exclude_unset=True) == payload
 
@@ -252,7 +259,9 @@ def test_insight_errors(*, status: int) -> None:
         assert route.call_count == 1
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.parametrize(argnames="status", argvalues=[400, 404])
 async def test_async_insight_errors(*, status: int) -> None:
     """Async HTTP errors use the same exception contract without
@@ -266,6 +275,7 @@ async def test_async_insight_errors(*, status: int) -> None:
             api_key="interview-key", screen_api_key="screen-key"
         ) as client:
             with pytest.raises(expected_exception=CoderPadError) as error:
+                # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
                 _ = await client.screen.questions.insights(question_id=_ID)
         assert error.value.status_code == status
         assert route.call_count == 1

@@ -27,6 +27,7 @@ def test_custom_base_url() -> None:
     assert client.base_url == "https://custom.example.com"
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_custom_transport(
     *,
@@ -39,27 +40,33 @@ async def test_custom_transport(
         api_key="test-key",
         transport=transport,
     )
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     result = await client.pads.list()
     assert result.total >= 0
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_mock_api_available(
     *,
     async_coderpad_client: AsyncCoderPad,
 ) -> None:
     """The mock API fixture provides a working mock."""
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     result = await async_coderpad_client.pads.list()
     assert result.total >= 0
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_aclose() -> None:
     """The client can be closed."""
     client = AsyncCoderPad(api_key="test-key")
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     await client.aclose()
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_async_context_manager() -> None:
     """The client can be used as an async context manager."""
@@ -69,6 +76,7 @@ async def test_async_context_manager() -> None:
         assert isinstance(client, AsyncCoderPad)
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_close_transport_without_aclose() -> None:
     """Closing works when transport has no aclose."""
@@ -103,11 +111,15 @@ async def test_close_transport_without_aclose() -> None:
         api_key="test-key",
         transport=_NoCloseTransport(),
     )
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     assert (await client.pads.list()).total == 0
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     await client.aclose()
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     assert (await client.pads.list()).total == 0
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_default_headers_merged_preserving_authorization() -> None:
     """Default headers merge while Authorization stays the API
@@ -124,9 +136,11 @@ async def test_default_headers_merged_preserving_authorization() -> None:
         "User-Agent": "coderpad-tests",
         "Authorization": 'Token token="secret"',
     }
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     await client.aclose()
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_default_headers_merged_preserving_screen_api_key() -> None:
     """Default headers merge while Screen API-Key stays the Screen key."""
@@ -142,9 +156,11 @@ async def test_default_headers_merged_preserving_screen_api_key() -> None:
         "User-Agent": "coderpad-tests",
         "API-Key": "screen-secret",
     }
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     await client.aclose()
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_limits_forwarded_to_default_transport() -> None:
     """AsyncCoderPad forwards limits to the default transport."""
@@ -153,9 +169,11 @@ async def test_limits_forwarded_to_default_transport() -> None:
     transport = client.pads.transport
     assert isinstance(transport, AsyncHTTPXTransport)
     assert transport.limits is limits
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     await client.aclose()
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_timeout_forwarded_to_default_transport() -> None:
     """AsyncCoderPad forwards timeout to the default transport."""
@@ -164,9 +182,11 @@ async def test_timeout_forwarded_to_default_transport() -> None:
     transport = client.pads.transport
     assert isinstance(transport, AsyncHTTPXTransport)
     assert transport.timeout == timeout
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     await client.aclose()
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_proxy_forwarded_to_default_transport() -> None:
     """AsyncCoderPad forwards proxy to the default transport."""
@@ -175,9 +195,11 @@ async def test_proxy_forwarded_to_default_transport() -> None:
     transport = client.pads.transport
     assert isinstance(transport, AsyncHTTPXTransport)
     assert transport.proxy == proxy
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     await client.aclose()
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_screen_lazy_requires_api_key() -> None:
     """Accessing screen without a Screen API key raises ValueError."""
@@ -187,9 +209,11 @@ async def test_screen_lazy_requires_api_key() -> None:
         match="screen_api_key",
     ):
         _ = client.screen
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     await client.aclose()
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_screen_lazy_initialized_once() -> None:
     """Screen namespace is created on first access and reused."""
@@ -200,9 +224,11 @@ async def test_screen_lazy_initialized_once() -> None:
     first = client.screen
     second = client.screen
     assert first is second
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     await client.aclose()
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_screen_with_provided_transport() -> None:
     """Providing screen_transport closes that transport with the
@@ -215,4 +241,5 @@ async def test_screen_with_provided_transport() -> None:
         screen_transport=transport,
     )
     assert client.screen.headers["API-Key"] == "screen-key"
+    # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
     await client.aclose()
