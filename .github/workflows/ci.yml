@@ -25,8 +25,10 @@ jobs:
           enable-cache: true
           cache-dependency-glob: '**/pyproject.toml'
       - name: Check contracts
-        run: uv run --group=dev --group=crosshair crosshair check --analysis_kind=PEP316
-          coderpad._variant_content.variant_attributes
+        run: >-
+          uv run --group=dev --group=crosshair
+          crosshair check --analysis_kind=PEP316 --max_uninteresting_iterations=20
+          src/coderpad/
 
   build:
     strategy:

@@ -16,7 +16,7 @@ from coderpad.types import (
 UNSET = QuestionVariantUnset.OMITTED
 
 
-# The client entry points check argument types before calling this helper.
+@beartype
 def variant_attributes(
     *,
     language: Language | str | None,
