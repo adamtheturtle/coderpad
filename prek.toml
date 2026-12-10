@@ -291,7 +291,7 @@ hooks = [
     id = "vulture-docs",
     priority = 510,
     name = "vulture docs",
-    entry = 'uv run --group=dev doccmd --no-write-to-file --example-workers 0 --language=python --command="vulture --exclude .venv"',
+    entry = "uv run --locked --group=dev python vulture_docs.py",
     language = "python",
     types_or = [
       "markdown",
