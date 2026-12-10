@@ -279,8 +279,7 @@ hooks = [
     id = "vulture",
     priority = 510,
     name = "vulture",
-    # Documentation hooks create short-lived doccmd_* files during this scan.
-    entry = "uv run --group=dev -m vulture --exclude .venv,doccmd_ .",
+    entry = "uv run --group=dev -m vulture .",
     language = "python",
     types_or = ["python"],
     pass_filenames = false,
@@ -292,7 +291,7 @@ hooks = [
     id = "vulture-docs",
     priority = 510,
     name = "vulture docs",
-    entry = 'uv run --group=dev doccmd --no-write-to-file --example-workers 0 --language=python --command="vulture"',
+    entry = "uv run --group=dev python scripts/vulture_docs.py",
     language = "python",
     types_or = [
       "markdown",

@@ -51,7 +51,7 @@ dev = [
     "deptry==0.25.1",
     "doc8==2.0.0",
     "doc8-inline-markup==2026.11.18.3",
-    "doccmd==2026.9.16.1",
+    "doccmd==2026.12.10",
     "furo==2025.12.19",
     "import-linter==2.17",
     "interrogate==1.7.0",
@@ -350,7 +350,7 @@ ignore = [
 ]
 
 [tool.vulture]
-exclude = [ ".venv" ]
+exclude = [ "*/doccmd_*.py", "*/doccmd_*/*", ".venv" ]
 # Ideally we would limit the paths to the source code where we want to ignore names,
 # but Vulture does not enable this.
 ignore_names = [
