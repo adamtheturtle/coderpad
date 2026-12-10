@@ -291,7 +291,7 @@ hooks = [
     id = "vulture-docs",
     priority = 510,
     name = "vulture docs",
-    entry = "uv run --locked --group=dev python vulture_docs.py",
+    entry = "uv run --group=dev python scripts/vulture_docs.py",
     language = "python",
     types_or = [
       "markdown",
