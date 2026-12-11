@@ -113,7 +113,7 @@ See the `full documentation <https://adamtheturtle.github.io/coderpad/>`__.
    :target: https://github.com/adamtheturtle/coderpad/actions
 .. |PyPI| image:: https://badge.fury.io/py/coderpad-py.svg
    :target: https://badge.fury.io/py/coderpad-py
-.. |minimum-python-version| replace:: 3.12
+.. |minimum-python-version| replace:: 3.13
 
 Environment discovery
 ---------------------
