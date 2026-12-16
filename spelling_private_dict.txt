@@ -45,6 +45,7 @@ readme
 refactoring
 regex
 repo
+reportIncompatibleMethodOverride
 reportPrivateUsage
 respx
 str
