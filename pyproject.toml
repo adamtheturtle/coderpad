@@ -55,21 +55,11 @@ dev = [
     "import-linter==2.17",
     "interrogate==1.7.0",
     "mypy==2.5.0",
-    # Pin the mypy 2.5 fixes for both pip and uv until release.
-    """\
-    mypy-pytest-parametrize @ \
-    git+https://github.com/adamtheturtle/mypy-pytest-parametrize.git@3a85ed747f64f90a171900243a95ba3a5d22fc54\
-    """,
-    """\
-    mypy-strict-kwargs @ \
-    git+https://github.com/adamtheturtle/mypy-strict-kwargs.git@36230f94b5e04ad96c530176fe85375885e18b95\
-    """,
+    "mypy-pytest-parametrize==2026.12.16",
+    "mypy-strict-kwargs==2026.12.16",
     "myst-parser==5.2.0",
     "no-defaults==2026.12.12",
-    """\
-    no-tuple-returns @ \
-    git+https://github.com/adamtheturtle/no-tuple-returns.git@1a64661a64a82ea3bfd859743801d612725a0307\
-    """,
+    "no-tuple-returns==2026.12.16",
     "openapi-mock==2026.12.12",
     "patch-linter==1.0.0",
     "prek==0.6.1",
