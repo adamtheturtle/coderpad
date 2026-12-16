@@ -54,9 +54,9 @@ dev = [
     "furo==2025.12.19",
     "import-linter==2.17",
     "interrogate==1.7.0",
-    "mypy==2.4.1",
-    "mypy-pytest-parametrize==2026.12.12",
-    "mypy-strict-kwargs==2026.10.19",
+    "mypy==2.5.0",
+    "mypy-pytest-parametrize",
+    "mypy-strict-kwargs",
     "myst-parser==5.2.0",
     "no-defaults==2026.12.12",
     "no-tuple-returns==2026.12.7",
@@ -132,6 +132,10 @@ version_scheme = "post-release"
 # Remove this source override when the fix ships on PyPI.
 # https://github.com/15r10nk/format-dedent/issues/6
 sources.format-dedent = { git = "https://github.com/adamtheturtle/format-dedent.git", rev = "3cb0f30cf028725f32b8dcd11151e69f997f108e" }
+# Use these commits until the mypy 2.5 fixes are released.
+sources.mypy-pytest-parametrize = { git = "https://github.com/adamtheturtle/mypy-pytest-parametrize.git", rev = "3a85ed747f64f90a171900243a95ba3a5d22fc54" }
+sources.mypy-strict-kwargs = { git = "https://github.com/adamtheturtle/mypy-strict-kwargs.git", rev = "d1c8464836d65b0c9fbf0d11126b0f5cbe17d58c" }
+sources.no-tuple-returns = { git = "https://github.com/adamtheturtle/no-tuple-returns.git", rev = "1a64661a64a82ea3bfd859743801d612725a0307" }
 
 [tool.ruff]
 line-length = 79

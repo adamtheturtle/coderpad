@@ -922,8 +922,8 @@ class CustomDatabase(_APIModel):
     # the fields as incompatible method overrides. Pydantic plans to remove
     # both deprecated methods in v3:
     # https://github.com/pydantic/pydantic/issues/10033#issuecomment-2308952116.
-    schema: str  # type: ignore[assignment]  # pyright: ignore[reportIncompatibleMethodOverride]  # pyrefly: ignore[bad-override]  # ty: ignore[incompatible-attribute-override]
-    schema_json: CustomDatabaseSchema  # type: ignore[assignment]  # pyright: ignore[reportIncompatibleMethodOverride]  # pyrefly: ignore[bad-override]  # ty: ignore[incompatible-attribute-override]
+    schema: str  # mypy: ignore[assignment]  # pyright: ignore[reportIncompatibleMethodOverride]  # pyrefly: ignore[bad-override]  # ty: ignore[incompatible-attribute-override]
+    schema_json: CustomDatabaseSchema  # mypy: ignore[assignment]  # pyright: ignore[reportIncompatibleMethodOverride]  # pyrefly: ignore[bad-override]  # ty: ignore[incompatible-attribute-override]
 
     @classmethod
     def from_dict(
