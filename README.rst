@@ -137,14 +137,20 @@ An empty final file returns an empty string.
 
 .. code-block:: python
 
-   def read_catalogue(client):
-       page = client.organization.content_items(library="org")
-       return page, client.pads.artifacts(pad_id="demo")
+   """Read a catalogue page and campaign settings."""
 
-.. code-block:: python
+   from coderpad import AsyncCoderPad, CoderPad
+   from coderpad.review import Automation, ContentPage
 
-   async def read_campaign(async_client):
-       return await async_client.screen.campaigns.automation(campaign_id=1)
+
+   def read_catalogue(*, client: CoderPad) -> ContentPage:
+       """Get the first page of organization questions."""
+       return client.organization.content_items(library="org")
+
+
+   async def read_campaign(*, client: AsyncCoderPad) -> Automation:
+       """Get the saved rules for one campaign."""
+       return await client.screen.campaigns.automation(campaign_id=1)
 
 Adding an external question creates and activates a new environment on every call.
 Saving automation replaces the complete configuration.
