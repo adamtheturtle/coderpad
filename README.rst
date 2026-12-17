@@ -165,6 +165,5 @@ Pass ``page.pagination.next_cursor`` with the same filters to request the next p
 Calling ``client.screen.campaigns.list()`` still returns all campaigns.
 Use ``ScreenQuestionFilters(cursor=..., team_id=...)`` for a team question page.
 
-Interview language discovery accepts ``environment_type="project_template"``
-or ``environment_type="single_file"``.
+Interview language discovery accepts ``environment_type="project_template"`` or ``environment_type="single_file"``.
 Use ``is_draft=True`` to list, create or update draft questions.

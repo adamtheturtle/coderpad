@@ -136,7 +136,9 @@ class ScreenCampaignsNamespace(_ScreenNamespace):
         sort: str | None = None,
         order: Literal["asc", "desc"] | None = None,
     ) -> CampaignPage:
-        """Read a filtered page. Pass next_cursor with the same filters."""
+        """Read a filtered page. Pass next_cursor with the same
+        filters.
+        """
         params: dict[str, str | int] = {"limit": limit}
         values = {
             "cursor": cursor,

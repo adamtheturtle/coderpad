@@ -932,7 +932,9 @@ class ScreenCampaignCreation(_CampaignRequestModel):
 
 @beartype
 class ScreenCreatedCampaign(_APIModel):
-    """The campaign ID and any full campaign fields returned on creation."""
+    """The campaign ID and any full campaign fields returned on
+    creation.
+    """
 
     model_config: ClassVar[ConfigDict] = ConfigDict(
         frozen=True, extra="allow", strict=True
