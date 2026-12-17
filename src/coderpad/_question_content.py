@@ -113,10 +113,15 @@ def question_upload_file(
 
 @beartype
 def question_setting_fields(
-    *, shared: bool | None, custom_database_id: int | None
+    *,
+    shared: bool | None,
+    custom_database_id: int | None,
+    is_draft: bool | None,
 ) -> dict[str, str]:
     """Encode supplied question sharing and custom database settings."""
     fields: dict[str, str] = {}
+    if is_draft is not None:
+        fields["question[is_draft]"] = str(object=is_draft).lower()
     if shared is not None:
         fields["question[shared]"] = str(object=shared).lower()
     if custom_database_id is not None:

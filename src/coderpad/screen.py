@@ -3,6 +3,7 @@
 import builtins
 from collections.abc import Iterator, Sequence
 from http import HTTPStatus
+from typing import Literal
 from uuid import UUID
 
 from beartype import beartype
@@ -28,6 +29,7 @@ from coderpad._screen_response import (
     require_screen_api_key,
 )
 from coderpad.exceptions import CoderPadError
+from coderpad.json_types import JsonValue
 from coderpad.screen_campaign_details import ScreenCampaignDetails
 from coderpad.screen_question_inputs import ScreenQuestionSave
 from coderpad.screen_question_types import (
@@ -38,6 +40,7 @@ from coderpad.screen_question_types import (
     ScreenQuestionSummary,
 )
 from coderpad.screen_types import (
+    CampaignPage,
     ScreenAccount,
     ScreenAIConversation,
     ScreenCampaign,
@@ -120,6 +123,40 @@ class ScreenCampaignsNamespace(_ScreenNamespace):
             value=json_value(value=response.json())
         )
 
+    def page(
+        self,
+        *,
+        limit: int = 50,
+        cursor: str | None = None,
+        team_id: str | None = None,
+        creator_id: str | None = None,
+        domain: str | None = None,
+        archived: bool | None = None,
+        product: str | None = None,
+        sort: str | None = None,
+        order: Literal["asc", "desc"] | None = None,
+    ) -> CampaignPage:
+        """Read a filtered page. Pass next_cursor with the same filters."""
+        params: dict[str, str | int] = {"limit": limit}
+        values = {
+            "cursor": cursor,
+            "team_id": team_id,
+            "creator_id": creator_id,
+            "domain": domain,
+            "product": product,
+            "sort": sort,
+            "order": order,
+        }
+        params.update(
+            {key: value for key, value in values.items() if value is not None}
+        )
+        if archived is not None:
+            params["archived"] = str(object=archived).lower()
+        response = self._request(
+            method="GET", path="/campaigns", params=params, json=None
+        )
+        return CampaignPage.model_validate_json(json_data=response.content)
+
     def get(self, *, campaign_id: int) -> ScreenCampaignDetails:
         """Retrieve a campaign's ordered questions, settings, and team."""
         if isinstance(campaign_id, bool) or campaign_id <= 0:
@@ -140,6 +177,9 @@ class ScreenCampaignsNamespace(_ScreenNamespace):
         questions: Sequence[ScreenCampaignQuestion | ScreenRandomQuestionSet],
         settings: ScreenCampaignSettings | None = None,
         team_id: str | None = None,
+        automation: review.Automation | None = None,
+        communication: dict[str, JsonValue] | None = None,
+        product: Literal["SCREEN", "QUALIFY"] | None = None,
     ) -> ScreenCreatedCampaign:
         """Create a campaign once, preserving omitted team defaults.
 
@@ -151,6 +191,9 @@ class ScreenCampaignsNamespace(_ScreenNamespace):
             questions=list(questions),
             settings=settings,
             team_id=team_id,
+            product=product,
+            automation=automation,
+            communication=communication,
         )
         response = self._request(
             method="POST",

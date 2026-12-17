@@ -140,12 +140,19 @@ class LanguagesNamespace(_Namespace):
     Return catalog JSON unchanged, retaining new environment metadata.
     """
 
-    def list(self) -> JsonValue:
+    def list(
+        self,
+        *,
+        environment_type: Literal["single_file", "project_template"]
+        | None = None,
+    ) -> JsonValue:
         """Retrieve the available language and project environments."""
         response = self._request(
             method="GET",
             url="/api/languages",
-            params=None,
+            params=None
+            if environment_type is None
+            else {"type": environment_type},
             data=None,
             files=None,
         )
@@ -835,6 +842,7 @@ class QuestionsNamespace(_Namespace):
         sort: QuestionSortOrder | SortOrder | None = None,
         page: int | None = None,
         text: str | None = None,
+        is_draft: bool | None = None,
         pad_types: Sequence[QuestionPadType] | None = None,
     ) -> PaginatedList[Question]:
         """Retrieve a list of questions.
@@ -843,6 +851,7 @@ class QuestionsNamespace(_Namespace):
             sort: Sort order.
             page: Page number for pagination.
             text: Search question text.
+            is_draft: Filter by draft status.
             pad_types: Repeatable usage filters.
 
         Returns:
@@ -853,6 +862,8 @@ class QuestionsNamespace(_Namespace):
             params["sort"] = sort
         if page is not None:
             params["page"] = page
+        if is_draft is not None:
+            params["is_draft"] = str(object=is_draft).lower()
         if text is not None:
             params["text"] = text
         request = question_list_request(
@@ -880,13 +891,18 @@ class QuestionsNamespace(_Namespace):
         *,
         sort: QuestionSortOrder | SortOrder | None = None,
         text: str | None = None,
+        is_draft: bool | None = None,
         pad_types: Sequence[QuestionPadType] | None = None,
     ) -> Iterator[Question]:
         """Yield questions incrementally with filters on every page."""
         page_number = 1
         while True:
             page = self.list(
-                sort=sort, page=page_number, text=text, pad_types=pad_types
+                sort=sort,
+                page=page_number,
+                text=text,
+                is_draft=is_draft,
+                pad_types=pad_types,
             )
             yield from page
             if page.next_page is None:
@@ -908,6 +924,7 @@ class QuestionsNamespace(_Namespace):
         solution: str | None = None,
         ai_assist_custom_system_prompt: str | None = None,
         shared: bool | None = None,
+        is_draft: bool | None = None,
         custom_database_id: int | None = None,
         candidate_instructions: (Sequence[CandidateInstruction] | None) = None,
         file_contents: (Sequence[QuestionFileContent] | None) = None,
@@ -925,6 +942,7 @@ class QuestionsNamespace(_Namespace):
                 ``file_contents``.
             solution: The solution to the question.
             ai_assist_custom_system_prompt: Custom system prompt for AI Assist.
+            is_draft: Save a draft or publish.
             shared: Whether to share the question with your organization.
             custom_database_id: The custom database to attach.
             candidate_instructions: Progressively-revealed
@@ -966,7 +984,9 @@ class QuestionsNamespace(_Namespace):
             )
         data.update(
             question_setting_fields(
-                shared=shared, custom_database_id=custom_database_id
+                shared=shared,
+                is_draft=is_draft,
+                custom_database_id=custom_database_id,
             )
         )
         if candidate_instructions is not None:
@@ -1036,6 +1056,7 @@ class QuestionsNamespace(_Namespace):
         solution: str | None = None,
         ai_assist_custom_system_prompt: str | None = None,
         shared: bool | None = None,
+        is_draft: bool | None = None,
         custom_database_id: int | None = None,
         candidate_instructions: (Sequence[CandidateInstruction] | None) = None,
         file_contents: (Sequence[QuestionFileContent] | None) = None,
@@ -1053,6 +1074,7 @@ class QuestionsNamespace(_Namespace):
                 ``file_contents``.
             solution: New solution.
             ai_assist_custom_system_prompt: Custom system prompt for AI Assist.
+            is_draft: Save a draft or publish.
             shared: Whether to share the question with your organization.
             custom_database_id: The custom database to attach.
             candidate_instructions: Progressively-revealed
@@ -1092,7 +1114,9 @@ class QuestionsNamespace(_Namespace):
             )
         data.update(
             question_setting_fields(
-                shared=shared, custom_database_id=custom_database_id
+                shared=shared,
+                is_draft=is_draft,
+                custom_database_id=custom_database_id,
             )
         )
         if candidate_instructions is not None:

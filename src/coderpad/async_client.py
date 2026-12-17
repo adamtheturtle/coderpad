@@ -142,13 +142,20 @@ class AsyncLanguagesNamespace(_AsyncNamespace):
     Return catalog JSON unchanged, retaining new environment metadata.
     """
 
-    async def list(self) -> JsonValue:
+    async def list(
+        self,
+        *,
+        environment_type: Literal["single_file", "project_template"]
+        | None = None,
+    ) -> JsonValue:
         """Retrieve the available language and project environments."""
         # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         response = await self._request(
             method="GET",
             url="/api/languages",
-            params=None,
+            params=None
+            if environment_type is None
+            else {"type": environment_type},
             data=None,
             files=None,
         )
@@ -860,6 +867,7 @@ class AsyncQuestionsNamespace(_AsyncNamespace):
         sort: QuestionSortOrder | SortOrder | None = None,
         page: int | None = None,
         text: str | None = None,
+        is_draft: bool | None = None,
         pad_types: Sequence[QuestionPadType] | None = None,
     ) -> PaginatedList[Question]:
         """Retrieve a list of questions.
@@ -868,6 +876,7 @@ class AsyncQuestionsNamespace(_AsyncNamespace):
             sort: Sort order.
             page: Page number for pagination.
             text: Search question text.
+            is_draft: Filter by draft status.
             pad_types: Repeatable usage filters.
 
         Returns:
@@ -879,6 +888,8 @@ class AsyncQuestionsNamespace(_AsyncNamespace):
             params["sort"] = sort
         if page is not None:
             params["page"] = page
+        if is_draft is not None:
+            params["is_draft"] = str(object=is_draft).lower()
         if text is not None:
             params["text"] = text
         request = question_list_request(
@@ -907,6 +918,7 @@ class AsyncQuestionsNamespace(_AsyncNamespace):
         *,
         sort: QuestionSortOrder | SortOrder | None = None,
         text: str | None = None,
+        is_draft: bool | None = None,
         pad_types: Sequence[QuestionPadType] | None = None,
     ) -> AsyncIterator[Question]:
         """Yield questions incrementally with filters on every page."""
@@ -914,7 +926,11 @@ class AsyncQuestionsNamespace(_AsyncNamespace):
         while True:
             # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
             page = await self.list(
-                sort=sort, page=page_number, text=text, pad_types=pad_types
+                sort=sort,
+                page=page_number,
+                text=text,
+                is_draft=is_draft,
+                pad_types=pad_types,
             )
             for question in page:
                 yield question
@@ -937,6 +953,7 @@ class AsyncQuestionsNamespace(_AsyncNamespace):
         solution: str | None = None,
         ai_assist_custom_system_prompt: str | None = None,
         shared: bool | None = None,
+        is_draft: bool | None = None,
         custom_database_id: int | None = None,
         candidate_instructions: (Sequence[CandidateInstruction] | None) = None,
         file_contents: (Sequence[QuestionFileContent] | None) = None,
@@ -955,6 +972,7 @@ class AsyncQuestionsNamespace(_AsyncNamespace):
                 ``file_contents``.
             solution: The solution to the question.
             ai_assist_custom_system_prompt: Custom system prompt for AI Assist.
+            is_draft: Save a draft or publish.
             shared: Whether to share the question with your organization.
             custom_database_id: The custom database to attach.
             candidate_instructions: Progressively-revealed
@@ -996,7 +1014,9 @@ class AsyncQuestionsNamespace(_AsyncNamespace):
             )
         data.update(
             question_setting_fields(
-                shared=shared, custom_database_id=custom_database_id
+                shared=shared,
+                is_draft=is_draft,
+                custom_database_id=custom_database_id,
             )
         )
         if candidate_instructions is not None:
@@ -1072,6 +1092,7 @@ class AsyncQuestionsNamespace(_AsyncNamespace):
         solution: str | None = None,
         ai_assist_custom_system_prompt: str | None = None,
         shared: bool | None = None,
+        is_draft: bool | None = None,
         custom_database_id: int | None = None,
         candidate_instructions: (Sequence[CandidateInstruction] | None) = None,
         file_contents: (Sequence[QuestionFileContent] | None) = None,
@@ -1089,6 +1110,7 @@ class AsyncQuestionsNamespace(_AsyncNamespace):
                 ``file_contents``.
             solution: New solution.
             ai_assist_custom_system_prompt: Custom system prompt for AI Assist.
+            is_draft: Save a draft or publish.
             shared: Whether to share the question with your organization.
             custom_database_id: The custom database to attach.
             candidate_instructions: Progressively-revealed
@@ -1128,7 +1150,9 @@ class AsyncQuestionsNamespace(_AsyncNamespace):
             )
         data.update(
             question_setting_fields(
-                shared=shared, custom_database_id=custom_database_id
+                shared=shared,
+                is_draft=is_draft,
+                custom_database_id=custom_database_id,
             )
         )
         if candidate_instructions is not None:

@@ -252,6 +252,8 @@ class ScreenProjectInput(_QuestionModel):
 class ScreenQuestionSave(_QuestionModel):
     """Writable fields for creating or updating a Screen question."""
 
+    product: Literal["SCREEN", "QUALIFY"] | None = None
+
     type: Literal["MCQ", "CODE", "TEXT", "FILE_UPLOAD", "VIDEO", "PROJECT"]
     domain: str | None = None
     duration_seconds: int | None = None
