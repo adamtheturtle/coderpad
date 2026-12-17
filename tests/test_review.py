@@ -1,0 +1,270 @@
+"""Exercise the review endpoints against synthetic HTTP responses."""
+
+import json
+
+import httpx
+import pytest
+import respx
+
+from coderpad import AsyncCoderPad, CoderPad, CoderPadError
+from coderpad.review import Automation, ExternalQuestion
+
+CAMPAIGN_ID = 9
+INTERVIEW = "https://app.coderpad.io/api"
+SCREEN = "https://screen.coderpad.io/assessment/api/v1.1"
+QUESTION = "9afcff11-df30-4f75-95c9-d0679dddb2b3"
+
+
+def test_review() -> None:
+    """Exercise pending and complete reads, writes and permission errors."""
+    with (
+        respx.mock() as router,
+        CoderPad(api_key="test", screen_api_key="other") as client,
+    ):
+        artifacts = router.get(INTERVIEW + "/pads/demo/artifacts")
+        artifacts.side_effect = [
+            httpx.Response(202),
+            httpx.Response(
+                200,
+                json={
+                    "version": 1,
+                    "pad": "demo",
+                    "generated_at": "today",
+                    "artifacts": [],
+                },
+            ),
+        ]
+        assert client.pads.artifacts(pad_id="demo") is None
+        index = client.pads.artifacts(pad_id="demo")
+        assert index is not None
+        assert index.pad == "demo"
+        file = router.get(
+            INTERVIEW + "/pad_environments/1/file", params={"file_id": "a/b"}
+        )
+        file.side_effect = [
+            httpx.Response(202),
+            httpx.Response(200, text=""),
+            httpx.Response(410, json={"message": "gone"}),
+        ]
+        assert (
+            client.pads.get_environment_file(environment_id=1, file_id="a/b")
+            is None
+        )
+        assert (
+            client.pads.get_environment_file(environment_id=1, file_id="a/b")
+            == ""
+        )
+        with pytest.raises(CoderPadError):
+            client.pads.get_environment_file(environment_id=1, file_id="a/b")
+        add = router.post(INTERVIEW + "/pads/demo/add_question")
+        add.side_effect = [
+            httpx.Response(204),
+            httpx.Response(404, json={"message": "missing"}),
+        ]
+        question = ExternalQuestion(
+            question_id="example", language="python", contents=""
+        )
+        client.pads.add_external_question(pad_id="demo", question=question)
+        assert json.loads(add.calls.last.request.content)["contents"] == ""
+        with pytest.raises(CoderPadError):
+            client.pads.add_external_question(pad_id="demo", question=question)
+        router.get(INTERVIEW + "/organization/pad_feedbacks").respond(
+            200, json={"total": 0, "pad_feedbacks": []}
+        )
+        feedback = client.organization.feedback(sort="created_at,desc")
+        assert feedback.total == 0
+        router.get(INTERVIEW + "/content_items").respond(
+            200,
+            json={
+                "total": 0,
+                "library": "org",
+                "items": [],
+                "next_page": "?cursor=a%2Bb",
+            },
+        )
+        page = client.organization.content_items(
+            cursor="x", per_page=2, updated_since="2026-01-01"
+        )
+        assert page.next_cursor == "a+b"
+        assert page.model_copy(update={"next_page": None}).next_cursor is None
+        router.get(INTERVIEW + "/content_items/vocabulary").respond(
+            200,
+            json={
+                "languages": ["python"],
+                "tags": [],
+                "modalities": [],
+                "project_templates": [],
+                "links": {},
+                "difficulties": [],
+            },
+        )
+        vocab = client.organization.vocabulary()
+        assert vocab.languages == ["python"]
+        campaign = SCREEN + "/campaigns/9"
+        router.get(campaign + "/insights").respond(200, json={"id": 9})
+        insights = client.screen.campaigns.insights(campaign_id=9)
+        assert insights.id == CAMPAIGN_ID
+        router.get(campaign + "/automation").respond(
+            200, json={"enabled": True, "rules": []}
+        )
+        automation = client.screen.campaigns.automation(campaign_id=9)
+        assert automation.enabled
+        put = router.put(campaign + "/automation").respond(
+            200, json={"enabled": False}
+        )
+        saved = client.screen.campaigns.set_automation(
+            campaign_id=9, automation=Automation(enabled=False)
+        )
+        assert not saved.enabled
+        assert json.loads(put.calls.last.request.content) == {"enabled": False}
+        events = router.get(
+            SCREEN + "/tests/2/questions/" + QUESTION + "/playback-events",
+            params={"include_verbose_events": "true"},
+        )
+        events.side_effect = [
+            httpx.Response(
+                200, json={"events": [{"type": "NEW", "data": {"x": 1}}]}
+            ),
+            httpx.Response(409, json={"message": "unavailable"}),
+        ]
+        result = client.screen.tests.playback_events(
+            test_id=2, question_id=QUESTION, include_verbose_events=True
+        )
+        assert result.events[0].data == {"x": 1}
+        with pytest.raises(CoderPadError):
+            client.screen.tests.playback_events(
+                test_id=2, question_id=QUESTION, include_verbose_events=True
+            )
+
+
+@pytest.mark.asyncio
+async def test_async_review() -> None:
+    """Exercise pending and complete reads, writes and permission errors."""
+    async with (
+        respx.mock() as router,
+        AsyncCoderPad(api_key="test", screen_api_key="other") as client,
+    ):
+        artifacts = router.get(INTERVIEW + "/pads/demo/artifacts")
+        artifacts.side_effect = [
+            httpx.Response(202),
+            httpx.Response(
+                200,
+                json={
+                    "version": 1,
+                    "pad": "demo",
+                    "generated_at": "today",
+                    "artifacts": [],
+                },
+            ),
+        ]
+        assert await client.pads.artifacts(pad_id="demo") is None
+        index = await client.pads.artifacts(pad_id="demo")
+        assert index is not None
+        assert index.pad == "demo"
+        file = router.get(
+            INTERVIEW + "/pad_environments/1/file", params={"file_id": "a/b"}
+        )
+        file.side_effect = [
+            httpx.Response(202),
+            httpx.Response(200, text=""),
+            httpx.Response(410, json={"message": "gone"}),
+        ]
+        assert (
+            await client.pads.get_environment_file(
+                environment_id=1, file_id="a/b"
+            )
+            is None
+        )
+        assert (
+            await client.pads.get_environment_file(
+                environment_id=1, file_id="a/b"
+            )
+            == ""
+        )
+        with pytest.raises(CoderPadError):
+            await client.pads.get_environment_file(
+                environment_id=1, file_id="a/b"
+            )
+        add = router.post(INTERVIEW + "/pads/demo/add_question")
+        add.side_effect = [
+            httpx.Response(204),
+            httpx.Response(404, json={"message": "missing"}),
+        ]
+        question = ExternalQuestion(
+            question_id="example", language="python", contents=""
+        )
+        await client.pads.add_external_question(
+            pad_id="demo", question=question
+        )
+        assert json.loads(add.calls.last.request.content)["contents"] == ""
+        with pytest.raises(CoderPadError):
+            await client.pads.add_external_question(
+                pad_id="demo", question=question
+            )
+        router.get(INTERVIEW + "/organization/pad_feedbacks").respond(
+            200, json={"total": 0, "pad_feedbacks": []}
+        )
+        feedback = await client.organization.feedback(sort="created_at,desc")
+        assert feedback.total == 0
+        router.get(INTERVIEW + "/content_items").respond(
+            200,
+            json={
+                "total": 0,
+                "library": "org",
+                "items": [],
+                "next_page": "?cursor=a%2Bb",
+            },
+        )
+        page = await client.organization.content_items(
+            cursor="x", per_page=2, updated_since="2026-01-01"
+        )
+        assert page.next_cursor == "a+b"
+        assert page.model_copy(update={"next_page": None}).next_cursor is None
+        router.get(INTERVIEW + "/content_items/vocabulary").respond(
+            200,
+            json={
+                "languages": ["python"],
+                "tags": [],
+                "modalities": [],
+                "project_templates": [],
+                "links": {},
+                "difficulties": [],
+            },
+        )
+        vocab = await client.organization.vocabulary()
+        assert vocab.languages == ["python"]
+        campaign = SCREEN + "/campaigns/9"
+        router.get(campaign + "/insights").respond(200, json={"id": 9})
+        insights = await client.screen.campaigns.insights(campaign_id=9)
+        assert insights.id == CAMPAIGN_ID
+        router.get(campaign + "/automation").respond(
+            200, json={"enabled": True, "rules": []}
+        )
+        automation = await client.screen.campaigns.automation(campaign_id=9)
+        assert automation.enabled
+        put = router.put(campaign + "/automation").respond(
+            200, json={"enabled": False}
+        )
+        saved = await client.screen.campaigns.set_automation(
+            campaign_id=9, automation=Automation(enabled=False)
+        )
+        assert not saved.enabled
+        assert json.loads(put.calls.last.request.content) == {"enabled": False}
+        events = router.get(
+            SCREEN + "/tests/2/questions/" + QUESTION + "/playback-events",
+            params={"include_verbose_events": "true"},
+        )
+        events.side_effect = [
+            httpx.Response(
+                200, json={"events": [{"type": "NEW", "data": {"x": 1}}]}
+            ),
+            httpx.Response(409, json={"message": "unavailable"}),
+        ]
+        result = await client.screen.tests.playback_events(
+            test_id=2, question_id=QUESTION, include_verbose_events=True
+        )
+        assert result.events[0].data == {"x": 1}
+        with pytest.raises(CoderPadError):
+            await client.screen.tests.playback_events(
+                test_id=2, question_id=QUESTION, include_verbose_events=True
+            )

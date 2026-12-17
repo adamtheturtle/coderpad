@@ -8,6 +8,7 @@ from uuid import UUID
 from beartype import beartype
 from pydantic import TypeAdapter
 
+from coderpad import review
 from coderpad._binary_content import (
     require_binary_transport,
     screen_archive_headers,
@@ -158,6 +159,44 @@ class ScreenCampaignsNamespace(_ScreenNamespace):
             json=campaign.model_dump(exclude_none=True),
         )
         return ScreenCreatedCampaign.model_validate(obj=response.json())
+
+    def insights(self, *, campaign_id: int) -> review.CampaignInsights:
+        """Retrieve campaign statistics."""
+        response = self._request(
+            method="GET",
+            path=f"/campaigns/{campaign_id}/insights",
+            params=None,
+            json=None,
+        )
+        return review.CampaignInsights.model_validate_json(
+            json_data=response.content
+        )
+
+    def automation(self, *, campaign_id: int) -> review.Automation:
+        """Read the current automation rules."""
+        response = self._request(
+            method="GET",
+            path=f"/campaigns/{campaign_id}/automation",
+            params=None,
+            json=None,
+        )
+        return review.Automation.model_validate_json(
+            json_data=response.content
+        )
+
+    def set_automation(
+        self, *, campaign_id: int, automation: review.Automation
+    ) -> review.Automation:
+        """Replace all rules. Disabling removes the configuration."""
+        response = self._request(
+            method="PUT",
+            path=f"/campaigns/{campaign_id}/automation",
+            params=None,
+            json=automation.model_dump(mode="json", exclude_none=True),
+        )
+        return review.Automation.model_validate_json(
+            json_data=response.content
+        )
 
     def send_invitation(
         self,
@@ -317,6 +356,27 @@ class ScreenTestsNamespace(_ScreenNamespace):
         _ = self._request(
             method="DELETE", path=f"/tests/{test_id}", params=None, json=None
         )
+
+    def playback_events(
+        self,
+        *,
+        test_id: int,
+        question_id: str | UUID,
+        include_verbose_events: bool = False,
+    ) -> review.Playback:
+        """Read question playback in server order."""
+        path = screen_question_path(test_id=test_id, question_id=question_id)
+        response = self._request(
+            method="GET",
+            path=path + "/playback-events",
+            params={
+                "include_verbose_events": str(
+                    object=include_verbose_events
+                ).lower()
+            },
+            json=None,
+        )
+        return review.Playback.model_validate_json(json_data=response.content)
 
     def ai_assist_conversations(
         self, *, test_id: int, question_id: str | UUID

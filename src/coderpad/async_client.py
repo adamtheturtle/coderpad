@@ -14,6 +14,7 @@ import httpx
 from beartype import beartype
 from pydantic import TypeAdapter
 
+from coderpad import review
 from coderpad._dict_types import (
     OrganizationDict,
     OrganizationStatsDict,
@@ -565,6 +566,54 @@ class AsyncPadsNamespace(_AsyncNamespace):
             next_page=page_data.next_page,
             prev_page=page_data.prev_page,
         )
+
+    async def artifacts(self, *, pad_id: str) -> review.ArtifactIndex | None:
+        """List private artifacts. A pending index returns None."""
+        response = await self._request(
+            method="GET",
+            url=f"/api/pads/{quote(string=pad_id, safe='')}/artifacts",
+            params=None,
+            data=None,
+            files=None,
+        )
+        if response.status_code == HTTPStatus.ACCEPTED:
+            return None
+        return review.ArtifactIndex.model_validate_json(
+            json_data=response.content
+        )
+
+    async def get_environment_file(
+        self, *, environment_id: int, file_id: str
+    ) -> str | None:
+        """Return final text, including empty text, or None while preparing."""
+        response = await self._request(
+            method="GET",
+            url=f"/api/pad_environments/{environment_id}/file",
+            params={"file_id": file_id},
+            data=None,
+            files=None,
+        )
+        if response.status_code == HTTPStatus.ACCEPTED:
+            return None
+        return response.content.decode(encoding="utf-8")
+
+    async def add_external_question(
+        self, *, pad_id: str, question: review.ExternalQuestion
+    ) -> None:
+        """Create and activate a new environment once."""
+        transport = require_async_json_transport(transport=self.transport)
+        response = await transport(
+            method="POST",
+            url=self.base_url
+            + f"/api/pads/{quote(string=pad_id, safe='')}/add_question",
+            headers=self.headers,
+            params=None,
+            data=None,
+            files=None,
+            json=question.model_dump(mode="json", exclude_none=True),
+        )
+        if response.status_code >= HTTPStatus.BAD_REQUEST:
+            raise CoderPadError.from_response(response=response)
 
     async def get_environment(
         self,
@@ -1359,6 +1408,24 @@ class AsyncOrganizationNamespace(_AsyncNamespace):
             ),
         )
 
+    async def feedback(
+        self, *, page: int = 1, sort: str | None = None
+    ) -> review.FeedbackPage:
+        """Retrieve one page of pad feedback for an opted-in organization."""
+        params: dict[str, str | int] = {"page": page}
+        if sort is not None:
+            params["sort"] = sort
+        response = await self._request(
+            method="GET",
+            url="/api/organization/pad_feedbacks",
+            params=params,
+            data=None,
+            files=None,
+        )
+        return review.FeedbackPage.model_validate_json(
+            json_data=response.content
+        )
+
     async def get_stats(
         self,
         *,
@@ -1392,6 +1459,46 @@ class AsyncOrganizationNamespace(_AsyncNamespace):
             data=TypeAdapter(type=OrganizationStatsDict).validate_python(
                 response.json(),
             ),
+        )
+
+    async def content_items(
+        self,
+        *,
+        library: Literal["org", "coderpad"] = "org",
+        updated_since: str | None = None,
+        cursor: str | None = None,
+        per_page: int | None = None,
+    ) -> review.ContentPage:
+        """Read changes using the previous page cursor."""
+        params: dict[str, str | int] = {"library": library}
+        if cursor is not None:
+            params["cursor"] = cursor
+        if updated_since is not None:
+            params["updated_since"] = updated_since
+        if per_page is not None:
+            params["per_page"] = per_page
+        response = await self._request(
+            method="GET",
+            url="/api/content_items",
+            params=params,
+            data=None,
+            files=None,
+        )
+        return review.ContentPage.model_validate_json(
+            json_data=response.content
+        )
+
+    async def vocabulary(self) -> review.Vocabulary:
+        """Read catalogue identifiers and labels."""
+        response = await self._request(
+            method="GET",
+            url="/api/content_items/vocabulary",
+            params=None,
+            data=None,
+            files=None,
+        )
+        return review.Vocabulary.model_validate_json(
+            json_data=response.content
         )
 
     async def get_quota(self) -> Quota:

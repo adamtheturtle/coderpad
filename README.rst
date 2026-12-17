@@ -126,3 +126,26 @@ Pass ``file_contents`` using ``QuestionFileContent`` overlays, or pass a ``zip_f
 A question ID and starter content are mutually exclusive.
 Project pad responses can have null language and contents.
 Retrieve files through ``client.pads.get_environment(environment_id=...)`` using the pad's environment IDs.
+
+Review and campaign operations
+------------------------------
+
+The operation inventory in ``tests/operations.txt`` maps each HTTP operation to
+the same public method on both clients. Use the cursor from each catalogue
+page to fetch changes. A pending artifact index or file returns ``None``.
+An empty final file returns an empty string.
+
+.. code-block:: python
+
+   def read_catalogue(client):
+       page = client.organization.content_items(library="org")
+       return page, client.pads.artifacts(pad_id="demo")
+
+.. code-block:: python
+
+   async def read_campaign(async_client):
+       return await async_client.screen.campaigns.automation(campaign_id=1)
+
+Adding an external question creates and activates a new environment on every
+call. Saving automation replaces the complete configuration. Disabling it
+removes the rules.
