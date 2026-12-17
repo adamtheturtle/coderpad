@@ -6,7 +6,7 @@ import httpx
 import pytest
 import respx
 
-from coderpad import AsyncCoderPad, CoderPad, CoderPadError
+from coderpad import AsyncCoderPad, CoderPad, CoderPadError, review
 from coderpad.review import Automation, ExternalQuestion
 
 CAMPAIGN_ID = 9
@@ -24,18 +24,20 @@ def test_review() -> None:
         CoderPad(api_key="test", screen_api_key="other") as client,
     ):
         artifacts = router.get(url=INTERVIEW + "/pads/demo/artifacts")
-        artifacts.side_effect = [
-            httpx.Response(status_code=202),
-            httpx.Response(
-                status_code=200,
-                json={
-                    "version": 1,
-                    "pad": "demo",
-                    "generated_at": "today",
-                    "artifacts": [],
-                },
-            ),
-        ]
+        _ = artifacts.mock(
+            side_effect=[
+                httpx.Response(status_code=202),
+                httpx.Response(
+                    status_code=200,
+                    json={
+                        "version": 1,
+                        "pad": "demo",
+                        "generated_at": "today",
+                        "artifacts": [],
+                    },
+                ),
+            ]
+        )
         assert client.pads.artifacts(pad_id="demo") is None
         index = client.pads.artifacts(pad_id="demo")
         assert index is not None
@@ -44,11 +46,13 @@ def test_review() -> None:
             url=INTERVIEW + "/pad_environments/1/file",
             params={"file_id": "a/b"},
         )
-        file.side_effect = [
-            httpx.Response(status_code=202),
-            httpx.Response(status_code=200, text=""),
-            httpx.Response(status_code=410, json={"message": "gone"}),
-        ]
+        _ = file.mock(
+            side_effect=[
+                httpx.Response(status_code=202),
+                httpx.Response(status_code=200, text=""),
+                httpx.Response(status_code=410, json={"message": "gone"}),
+            ]
+        )
         assert (
             client.pads.get_environment_file(environment_id=1, file_id="a/b")
             is None
@@ -62,10 +66,12 @@ def test_review() -> None:
                 environment_id=1, file_id="a/b"
             )
         add = router.post(url=INTERVIEW + "/pads/demo/add_question")
-        add.side_effect = [
-            httpx.Response(status_code=204),
-            httpx.Response(status_code=404, json={"message": "missing"}),
-        ]
+        _ = add.mock(
+            side_effect=[
+                httpx.Response(status_code=204),
+                httpx.Response(status_code=404, json={"message": "missing"}),
+            ]
+        )
         question = ExternalQuestion(
             question_id="example", language="python", contents=""
         )
@@ -132,13 +138,17 @@ def test_review() -> None:
             url=SCREEN + "/tests/2/questions/" + QUESTION + "/playback-events",
             params={"include_verbose_events": "true"},
         )
-        events.side_effect = [
-            httpx.Response(
-                status_code=200,
-                json={"events": [{"type": "NEW", "data": {"x": 1}}]},
-            ),
-            httpx.Response(status_code=409, json={"message": "unavailable"}),
-        ]
+        _ = events.mock(
+            side_effect=[
+                httpx.Response(
+                    status_code=200,
+                    json={"events": [{"type": "NEW", "data": {"x": 1}}]},
+                ),
+                httpx.Response(
+                    status_code=409, json={"message": "unavailable"}
+                ),
+            ]
+        )
         result = client.screen.tests.playback_events(
             test_id=2, question_id=QUESTION, include_verbose_events=True
         )
@@ -160,18 +170,20 @@ async def test_async_review() -> None:
         AsyncCoderPad(api_key="test", screen_api_key="other") as client,
     ):
         artifacts = router.get(url=INTERVIEW + "/pads/demo/artifacts")
-        artifacts.side_effect = [
-            httpx.Response(status_code=202),
-            httpx.Response(
-                status_code=200,
-                json={
-                    "version": 1,
-                    "pad": "demo",
-                    "generated_at": "today",
-                    "artifacts": [],
-                },
-            ),
-        ]
+        _ = artifacts.mock(
+            side_effect=[
+                httpx.Response(status_code=202),
+                httpx.Response(
+                    status_code=200,
+                    json={
+                        "version": 1,
+                        "pad": "demo",
+                        "generated_at": "today",
+                        "artifacts": [],
+                    },
+                ),
+            ]
+        )
         # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         assert await client.pads.artifacts(pad_id="demo") is None
         # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
@@ -182,11 +194,13 @@ async def test_async_review() -> None:
             url=INTERVIEW + "/pad_environments/1/file",
             params={"file_id": "a/b"},
         )
-        file.side_effect = [
-            httpx.Response(status_code=202),
-            httpx.Response(status_code=200, text=""),
-            httpx.Response(status_code=410, json={"message": "gone"}),
-        ]
+        _ = file.mock(
+            side_effect=[
+                httpx.Response(status_code=202),
+                httpx.Response(status_code=200, text=""),
+                httpx.Response(status_code=410, json={"message": "gone"}),
+            ]
+        )
         assert (
             # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
             await client.pads.get_environment_file(
@@ -207,10 +221,12 @@ async def test_async_review() -> None:
                 environment_id=1, file_id="a/b"
             )
         add = router.post(url=INTERVIEW + "/pads/demo/add_question")
-        add.side_effect = [
-            httpx.Response(status_code=204),
-            httpx.Response(status_code=404, json={"message": "missing"}),
-        ]
+        _ = add.mock(
+            side_effect=[
+                httpx.Response(status_code=204),
+                httpx.Response(status_code=404, json={"message": "missing"}),
+            ]
+        )
         question = ExternalQuestion(
             question_id="example", language="python", contents=""
         )
@@ -291,13 +307,17 @@ async def test_async_review() -> None:
             url=SCREEN + "/tests/2/questions/" + QUESTION + "/playback-events",
             params={"include_verbose_events": "true"},
         )
-        events.side_effect = [
-            httpx.Response(
-                status_code=200,
-                json={"events": [{"type": "NEW", "data": {"x": 1}}]},
-            ),
-            httpx.Response(status_code=409, json={"message": "unavailable"}),
-        ]
+        _ = events.mock(
+            side_effect=[
+                httpx.Response(
+                    status_code=200,
+                    json={"events": [{"type": "NEW", "data": {"x": 1}}]},
+                ),
+                httpx.Response(
+                    status_code=409, json={"message": "unavailable"}
+                ),
+            ]
+        )
         # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         result = await client.screen.tests.playback_events(
             test_id=2, question_id=QUESTION, include_verbose_events=True
@@ -308,3 +328,79 @@ async def test_async_review() -> None:
             await client.screen.tests.playback_events(
                 test_id=2, question_id=QUESTION, include_verbose_events=True
             )
+
+
+def test_review_fields() -> None:
+    """Preserve private metadata, rule payloads and missing statistics."""
+    question = ExternalQuestion(
+        question_id="external",
+        language="react",
+        project_template_version="demo",
+    )
+    assert question.project_template_version == "demo"
+    index = review.ArtifactIndex(
+        pad="demo",
+        generated_at="now",
+        version=1,
+        artifacts=[
+            review.Artifact(
+                name="events",
+                kind="events",
+                signed_url="https://example.com/private",
+                sha256="digest",
+            )
+        ],
+    )
+    assert index.generated_at == "now"
+    assert index.artifacts[0].sha256 == "digest"
+    assert index.artifacts[0].signed_url == "https://example.com/private"
+    assert "private" not in repr(index)
+    item = review.ContentItem(
+        external_id="q",
+        title="Example",
+        status="draft",
+        visibility="team",
+        seen_at="now",
+        has_private_content=True,
+        tags=[],
+    )
+    assert item.external_id == "q"
+    assert item.visibility == "team"
+    assert item.seen_at == "now"
+    assert item.difficulty_level is None
+    assert item.has_private_content
+    terms = review.Vocabulary(
+        languages=[],
+        tags=[],
+        project_templates=[],
+        difficulties=[],
+        modalities=[],
+        links={},
+    )
+    assert terms.project_templates == []
+    assert terms.difficulties == []
+    assert terms.modalities == []
+    assert terms.links == {}
+    page = review.FeedbackPage(
+        pad_feedbacks=[
+            review.Feedback(id=1, category="connection", created_at="now")
+        ],
+        total=1,
+    )
+    assert page.pad_feedbacks[0].category == "connection"
+    rule = review.Rule(
+        actions=[review.Action(type="ADD_TAGS", tags=["example"])],
+        conditions=[
+            review.Condition(type="POINT_SCORE", operator="GTE", value=1)
+        ],
+    )
+    assert rule.conditions is not None
+    assert rule.conditions[0].operator == "GTE"
+    assert rule.actions is not None
+    assert Automation(enabled=True, rules=[rule]).rules == [rule]
+    metrics = review.CampaignInsights()
+    assert metrics.invitations is None
+    assert metrics.candidates is None
+    assert metrics.scores is None
+    assert metrics.candidate_feedback_ratings is None
+    assert review.PlaybackEvent(type="NEW").relative_time_ms is None

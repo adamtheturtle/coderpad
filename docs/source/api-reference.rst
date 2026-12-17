@@ -83,3 +83,10 @@ Screen question library models
 .. automodule:: coderpad.screen_campaign_details
    :members:
    :exclude-members: __init__, model_config
+
+Review and automation
+---------------------
+
+.. automodule:: coderpad.review
+   :members:
+   :exclude-members: __init__, model_config

@@ -137,7 +137,7 @@ An empty final file returns an empty string.
 
 .. code-block:: python
 
-   """Read a catalogue page and campaign settings."""
+   """Read a catalog page and campaign settings."""
 
    from coderpad import AsyncCoderPad, CoderPad
    from coderpad.review import Automation, ContentPage
@@ -150,7 +150,10 @@ An empty final file returns an empty string.
 
    async def read_campaign(*, client: AsyncCoderPad) -> Automation:
        """Get the saved rules for one campaign."""
+       # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
        return await client.screen.campaigns.automation(campaign_id=1)
+
+   __all__ = ["read_campaign", "read_catalogue"]
 
 Adding an external question creates and activates a new environment on every call.
 Saving automation replaces the complete configuration.
