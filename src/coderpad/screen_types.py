@@ -6,6 +6,7 @@ from beartype import beartype
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, model_validator
 
 from coderpad.json_types import JsonValue
+from coderpad.review import Automation
 
 
 class _APIModel(BaseModel):
@@ -86,6 +87,7 @@ class ScreenCampaign(_APIModel):
     id: int
     name: str
     languages: list[str] = Field(default_factory=_empty_strings)
+    product: str | None = None
     pinned: bool = False
     archived: bool = False
 
@@ -105,6 +107,7 @@ class ScreenCampaign(_APIModel):
             id=_required_int(value=data["id"]),
             name=f"{data['name']}",
             languages=_strings(value=data.get("languages")),
+            product=_optional_str(value=data.get("product")),
             pinned=data.get("pinned") is True,
             archived=data.get("archived") is True,
         )
@@ -641,6 +644,7 @@ class ScreenTest(_APIModel):
 
     id: int
     status: str
+    product: str | None = None
     campaign_id: int | None
     candidate_name: str | None
     candidate_email: str | None
@@ -672,6 +676,7 @@ class ScreenTest(_APIModel):
         return cls(
             id=_required_int(value=data["id"]),
             status=status if status is not None else "unknown",
+            product=_optional_str(value=data.get("product")),
             campaign_id=_optional_int(value=data.get("campaign_id")),
             candidate_name=_optional_str(value=data.get("candidate_name")),
             candidate_email=_optional_str(value=data.get("candidate_email")),
@@ -705,13 +710,15 @@ class ScreenTest(_APIModel):
 
 @beartype
 class ScreenPagination(_APIModel):
-    """Offset pagination metadata returned by Screen."""
+    """Offset and cursor pagination metadata returned by Screen."""
 
-    start: int | None
+    next_cursor: str | None = Field(default=None, repr=False)
+    next_page: str | None = Field(default=None, repr=False)
+    start: int | None = None
     limit: int | None
     total: int | None
     has_more_items: bool
-    next_start: int | None
+    next_start: int | None = None
 
     @classmethod
     def from_dict(cls, *, data: dict[str, JsonValue]) -> Self:
@@ -721,8 +728,17 @@ class ScreenPagination(_APIModel):
             limit=_optional_int(value=data.get("limit")),
             total=_optional_int(value=data.get("total")),
             has_more_items=data.get("has_more_items") is True,
+            next_cursor=_optional_str(value=data.get("next_cursor")),
+            next_page=_optional_str(value=data.get("next_page")),
             next_start=_optional_int(value=data.get("next_start")),
         )
+
+
+class CampaignPage(_APIModel):
+    """Filtered campaign results and cursor metadata."""
+
+    campaigns: list[ScreenCampaign]
+    pagination: ScreenPagination
 
 
 @beartype
@@ -899,6 +915,10 @@ class ScreenCampaignSettings(_CampaignRequestModel):
 class ScreenCampaignCreation(_CampaignRequestModel):
     """A new Screen campaign with ordered question entries."""
 
+    product: Literal["SCREEN", "QUALIFY"] | None = None
+    communication: dict[str, JsonValue] | None = None
+    automation: Automation | None = None
+
     name: str = Field(min_length=3, max_length=64)
     questions: list[
         Annotated[
@@ -912,7 +932,13 @@ class ScreenCampaignCreation(_CampaignRequestModel):
 
 @beartype
 class ScreenCreatedCampaign(_APIModel):
-    """The integer ID returned after campaign creation."""
+    """The campaign ID and any full campaign fields returned on
+    creation.
+    """
+
+    model_config: ClassVar[ConfigDict] = ConfigDict(
+        frozen=True, extra="allow", strict=True
+    )
 
     id: int
 

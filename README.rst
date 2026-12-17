@@ -3,7 +3,7 @@
 coderpad-py
 ===========
 
-Python library for the CoderPad Interview API.
+Python library for the CoderPad Interview and Screen APIs.
 
 Installation
 ------------
@@ -126,3 +126,44 @@ Pass ``file_contents`` using ``QuestionFileContent`` overlays, or pass a ``zip_f
 A question ID and starter content are mutually exclusive.
 Project pad responses can have null language and contents.
 Retrieve files through ``client.pads.get_environment(environment_id=...)`` using the pad's environment IDs.
+
+Review and campaign operations
+------------------------------
+
+The operation inventory in ``tests/operations.txt`` maps each HTTP operation to the same public method on both clients.
+Use the cursor from each catalogue page to fetch changes.
+A pending artifact index or file returns ``None``.
+An empty final file returns an empty string.
+
+.. code-block:: python
+
+   """Read a catalog page and campaign settings."""
+
+   from coderpad import AsyncCoderPad, CoderPad
+   from coderpad.review import Automation, ContentPage
+
+
+   def read_catalogue(*, client: CoderPad) -> ContentPage:
+       """Get the first page of organization questions."""
+       return client.organization.content_items(library="org")
+
+
+   async def read_campaign(*, client: AsyncCoderPad) -> Automation:
+       """Get the saved rules for one campaign."""
+       # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
+       return await client.screen.campaigns.automation(campaign_id=1)
+
+
+   __all__ = ["read_campaign", "read_catalogue"]
+
+Adding an external question creates and activates a new environment on every call.
+Saving automation replaces the complete configuration.
+Disabling it removes the rules.
+
+Use ``client.screen.campaigns.page(limit=50, archived=False)`` for filtered results.
+Pass ``page.pagination.next_cursor`` with the same filters to request the next page.
+Calling ``client.screen.campaigns.list()`` still returns all campaigns.
+Use ``ScreenQuestionFilters(cursor=..., team_id=...)`` for a team question page.
+
+To filter Interview environments, pass ``environment_type="project_template"`` or ``environment_type="single_file"``.
+Use ``is_draft=True`` to list, create or update draft questions.

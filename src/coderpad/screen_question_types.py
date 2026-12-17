@@ -397,6 +397,9 @@ class ScreenCreatedQuestion(_QuestionModel):
 class ScreenQuestionFilters(_QuestionModel):
     """Optional filters and ordering for every question library page."""
 
+    cursor: str | None = None
+    team_id: str | None = None
+
     model_config: ClassVar[ConfigDict] = ConfigDict(
         frozen=True, strict=True, extra="forbid"
     )

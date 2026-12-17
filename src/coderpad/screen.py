@@ -3,11 +3,13 @@
 import builtins
 from collections.abc import Iterator, Sequence
 from http import HTTPStatus
+from typing import Literal
 from uuid import UUID
 
 from beartype import beartype
 from pydantic import TypeAdapter
 
+from coderpad import review
 from coderpad._binary_content import (
     require_binary_transport,
     screen_archive_headers,
@@ -27,6 +29,7 @@ from coderpad._screen_response import (
     require_screen_api_key,
 )
 from coderpad.exceptions import CoderPadError
+from coderpad.json_types import JsonValue
 from coderpad.screen_campaign_details import ScreenCampaignDetails
 from coderpad.screen_question_inputs import ScreenQuestionSave
 from coderpad.screen_question_types import (
@@ -37,6 +40,7 @@ from coderpad.screen_question_types import (
     ScreenQuestionSummary,
 )
 from coderpad.screen_types import (
+    CampaignPage,
     ScreenAccount,
     ScreenAIConversation,
     ScreenCampaign,
@@ -119,6 +123,42 @@ class ScreenCampaignsNamespace(_ScreenNamespace):
             value=json_value(value=response.json())
         )
 
+    def page(
+        self,
+        *,
+        limit: int = 50,
+        cursor: str | None = None,
+        team_id: str | None = None,
+        creator_id: str | None = None,
+        domain: str | None = None,
+        archived: bool | None = None,
+        product: str | None = None,
+        sort: str | None = None,
+        order: Literal["asc", "desc"] | None = None,
+    ) -> CampaignPage:
+        """Read a filtered page. Pass next_cursor with the same
+        filters.
+        """
+        params: dict[str, str | int] = {"limit": limit}
+        values = {
+            "cursor": cursor,
+            "team_id": team_id,
+            "creator_id": creator_id,
+            "domain": domain,
+            "product": product,
+            "sort": sort,
+            "order": order,
+        }
+        params.update(
+            {key: value for key, value in values.items() if value is not None}
+        )
+        if archived is not None:
+            params["archived"] = str(object=archived).lower()
+        response = self._request(
+            method="GET", path="/campaigns", params=params, json=None
+        )
+        return CampaignPage.model_validate_json(json_data=response.content)
+
     def get(self, *, campaign_id: int) -> ScreenCampaignDetails:
         """Retrieve a campaign's ordered questions, settings, and team."""
         if isinstance(campaign_id, bool) or campaign_id <= 0:
@@ -139,6 +179,9 @@ class ScreenCampaignsNamespace(_ScreenNamespace):
         questions: Sequence[ScreenCampaignQuestion | ScreenRandomQuestionSet],
         settings: ScreenCampaignSettings | None = None,
         team_id: str | None = None,
+        automation: review.Automation | None = None,
+        communication: dict[str, JsonValue] | None = None,
+        product: Literal["SCREEN", "QUALIFY"] | None = None,
     ) -> ScreenCreatedCampaign:
         """Create a campaign once, preserving omitted team defaults.
 
@@ -150,6 +193,9 @@ class ScreenCampaignsNamespace(_ScreenNamespace):
             questions=list(questions),
             settings=settings,
             team_id=team_id,
+            product=product,
+            automation=automation,
+            communication=communication,
         )
         response = self._request(
             method="POST",
@@ -158,6 +204,44 @@ class ScreenCampaignsNamespace(_ScreenNamespace):
             json=campaign.model_dump(exclude_none=True),
         )
         return ScreenCreatedCampaign.model_validate(obj=response.json())
+
+    def insights(self, *, campaign_id: int) -> review.CampaignInsights:
+        """Retrieve campaign statistics."""
+        response = self._request(
+            method="GET",
+            path=f"/campaigns/{campaign_id}/insights",
+            params=None,
+            json=None,
+        )
+        return review.CampaignInsights.model_validate_json(
+            json_data=response.content
+        )
+
+    def automation(self, *, campaign_id: int) -> review.Automation:
+        """Read the current automation rules."""
+        response = self._request(
+            method="GET",
+            path=f"/campaigns/{campaign_id}/automation",
+            params=None,
+            json=None,
+        )
+        return review.Automation.model_validate_json(
+            json_data=response.content
+        )
+
+    def set_automation(
+        self, *, campaign_id: int, automation: review.Automation
+    ) -> review.Automation:
+        """Replace all rules. Disabling removes the configuration."""
+        response = self._request(
+            method="PUT",
+            path=f"/campaigns/{campaign_id}/automation",
+            params=None,
+            json=automation.model_dump(mode="json", exclude_none=True),
+        )
+        return review.Automation.model_validate_json(
+            json_data=response.content
+        )
 
     def send_invitation(
         self,
@@ -317,6 +401,27 @@ class ScreenTestsNamespace(_ScreenNamespace):
         _ = self._request(
             method="DELETE", path=f"/tests/{test_id}", params=None, json=None
         )
+
+    def playback_events(
+        self,
+        *,
+        test_id: int,
+        question_id: str | UUID,
+        include_verbose_events: bool = False,
+    ) -> review.Playback:
+        """Read question playback in server order."""
+        path = screen_question_path(test_id=test_id, question_id=question_id)
+        response = self._request(
+            method="GET",
+            path=path + "/playback-events",
+            params={
+                "include_verbose_events": str(
+                    object=include_verbose_events
+                ).lower()
+            },
+            json=None,
+        )
+        return review.Playback.model_validate_json(json_data=response.content)
 
     def ai_assist_conversations(
         self, *, test_id: int, question_id: str | UUID

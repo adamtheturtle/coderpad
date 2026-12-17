@@ -46,8 +46,8 @@ Every other field on :class:`~coderpad.types.Question` is populated by the serve
      - Package a local directory and upload it through the ZIP importer.
        Cannot be combined with ``contents``, ``file_contents``, or ``zip_file``.
    * - ``candidate_instructions``
-     - Read only
-     - Write support tracked in issue #196.
+     - Create and update
+     -
    * - ``test_cases``
      - Read only
      -
@@ -61,10 +61,10 @@ Every other field on :class:`~coderpad.types.Question` is populated by the serve
      - Read only
      -
    * - ``shared``
-     - Read only
+     - Create and update
      -
    * - ``is_draft``
-     - Read only
+     - Create and update
      -
    * - ``custom_files``
      - Read only
