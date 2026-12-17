@@ -118,7 +118,9 @@ def test_review() -> None:
             campaign_id=9, automation=Automation(enabled=False)
         )
         assert not saved.enabled
-        assert json.loads(s=put.calls.last.request.content) == {"enabled": False}
+        assert json.loads(s=put.calls.last.request.content) == {
+            "enabled": False
+        }
         events = router.get(
             SCREEN + "/tests/2/questions/" + QUESTION + "/playback-events",
             params={"include_verbose_events": "true"},
@@ -253,7 +255,9 @@ async def test_async_review() -> None:
             campaign_id=9, automation=Automation(enabled=False)
         )
         assert not saved.enabled
-        assert json.loads(s=put.calls.last.request.content) == {"enabled": False}
+        assert json.loads(s=put.calls.last.request.content) == {
+            "enabled": False
+        }
         events = router.get(
             SCREEN + "/tests/2/questions/" + QUESTION + "/playback-events",
             params={"include_verbose_events": "true"},
