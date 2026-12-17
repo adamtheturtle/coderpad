@@ -3,7 +3,7 @@
 coderpad-py
 ===========
 
-Python library for the CoderPad Interview API.
+Python library for the CoderPad Interview and Screen APIs.
 
 Installation
 ------------
