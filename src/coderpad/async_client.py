@@ -569,6 +569,7 @@ class AsyncPadsNamespace(_AsyncNamespace):
 
     async def artifacts(self, *, pad_id: str) -> review.ArtifactIndex | None:
         """List private artifacts. A pending index returns None."""
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         response = await self._request(
             method="GET",
             url=f"/api/pads/{quote(string=pad_id, safe='')}/artifacts",
@@ -588,6 +589,7 @@ class AsyncPadsNamespace(_AsyncNamespace):
         """Return final text, including empty text, or None while
         preparing.
         """
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         response = await self._request(
             method="GET",
             url=f"/api/pad_environments/{environment_id}/file",
@@ -1419,6 +1421,7 @@ class AsyncOrganizationNamespace(_AsyncNamespace):
         params: dict[str, str | int] = {"page": page}
         if sort is not None:
             params["sort"] = sort
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         response = await self._request(
             method="GET",
             url="/api/organization/pad_feedbacks",
@@ -1481,6 +1484,7 @@ class AsyncOrganizationNamespace(_AsyncNamespace):
             params["updated_since"] = updated_since
         if per_page is not None:
             params["per_page"] = per_page
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         response = await self._request(
             method="GET",
             url="/api/content_items",
@@ -1494,6 +1498,7 @@ class AsyncOrganizationNamespace(_AsyncNamespace):
 
     async def vocabulary(self) -> review.Vocabulary:
         """Read catalog identifiers and labels."""
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         response = await self._request(
             method="GET",
             url="/api/content_items/vocabulary",

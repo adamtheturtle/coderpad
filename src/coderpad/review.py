@@ -93,11 +93,10 @@ class ContentPage(_Response):
     @property
     def next_cursor(self) -> str | None:
         """Extract the cursor without following the supplied URL."""
-        if not self.next_page:
+        if self.next_page is None:
             return None
-        return parse_qs(qs=urlsplit(url=self.next_page).query).get(
-            "cursor", [None]
-        )[0]
+        values = parse_qs(qs=urlsplit(url=self.next_page).query)
+        return next(iter(values.get("cursor", [])), None)
 
 
 class Vocabulary(_Response):

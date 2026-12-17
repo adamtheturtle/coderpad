@@ -164,6 +164,7 @@ class AsyncScreenCampaignsNamespace(_AsyncScreenNamespace):
 
     async def insights(self, *, campaign_id: int) -> review.CampaignInsights:
         """Retrieve campaign statistics."""
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         response = await self._request(
             method="GET",
             path=f"/campaigns/{campaign_id}/insights",
@@ -176,6 +177,7 @@ class AsyncScreenCampaignsNamespace(_AsyncScreenNamespace):
 
     async def automation(self, *, campaign_id: int) -> review.Automation:
         """Read the current automation rules."""
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         response = await self._request(
             method="GET",
             path=f"/campaigns/{campaign_id}/automation",
@@ -190,6 +192,7 @@ class AsyncScreenCampaignsNamespace(_AsyncScreenNamespace):
         self, *, campaign_id: int, automation: review.Automation
     ) -> review.Automation:
         """Replace all rules. Disabling removes the configuration."""
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         response = await self._request(
             method="PUT",
             path=f"/campaigns/{campaign_id}/automation",
@@ -379,6 +382,7 @@ class AsyncScreenTestsNamespace(_AsyncScreenNamespace):
     ) -> review.Playback:
         """Read question playback in server order."""
         path = screen_question_path(test_id=test_id, question_id=question_id)
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         response = await self._request(
             method="GET",
             path=path + "/playback-events",

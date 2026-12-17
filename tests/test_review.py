@@ -58,7 +58,9 @@ def test_review() -> None:
             == ""
         )
         with pytest.raises(expected_exception=CoderPadError):
-            client.pads.get_environment_file(environment_id=1, file_id="a/b")
+            _ = client.pads.get_environment_file(
+                environment_id=1, file_id="a/b"
+            )
         add = router.post(url=INTERVIEW + "/pads/demo/add_question")
         add.side_effect = [
             httpx.Response(status_code=204),
@@ -71,13 +73,13 @@ def test_review() -> None:
         assert json.loads(s=add.calls.last.request.content)["contents"] == ""
         with pytest.raises(expected_exception=CoderPadError):
             client.pads.add_external_question(pad_id="demo", question=question)
-        router.get(url=INTERVIEW + "/organization/pad_feedbacks").respond(
+        _ = router.get(url=INTERVIEW + "/organization/pad_feedbacks").respond(
             status_code=200, json={"total": 0, "pad_feedbacks": []}
         )
-        client.organization.feedback()
+        _ = client.organization.feedback()
         feedback = client.organization.feedback(sort="created_at,desc")
         assert feedback.total == 0
-        router.get(url=INTERVIEW + "/content_items").respond(
+        _ = router.get(url=INTERVIEW + "/content_items").respond(
             status_code=200,
             json={
                 "total": 0,
@@ -86,13 +88,13 @@ def test_review() -> None:
                 "next_page": "?cursor=a%2Bb",
             },
         )
-        client.organization.content_items()
+        _ = client.organization.content_items()
         page = client.organization.content_items(
             cursor="x", per_page=2, updated_since="2026-01-01"
         )
         assert page.next_cursor == "a+b"
         assert page.model_copy(update={"next_page": None}).next_cursor is None
-        router.get(url=INTERVIEW + "/content_items/vocabulary").respond(
+        _ = router.get(url=INTERVIEW + "/content_items/vocabulary").respond(
             status_code=200,
             json={
                 "languages": ["python"],
@@ -106,12 +108,12 @@ def test_review() -> None:
         vocab = client.organization.vocabulary()
         assert vocab.languages == ["python"]
         campaign = SCREEN + "/campaigns/9"
-        router.get(url=campaign + "/insights").respond(
+        _ = router.get(url=campaign + "/insights").respond(
             status_code=200, json={"id": 9}
         )
         insights = client.screen.campaigns.insights(campaign_id=9)
         assert insights.id == CAMPAIGN_ID
-        router.get(url=campaign + "/automation").respond(
+        _ = router.get(url=campaign + "/automation").respond(
             status_code=200, json={"enabled": True, "rules": []}
         )
         automation = client.screen.campaigns.automation(campaign_id=9)
@@ -142,11 +144,12 @@ def test_review() -> None:
         )
         assert result.events[0].data == {"x": 1}
         with pytest.raises(expected_exception=CoderPadError):
-            client.screen.tests.playback_events(
+            _ = client.screen.tests.playback_events(
                 test_id=2, question_id=QUESTION, include_verbose_events=True
             )
 
 
+# pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 async def test_async_review() -> None:
     """Exercise pending and complete reads, writes and permission
@@ -169,7 +172,9 @@ async def test_async_review() -> None:
                 },
             ),
         ]
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         assert await client.pads.artifacts(pad_id="demo") is None
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         index = await client.pads.artifacts(pad_id="demo")
         assert index is not None
         assert index.pad == "demo"
@@ -183,18 +188,21 @@ async def test_async_review() -> None:
             httpx.Response(status_code=410, json={"message": "gone"}),
         ]
         assert (
+            # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
             await client.pads.get_environment_file(
                 environment_id=1, file_id="a/b"
             )
             is None
         )
         assert (
+            # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
             await client.pads.get_environment_file(
                 environment_id=1, file_id="a/b"
             )
             == ""
         )
         with pytest.raises(expected_exception=CoderPadError):
+            # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
             await client.pads.get_environment_file(
                 environment_id=1, file_id="a/b"
             )
@@ -206,21 +214,25 @@ async def test_async_review() -> None:
         question = ExternalQuestion(
             question_id="example", language="python", contents=""
         )
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         await client.pads.add_external_question(
             pad_id="demo", question=question
         )
         assert json.loads(s=add.calls.last.request.content)["contents"] == ""
         with pytest.raises(expected_exception=CoderPadError):
+            # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
             await client.pads.add_external_question(
                 pad_id="demo", question=question
             )
-        router.get(url=INTERVIEW + "/organization/pad_feedbacks").respond(
+        _ = router.get(url=INTERVIEW + "/organization/pad_feedbacks").respond(
             status_code=200, json={"total": 0, "pad_feedbacks": []}
         )
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         await client.organization.feedback()
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         feedback = await client.organization.feedback(sort="created_at,desc")
         assert feedback.total == 0
-        router.get(url=INTERVIEW + "/content_items").respond(
+        _ = router.get(url=INTERVIEW + "/content_items").respond(
             status_code=200,
             json={
                 "total": 0,
@@ -229,13 +241,15 @@ async def test_async_review() -> None:
                 "next_page": "?cursor=a%2Bb",
             },
         )
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         await client.organization.content_items()
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         page = await client.organization.content_items(
             cursor="x", per_page=2, updated_since="2026-01-01"
         )
         assert page.next_cursor == "a+b"
         assert page.model_copy(update={"next_page": None}).next_cursor is None
-        router.get(url=INTERVIEW + "/content_items/vocabulary").respond(
+        _ = router.get(url=INTERVIEW + "/content_items/vocabulary").respond(
             status_code=200,
             json={
                 "languages": ["python"],
@@ -246,22 +260,26 @@ async def test_async_review() -> None:
                 "difficulties": [],
             },
         )
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         vocab = await client.organization.vocabulary()
         assert vocab.languages == ["python"]
         campaign = SCREEN + "/campaigns/9"
-        router.get(url=campaign + "/insights").respond(
+        _ = router.get(url=campaign + "/insights").respond(
             status_code=200, json={"id": 9}
         )
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         insights = await client.screen.campaigns.insights(campaign_id=9)
         assert insights.id == CAMPAIGN_ID
-        router.get(url=campaign + "/automation").respond(
+        _ = router.get(url=campaign + "/automation").respond(
             status_code=200, json={"enabled": True, "rules": []}
         )
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         automation = await client.screen.campaigns.automation(campaign_id=9)
         assert automation.enabled
         put = router.put(url=campaign + "/automation").respond(
             status_code=200, json={"enabled": False}
         )
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         saved = await client.screen.campaigns.set_automation(
             campaign_id=9, automation=Automation(enabled=False)
         )
@@ -280,11 +298,13 @@ async def test_async_review() -> None:
             ),
             httpx.Response(status_code=409, json={"message": "unavailable"}),
         ]
+        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         result = await client.screen.tests.playback_events(
             test_id=2, question_id=QUESTION, include_verbose_events=True
         )
         assert result.events[0].data == {"x": 1}
         with pytest.raises(expected_exception=CoderPadError):
+            # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
             await client.screen.tests.playback_events(
                 test_id=2, question_id=QUESTION, include_verbose_events=True
             )
