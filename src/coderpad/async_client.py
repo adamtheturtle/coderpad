@@ -972,8 +972,8 @@ class AsyncQuestionsNamespace(_AsyncNamespace):
                 ``file_contents``.
             solution: The solution to the question.
             ai_assist_custom_system_prompt: Custom system prompt for AI Assist.
-            is_draft: Save a draft or publish.
             shared: Whether to share the question with your organization.
+            is_draft: Save a draft or publish.
             custom_database_id: The custom database to attach.
             candidate_instructions: Progressively-revealed
                 instruction blocks shown to the candidate.
@@ -1110,8 +1110,8 @@ class AsyncQuestionsNamespace(_AsyncNamespace):
                 ``file_contents``.
             solution: New solution.
             ai_assist_custom_system_prompt: Custom system prompt for AI Assist.
-            is_draft: Save a draft or publish.
             shared: Whether to share the question with your organization.
+            is_draft: Save a draft or publish.
             custom_database_id: The custom database to attach.
             candidate_instructions: Progressively-revealed
                 instruction blocks shown to the candidate.
