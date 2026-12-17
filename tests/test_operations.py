@@ -17,7 +17,7 @@ async def test_operation_coverage() -> None:
         f"{method.upper()} {path}"
         for filename in ("openapi.json", "screen.openapi.json")
         for path, operations in json.loads(
-            (root.parent / "spec" / filename).read_text(encoding="utf-8")
+            s=(root.parent / "spec" / filename).read_text(encoding="utf-8")
         )["paths"].items()
         for method in operations
         if method != "parameters"
@@ -31,7 +31,7 @@ async def test_operation_coverage() -> None:
                 .read_text(encoding="utf-8")
                 .splitlines()
             ):
-                operation, name = line.rsplit(" ", 1)
+                operation, name = line.rsplit(sep=" ", maxsplit=1)
                 expected.remove(operation)
 
                 assert callable(_resolve(client=sync, name=name))

@@ -570,7 +570,9 @@ class PadsNamespace(_Namespace):
     def get_environment_file(
         self, *, environment_id: int, file_id: str
     ) -> str | None:
-        """Return final text, including empty text, or None while preparing."""
+        """Return final text, including empty text, or None while
+        preparing.
+        """
         response = self._request(
             method="GET",
             url=f"/api/pad_environments/{environment_id}/file",
@@ -1356,7 +1358,9 @@ class OrganizationNamespace(_Namespace):
     def feedback(
         self, *, page: int = 1, sort: str | None = None
     ) -> review.FeedbackPage:
-        """Retrieve one page of pad feedback for an opted-in organization."""
+        """Retrieve one page of pad feedback for an opted-in
+        organization.
+        """
         params: dict[str, str | int] = {"page": page}
         if sort is not None:
             params["sort"] = sort

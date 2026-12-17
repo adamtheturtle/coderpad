@@ -16,7 +16,9 @@ QUESTION = "9afcff11-df30-4f75-95c9-d0679dddb2b3"
 
 
 def test_review() -> None:
-    """Exercise pending and complete reads, writes and permission errors."""
+    """Exercise pending and complete reads, writes and permission
+    errors.
+    """
     with (
         respx.mock() as router,
         CoderPad(api_key="test", screen_api_key="other") as client,
@@ -65,7 +67,7 @@ def test_review() -> None:
             question_id="example", language="python", contents=""
         )
         client.pads.add_external_question(pad_id="demo", question=question)
-        assert json.loads(add.calls.last.request.content)["contents"] == ""
+        assert json.loads(s=add.calls.last.request.content)["contents"] == ""
         with pytest.raises(CoderPadError):
             client.pads.add_external_question(pad_id="demo", question=question)
         router.get(INTERVIEW + "/organization/pad_feedbacks").respond(
@@ -116,7 +118,7 @@ def test_review() -> None:
             campaign_id=9, automation=Automation(enabled=False)
         )
         assert not saved.enabled
-        assert json.loads(put.calls.last.request.content) == {"enabled": False}
+        assert json.loads(s=put.calls.last.request.content) == {"enabled": False}
         events = router.get(
             SCREEN + "/tests/2/questions/" + QUESTION + "/playback-events",
             params={"include_verbose_events": "true"},
@@ -139,7 +141,9 @@ def test_review() -> None:
 
 @pytest.mark.asyncio
 async def test_async_review() -> None:
-    """Exercise pending and complete reads, writes and permission errors."""
+    """Exercise pending and complete reads, writes and permission
+    errors.
+    """
     async with (
         respx.mock() as router,
         AsyncCoderPad(api_key="test", screen_api_key="other") as client,
@@ -196,7 +200,7 @@ async def test_async_review() -> None:
         await client.pads.add_external_question(
             pad_id="demo", question=question
         )
-        assert json.loads(add.calls.last.request.content)["contents"] == ""
+        assert json.loads(s=add.calls.last.request.content)["contents"] == ""
         with pytest.raises(CoderPadError):
             await client.pads.add_external_question(
                 pad_id="demo", question=question
@@ -249,7 +253,7 @@ async def test_async_review() -> None:
             campaign_id=9, automation=Automation(enabled=False)
         )
         assert not saved.enabled
-        assert json.loads(put.calls.last.request.content) == {"enabled": False}
+        assert json.loads(s=put.calls.last.request.content) == {"enabled": False}
         events = router.get(
             SCREEN + "/tests/2/questions/" + QUESTION + "/playback-events",
             params={"include_verbose_events": "true"},
