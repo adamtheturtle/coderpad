@@ -153,6 +153,7 @@ An empty final file returns an empty string.
        # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
        return await client.screen.campaigns.automation(campaign_id=1)
 
+
    __all__ = ["read_campaign", "read_catalogue"]
 
 Adding an external question creates and activates a new environment on every call.
