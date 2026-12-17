@@ -36,13 +36,13 @@ async def test_operation_coverage() -> None:
 
                 assert callable(_resolve(client=sync, name=name))
                 assert inspect.iscoroutinefunction(
-                    _resolve(client=asynchronous, name=name)
+                    obj=_resolve(client=asynchronous, name=name)
                 )
     assert not expected
 
 
 def _resolve(*, client: object, name: str) -> object:
     """Resolve a dotted public method name."""
-    for part in name.split("."):
-        client = getattr(client, part)
+    for part in name.split(sep="."):
+        client = object.__getattribute__(client, part)
     return client

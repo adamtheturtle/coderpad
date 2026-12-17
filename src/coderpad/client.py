@@ -1436,7 +1436,7 @@ class OrganizationNamespace(_Namespace):
         )
 
     def vocabulary(self) -> review.Vocabulary:
-        """Read catalogue identifiers and labels."""
+        """Read catalog identifiers and labels."""
         response = self._request(
             method="GET",
             url="/api/content_items/vocabulary",

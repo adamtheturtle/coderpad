@@ -1,4 +1,4 @@
-"""Interview review, catalogue and Screen campaign contracts."""
+"""Interview review, catalog and Screen campaign contracts."""
 
 from typing import Literal
 from urllib.parse import parse_qs, urlsplit
@@ -101,7 +101,7 @@ class ContentPage(_Response):
 
 
 class Vocabulary(_Response):
-    """Shared catalogue terms."""
+    """Shared catalog terms."""
 
     languages: list[str]
     tags: list[JsonValue]
@@ -184,4 +184,4 @@ class PlaybackEvent(_Response):
 class Playback(_Response):
     """Playback events in server order."""
 
-    events: list[PlaybackEvent] = Field(default_factory=list)
+    events: list[PlaybackEvent] = Field(default_factory=list[PlaybackEvent])
