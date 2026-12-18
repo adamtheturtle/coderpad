@@ -8,7 +8,7 @@ from beartype import beartype
 
 from coderpad.transports import AsyncBinaryTransport, BinaryTransport
 
-type UploadContentType = Literal[
+UploadContentType = Literal[
     "application/gzip", "image/png", "image/jpeg", "image/gif"
 ]
 
