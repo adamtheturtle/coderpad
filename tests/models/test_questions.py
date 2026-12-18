@@ -240,7 +240,9 @@ class _LegacyDatabase(Protocol):
 def _check_legacy_database(
     *, database: object, data: CustomDatabaseDict
 ) -> None:
-    """Check the original instance interface independently of class methods."""
+    """Check the original instance interface independently of class
+    methods.
+    """
     assert isinstance(database, _LegacyDatabase)
     assert database.schema == data["schema"]
     assert database.schema_json.model_dump() == data["schema_json"]
