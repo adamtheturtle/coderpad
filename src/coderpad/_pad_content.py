@@ -49,3 +49,22 @@ def pad_json_attributes(
             attributes[name] = value
     attributes["allowed_interviewer_emails"] = list(emails)
     return {"pad": attributes}
+
+
+@beartype
+def pad_update_fields(
+    *, question_id: int | None, language: str | None, contents: str | None
+) -> dict[str, str]:
+    """Choose between a bank question and changes to the editor."""
+    if question_id is not None and (
+        language is not None or contents is not None
+    ):
+        message = "question_id cannot be combined with language or contents."
+        raise ValueError(message)
+    return pad_settings_fields(
+        settings={
+            "question_id": question_id,
+            "language": language,
+            "contents": contents,
+        }
+    )

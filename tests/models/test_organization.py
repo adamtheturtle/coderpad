@@ -168,3 +168,22 @@ def test_organization_stats_from_dict() -> None:
     assert result.end_time == data["end_time"]
     assert result.pads_created == data["pads_created"]
     assert len(result.users) == len(data["users"])
+
+
+def test_quota_with_null_dates() -> None:
+    """Preserve zero remaining pads separately from absent counts."""
+    data: QuotaDict = {
+        "trial_expires_at": None,
+        "pads_used": 10,
+        "quota_reset_at": None,
+        "unlimited": False,
+        "overages_enabled": False,
+        "pads_remaining": 0,
+        "billing_cycle_pad_limit": 10,
+    }
+    quota = Quota.from_dict(data=data)
+    assert quota == Quota.model_validate(obj=data)
+    assert quota.pads_remaining == 0
+    assert quota.billing_cycle_pad_limit == quota.pads_used
+    assert quota.quota_reset_at is None
+    assert quota.trial_expires_at is None

@@ -5,6 +5,7 @@ from inspect import Parameter, signature
 
 from beartype import beartype
 
+from coderpad._question_content import starter_file_payload
 from coderpad.json_types import JsonValue
 from coderpad.transports import AsyncJSONTransport, JSONTransport
 from coderpad.types import (
@@ -49,7 +50,7 @@ def variant_attributes(
         data["file_contents"] = (
             file_contents
             if isinstance(file_contents, str)
-            else [file.model_dump(exclude_none=True) for file in file_contents]
+            else [starter_file_payload(file=file) for file in file_contents]
         )
     if solution is not None:
         data["solution"] = solution

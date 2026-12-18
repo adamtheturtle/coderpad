@@ -22,12 +22,17 @@ from coderpad._dict_types import (
     PadEnvironmentDict,
     PadHistoryEntryDict,
 )
-from coderpad._pad_content import pad_json_attributes, pad_settings_fields
+from coderpad._pad_content import (
+    pad_json_attributes,
+    pad_settings_fields,
+    pad_update_fields,
+)
 from coderpad._pagination import next_page_number, next_page_position
 from coderpad._question_content import (
     question_list_request,
     question_setting_fields,
     question_upload_file,
+    starter_file_payload,
     validate_mutually_exclusive_question_content,
 )
 from coderpad._response import (
@@ -404,10 +409,7 @@ class AsyncPadsNamespace(_AsyncNamespace):
         )
         if file_contents is not None:
             data["file_contents"] = json.dumps(
-                obj=[
-                    file.model_dump(exclude_none=True)
-                    for file in file_contents
-                ]
+                obj=[starter_file_payload(file=file) for file in file_contents]
             )
         if allowed_interviewer_emails is not None and (
             zip_file is not None or directory is not None
@@ -471,6 +473,7 @@ class AsyncPadsNamespace(_AsyncNamespace):
         self,
         *,
         pad_id: str,
+        question_id: int | None = None,
         title: str | None = None,
         language: Language | str | None = None,
         contents: str | None = None,
@@ -488,6 +491,9 @@ class AsyncPadsNamespace(_AsyncNamespace):
 
         Args:
             pad_id: The id of the pad.
+            question_id: Attach or switch to a bank question for everyone
+                in the pad. Requires environments and excludes language
+                and contents.
             title: New title for the pad.
             language: New programming language.
             contents: New contents of the pad editor.
@@ -502,14 +508,11 @@ class AsyncPadsNamespace(_AsyncNamespace):
                 an empty list clears it.
             disable_coaching_tips: Disable coaching tips.
         """
-        data: dict[str, str] = {}
+        data = pad_update_fields(
+            question_id=question_id, language=language, contents=contents
+        )
         if title is not None:
             data["title"] = title
-        if language is not None:
-            lang = language
-            data["language"] = lang
-        if contents is not None:
-            data["contents"] = contents
         if notes is not None:
             data["notes"] = notes
         if ended is not None:
@@ -1028,7 +1031,7 @@ class AsyncQuestionsNamespace(_AsyncNamespace):
             )
         if file_contents is not None:
             data["question[file_contents]"] = json.dumps(
-                obj=[fc.model_dump(exclude_none=True) for fc in file_contents],
+                obj=[starter_file_payload(file=fc) for fc in file_contents],
             )
         archive = None
         if directory is not None or zip_file is not None:
@@ -1164,7 +1167,7 @@ class AsyncQuestionsNamespace(_AsyncNamespace):
             )
         if file_contents is not None:
             data["question[file_contents]"] = json.dumps(
-                obj=[fc.model_dump(exclude_none=True) for fc in file_contents],
+                obj=[starter_file_payload(file=fc) for fc in file_contents],
             )
         archive = None
         if directory is not None or zip_file is not None:

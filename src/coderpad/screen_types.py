@@ -820,6 +820,7 @@ class ScreenRandomQuestionConfiguration(_CampaignRequestModel):
     """Criteria for a randomly selected set of Screen questions."""
 
     domain: str | None = None
+    domain_id: int | None = None
     skills: list[str] | None = None
     question_type: Literal["QUIZ", "CODE"] | None = None
     target_duration_minutes: int | None = None
@@ -831,7 +832,10 @@ class ScreenRandomQuestionConfiguration(_CampaignRequestModel):
 
     @model_validator(mode="after")
     def validate_question_selection(self) -> Self:
-        """Keep inclusion and exclusion lists mutually exclusive."""
+        """Reject conflicting domain selectors and question lists."""
+        if self.domain is not None and self.domain_id is not None:
+            message = "domain and domain_id are mutually exclusive"
+            raise ValueError(message)
         if (
             self.included_question_ids is not None
             and self.excluded_question_ids is not None
@@ -850,6 +854,19 @@ class ScreenCampaignQuestion(_CampaignRequestModel):
 
     type: Literal["QUESTION"] = "QUESTION"
     question_id: str
+    blocks: list["ScreenCampaignQuestion"] | None = Field(
+        default=None, max_length=1
+    )
+
+    @model_validator(mode="after")
+    def validate_follow_up(self) -> Self:
+        """Allow one explicit follow-up without descendants."""
+        if self.blocks is not None and any(
+            block.blocks is not None for block in self.blocks
+        ):
+            message = "Follow-up questions cannot have descendants."
+            raise ValueError(message)
+        return self
 
 
 @beartype

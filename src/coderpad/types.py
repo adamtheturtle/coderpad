@@ -667,6 +667,7 @@ class QuestionFileContent(_APIModel):
     contents: str | None = None
     hidden: bool | None = None
     deleted: bool | None = None
+    binary: bool | None = None
 
 
 @beartype
@@ -694,6 +695,7 @@ class QuestionVariantFileContent(_APIModel):
     contents: str = ""
     hidden: bool | None = None
     deleted: bool | None = None
+    binary: bool | None = None
 
 
 @beartype
@@ -1126,11 +1128,13 @@ class OrganizationStatsUser(_APIModel):
 class Quota(_APIModel):
     """Quota information."""
 
-    trial_expires_at: str
+    trial_expires_at: str | None
     pads_used: int
-    quota_reset_at: str
+    quota_reset_at: str | None
     unlimited: bool
     overages_enabled: bool
+    pads_remaining: int | None = None
+    billing_cycle_pad_limit: int | None = None
 
     @classmethod
     def from_dict(
@@ -1152,6 +1156,8 @@ class Quota(_APIModel):
             quota_reset_at=data["quota_reset_at"],
             unlimited=data["unlimited"],
             overages_enabled=data["overages_enabled"],
+            pads_remaining=data.get("pads_remaining"),
+            billing_cycle_pad_limit=data.get("billing_cycle_pad_limit"),
         )
 
 
