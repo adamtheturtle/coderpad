@@ -11,9 +11,10 @@ from pydantic import TypeAdapter
 
 from coderpad import review
 from coderpad._binary_content import (
+    UploadContentType,
     require_async_binary_transport,
-    screen_archive_headers,
-    validate_screen_archive,
+    screen_upload_headers,
+    validate_screen_upload,
 )
 from coderpad._screen_question import screen_question_path
 from coderpad._screen_question_bank import (
@@ -651,18 +652,25 @@ class AsyncScreenQuestionsNamespace(_AsyncScreenNamespace):
 
 @beartype
 class AsyncScreenTemporaryFilesNamespace(_AsyncScreenNamespace):
-    """Raw temporary uploads for Screen project questions."""
+    """Raw temporary uploads for Screen projects and test logos."""
 
-    async def upload(self, *, content: bytes) -> ScreenTemporaryFile:
-        """Upload raw bytes once and return their temporary identifier."""
-        validate_screen_archive(content=content)
+    async def upload(
+        self,
+        *,
+        content: bytes,
+        content_type: UploadContentType = "application/gzip",
+    ) -> ScreenTemporaryFile:
+        """Upload a project archive or test logo once."""
+        validate_screen_upload(content=content)
         require_screen_api_key(api_key=self.api_key)
         transport = require_async_binary_transport(transport=self.transport)
         response = await transport(
             method="POST",
             url=self.base_url + _SCREEN_PREFIX + "/temporary-file",
-            headers=screen_archive_headers(
-                headers=self.headers, content=content
+            headers=screen_upload_headers(
+                headers=self.headers,
+                content=content,
+                content_type=content_type,
             ),
             params=None,
             data=None,

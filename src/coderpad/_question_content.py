@@ -9,7 +9,32 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 from beartype import beartype
 
-from coderpad.types import QuestionFileContent, QuestionPadType
+from coderpad.json_types import JsonValue
+from coderpad.types import (
+    QuestionFileContent,
+    QuestionPadType,
+    QuestionVariantFileContent,
+)
+
+
+@beartype
+def starter_file_payload(
+    *, file: QuestionFileContent | QuestionVariantFileContent
+) -> dict[str, JsonValue]:
+    """Keep response-only binary markers out of text file writes."""
+    if file.binary is True:
+        if file.deleted is not True:
+            message = "Cannot upload a binary file as text. Use a ZIP archive."
+            raise ValueError(message)
+        return {"path": file.path, "deleted": True}
+    fields: dict[str, JsonValue] = {"path": file.path}
+    if file.contents is not None:
+        fields["contents"] = file.contents
+    if file.hidden is not None:
+        fields["hidden"] = file.hidden
+    if file.deleted is not None:
+        fields["deleted"] = file.deleted
+    return fields
 
 
 @beartype

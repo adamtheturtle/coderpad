@@ -256,6 +256,10 @@ Starter files for project questions
 -----------------------------------
 
 ``Question.file_contents`` contains starter overlays.
+Question and variant files with ``binary=True`` have no downloadable bytes in this response.
+Check the flag before reading the text.
+The client rejects binary files in structured text uploads unless you explicitly mark them for deletion.
+Use a ZIP archive to supply binary content when saving a project question.
 These differ from ``custom_files``, which contains downloadable attachments.
 ``Question.question_variants`` contains lightweight summaries, without code or timestamps.
 Use the variants endpoint to retrieve full variants.
@@ -316,7 +320,18 @@ Access-list writes use a JSON body through the default transport.
 Custom transports must support JSON for these requests.
 Scalar-only mutations continue to use form bodies.
 
+For a pad with environments, pass ``question_id`` to ``pads.update`` to add a bank question or switch back to its existing environment.
+This changes the editor for everyone in the pad.
+Omit ``language`` and ``contents`` when selecting a question.
+
 Only creation accepts ``team_id``, ``take_home``, ``take_home_time_limit`` (in minutes), and ``ai_assist_enabled``.
 Omitting the time limit or AI setting inherits the question or organization configuration.
 ``Pad.allowed_interviewer_emails`` retains the returned list, including an empty list, and is ``None`` when the API omits that metadata.
 These fields are available on both synchronous and asynchronous clients.
+
+Interview quota
+---------------
+
+``client.organization.get_quota()`` can return ``None`` for ``trial_expires_at`` and ``quota_reset_at``.
+Check ``pads_remaining`` and ``billing_cycle_pad_limit`` separately from ``unlimited``.
+The client returns ``None`` for an omitted count and ``0`` for a zero count.

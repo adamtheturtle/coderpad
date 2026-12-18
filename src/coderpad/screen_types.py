@@ -3,7 +3,13 @@
 from typing import Annotated, ClassVar, Literal, Self, override
 
 from beartype import beartype
-from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    TypeAdapter,
+    model_validator,
+)
 
 from coderpad.json_types import JsonValue
 from coderpad.review import Automation
@@ -820,6 +826,7 @@ class ScreenRandomQuestionConfiguration(_CampaignRequestModel):
     """Criteria for a randomly selected set of Screen questions."""
 
     domain: str | None = None
+    domain_id: int | None = None
     skills: list[str] | None = None
     question_type: Literal["QUIZ", "CODE"] | None = None
     target_duration_minutes: int | None = None
@@ -831,7 +838,10 @@ class ScreenRandomQuestionConfiguration(_CampaignRequestModel):
 
     @model_validator(mode="after")
     def validate_question_selection(self) -> Self:
-        """Keep inclusion and exclusion lists mutually exclusive."""
+        """Reject conflicting domain selectors and question lists."""
+        if self.domain is not None and self.domain_id is not None:
+            message = "domain and domain_id are mutually exclusive"
+            raise ValueError(message)
         if (
             self.included_question_ids is not None
             and self.excluded_question_ids is not None
@@ -845,11 +855,22 @@ class ScreenRandomQuestionConfiguration(_CampaignRequestModel):
 
 
 @beartype
+class ScreenCampaignFollowUp(_CampaignRequestModel):
+    """A single follow-up question with no further children."""
+
+    type: Literal["QUESTION"] = "QUESTION"
+    question_id: str
+
+
+@beartype
 class ScreenCampaignQuestion(_CampaignRequestModel):
     """One explicitly selected question, identified by UUID."""
 
     type: Literal["QUESTION"] = "QUESTION"
     question_id: str
+    blocks: list[ScreenCampaignFollowUp] | None = Field(
+        default=None, max_length=1
+    )
 
 
 @beartype

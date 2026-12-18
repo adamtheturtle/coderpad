@@ -10,6 +10,7 @@ from coderpad.client import CoderPad
 from coderpad.exceptions import NotFoundError
 from coderpad.json_types import JsonValue
 from coderpad.transports import TransportResponse
+from coderpad.types import QuestionFileContent
 
 _BASE = "https://app.coderpad.io/api/questions/42/variants"
 _VARIANT: dict[str, JsonValue] = {
@@ -297,3 +298,44 @@ def test_custom_keyword_json_transport() -> None:
             question_id=42, language=Language.RUBY
         )
         assert variant.language == "ruby"
+
+
+def test_binary_starter_files(*, respx_mock: respx.MockRouter) -> None:
+    """Never replay unavailable binary data as an empty text file."""
+    metadata = {"path": "map.png", "binary": True}
+    parent = QuestionFileContent.model_validate(obj=metadata)
+    assert parent.binary is True
+    _ = respx_mock.get(url=f"{_BASE}/7").respond(
+        json={**_VARIANT, "file_contents": [metadata]}
+    )
+    route = respx_mock.put(url=f"{_BASE}/7").respond(json=_VARIANT)
+    with CoderPad(api_key="key") as client:
+        variants = client.questions.variants
+        variant = variants.get(question_id=42, variant_id=7)
+        assert variant.file_contents is not None
+        assert variant.file_contents[0].binary is True
+        with pytest.raises(expected_exception=ValueError, match="binary"):
+            _ = variants.update(
+                question_id=42,
+                variant_id=7,
+                file_contents=variant.file_contents,
+            )
+        assert not route.called
+        _ = variants.update(
+            question_id=42,
+            variant_id=7,
+            file_contents=[
+                QuestionVariantFileContent(
+                    path="map.png", binary=True, deleted=True
+                ),
+                QuestionVariantFileContent(
+                    path="empty", binary=False, contents=""
+                ),
+            ],
+        )
+    assert json.loads(s=route.calls.last.request.content) == {
+        "file_contents": [
+            {"path": "map.png", "deleted": True},
+            {"path": "empty", "contents": ""},
+        ]
+    }

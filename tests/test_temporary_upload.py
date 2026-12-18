@@ -12,6 +12,7 @@ from coderpad import (
     ScreenTemporaryFile,
 )
 from coderpad._binary_content import (
+    UploadContentType,
     require_async_binary_transport,
     require_binary_transport,
 )
@@ -36,7 +37,9 @@ _HEADERS = {
 }
 
 
-def _assert_upload(*, request: httpx.Request, content: bytes) -> None:
+def _assert_upload(
+    *, request: httpx.Request, content: bytes, media: UploadContentType
+) -> None:
     """Assert byte identity and replacement of all stale body headers."""
     assert str(object=request.url) == _URL
     assert request.method == "POST"
@@ -44,7 +47,7 @@ def _assert_upload(*, request: httpx.Request, content: bytes) -> None:
     assert request.headers.get_list(key="Content-Length") == [
         str(object=len(content))
     ]
-    assert request.headers.get_list(key="Content-Type") == ["application/gzip"]
+    assert request.headers.get_list(key="Content-Type") == [media]
     assert request.headers["API-Key"] == "screen-key"
     assert request.headers["X-Request-ID"] == "upload-1"
     assert request.headers.get(key="Authorization") is None
@@ -70,18 +73,29 @@ def test_upload(*, content: bytes) -> None:
         assert result == ScreenTemporaryFile(id=_ID)
         assert result.id == _ID
         assert route.call_count == 1
-        _assert_upload(request=route.calls.last.request, content=content)
+        _assert_upload(
+            request=route.calls.last.request,
+            content=content,
+            media="application/gzip",
+        )
 
 
 # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.parametrize(
-    argnames="content",
-    argvalues=[b"", _ARCHIVE, b"x" * _LIMIT],
-    ids=["empty", "binary", "maximum-size"],
+    argnames=("content", "media"),
+    argvalues=[
+        (b"", "application/gzip"),
+        (_ARCHIVE, "application/gzip"),
+        (b"x" * _LIMIT, "application/gzip"),
+        (b"\x00\xfflogo", "image/png"),
+    ],
+    ids=["empty", "binary", "maximum-size", "logo"],
 )
-async def test_async_upload(*, content: bytes) -> None:
+async def test_async_upload(
+    *, content: bytes, media: UploadContentType
+) -> None:
     """Async uploads preserve the same size boundary and exact body
     bytes.
     """
@@ -96,11 +110,13 @@ async def test_async_upload(*, content: bytes) -> None:
         ) as client:
             # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
             result = await client.screen.temporary_files.upload(
-                content=content
+                content=content, content_type=media
             )
         assert result == ScreenTemporaryFile(id=_ID)
         assert route.call_count == 1
-        _assert_upload(request=route.calls.last.request, content=content)
+        _assert_upload(
+            request=route.calls.last.request, content=content, media=media
+        )
 
 
 def test_httpx2_upload(*, httpx2_mock: respx.Router) -> None:
@@ -115,7 +131,11 @@ def test_httpx2_upload(*, httpx2_mock: respx.Router) -> None:
         default_headers=_HEADERS,
     ) as client:
         assert client.screen.temporary_files.upload(content=_ARCHIVE).id == _ID
-    _assert_upload(request=route.calls.last.request, content=_ARCHIVE)
+    _assert_upload(
+        request=route.calls.last.request,
+        content=_ARCHIVE,
+        media="application/gzip",
+    )
     assert route.call_count == 1
 
 
@@ -135,7 +155,11 @@ async def test_async_httpx2_upload(*, httpx2_mock: respx.Router) -> None:
         assert (
             await client.screen.temporary_files.upload(content=_ARCHIVE)  # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
         ).id == _ID
-    _assert_upload(request=route.calls.last.request, content=_ARCHIVE)
+    _assert_upload(
+        request=route.calls.last.request,
+        content=_ARCHIVE,
+        media="application/gzip",
+    )
     assert route.call_count == 1
 
 
@@ -309,3 +333,26 @@ async def test_async_json_only_transport() -> None:
     assert calls == [
         ("GET", f"{SCREEN_US_BASE_URL}/assessment/api/v1.1/campaigns")
     ]
+
+
+@pytest.mark.parametrize(
+    argnames="media", argvalues=["image/png", "image/jpeg", "image/gif"]
+)
+def test_logo_upload(*, media: UploadContentType) -> None:
+    """Send raw logo bytes with a single matching content type and
+    length.
+    """
+    content = b"\x00\xfflogo"
+    with respx.mock() as router:
+        route = router.post(url=_URL).respond(json={"id": _ID})
+        with CoderPad(
+            api_key="interview-key",
+            screen_api_key="screen-key",
+            default_headers=_HEADERS,
+        ) as client:
+            _ = client.screen.temporary_files.upload(
+                content=content, content_type=media
+            )
+        _assert_upload(
+            request=route.calls.last.request, content=content, media=media
+        )

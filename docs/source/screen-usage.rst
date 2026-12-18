@@ -63,10 +63,13 @@ Creating campaigns
 
 Use ``screen.campaigns.create`` with a name and an ordered list of ``ScreenCampaignQuestion`` or ``ScreenRandomQuestionSet`` entries.
 Question IDs and team IDs are UUID strings.
+To add a follow-up, pass ``blocks=[ScreenCampaignFollowUp(question_id=child_id)]`` on an explicit question.
+A question can have at most one child, and that child cannot have children.
 The response is ``ScreenCreatedCampaign``, containing the integer campaign ID.
 
 ``ScreenRandomQuestionConfiguration`` selects domain, skills, question type, duration, and experience level.
-Its included and excluded question ID lists are mutually exclusive.
+Select a domain by name with ``domain`` or by catalog ID with ``domain_id``.
+These selectors are mutually exclusive, as are the included and excluded question ID lists.
 
 ``ScreenCampaignSettings`` supports locales, timers, invitation expiration, access windows, follow-up questions, webcam recording, full screen, copy and paste restrictions, simplified reports, AI Assist, and coding agents.
 ``enabled_coding_agents`` is sent as a string.
@@ -169,11 +172,15 @@ Creation and updates make one request and never automatically retry.
 API errors retain the normal public error contract, including validation, permission, missing-question, and conflict responses.
 The asynchronous client provides the same operations, and its ``all`` method is an asynchronous iterator.
 
-Temporary project uploads
--------------------------
+Temporary project and logo uploads
+----------------------------------
 
 ``client.screen.temporary_files.upload(content=archive_bytes)`` rejects bodies larger than 52,428,800 bytes before networking and sends accepted bytes as ``application/gzip`` with the exact ``Content-Length``.
 The returned ``ScreenTemporaryFile.id`` should be used promptly as ``project_details.temporary_file_id`` when saving a Screen project question.
+For a test logo, pass ``content_type="image/png"``, ``"image/jpeg"`` or ``"image/gif"`` with the raw image bytes.
+Use the returned ID in ``communication.logo``.
+Logo uploads require permission to manage tests.
+Project uploads require permission to manage questions.
 Unused uploads are eventually deleted by the service.
 Upload permission errors use the normal API error contract, and writes are never retried automatically.
 Both synchronous and asynchronous default transports support raw bodies.

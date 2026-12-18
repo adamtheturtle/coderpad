@@ -54,6 +54,9 @@ def _assert_request(
                 "ai_assist_enabled": enabled,
             }
         )
+    elif operation == "attach":
+        del settings["language"]
+        settings.update({"ended": False, "deleted": False, "question_id": 123})
     else:
         settings.update({"ended": False, "deleted": False, "contents": ""})
     if emails is not None:
@@ -80,7 +83,9 @@ def _assert_request(
     assert request.headers["Authorization"] == 'Token token="synthetic-key"'
 
 
-@pytest.mark.parametrize(argnames="operation", argvalues=["create", "update"])
+@pytest.mark.parametrize(
+    argnames="operation", argvalues=["create", "update", "attach"]
+)
 @pytest.mark.parametrize(argnames="emails", argvalues=_EMAIL_CASES)
 @pytest.mark.parametrize(argnames="enabled", argvalues=[False, True])
 def test_pad_controls(
@@ -119,9 +124,10 @@ def test_pad_controls(
                 client.pads.update(
                     pad_id="abcdefgh",
                     title="Interview",
-                    language="python3",
+                    language=None if operation == "attach" else "python3",
                     notes="",
-                    contents="",
+                    contents=None if operation == "attach" else "",
+                    question_id=123 if operation == "attach" else None,
                     ended=False,
                     deleted=False,
                     private=enabled,
@@ -143,7 +149,9 @@ def test_pad_controls(
 # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.asyncio
 # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
-@pytest.mark.parametrize(argnames="operation", argvalues=["create", "update"])
+@pytest.mark.parametrize(
+    argnames="operation", argvalues=["create", "update", "attach"]
+)
 # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
 @pytest.mark.parametrize(argnames="emails", argvalues=_EMAIL_CASES)
 # pyrefly: ignore[partially-unknown-type]  # https://github.com/pyrefly-org/pyrefly/issues/5715
@@ -183,9 +191,10 @@ async def test_async_pad_controls(
                 await client.pads.update(
                     pad_id="abcdefgh",
                     title="Interview",
-                    language="python3",
+                    language=None if operation == "attach" else "python3",
                     notes="",
-                    contents="",
+                    contents=None if operation == "attach" else "",
+                    question_id=123 if operation == "attach" else None,
                     ended=False,
                     deleted=False,
                     private=enabled,
@@ -271,3 +280,25 @@ def test_pad_access_metadata(*, emails: list[str] | None) -> None:
         ).allowed_interviewer_emails
         is None
     )
+
+
+def test_attach_bank_question() -> None:
+    """Reject content changes before switching to a bank question."""
+    with respx.mock() as router:
+        route = router.put(url=_URL + "abcdefgh").respond(status_code=200)
+        with CoderPad(api_key="key") as client:
+            with pytest.raises(
+                expected_exception=ValueError, match="question_id"
+            ):
+                client.pads.update(
+                    pad_id="abcdefgh", question_id=42, contents=""
+                )
+            with pytest.raises(
+                expected_exception=ValueError, match="question_id"
+            ):
+                client.pads.update(
+                    pad_id="abcdefgh", question_id=42, language="python"
+                )
+            assert not route.called
+            client.pads.update(pad_id="abcdefgh", question_id=42)
+        assert route.calls.last.request.content == b"question_id=42"

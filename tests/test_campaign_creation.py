@@ -14,6 +14,7 @@ from coderpad import (
     ForbiddenError,
     ScreenCampaignAccessPeriod,
     ScreenCampaignCreation,
+    ScreenCampaignFollowUp,
     ScreenCampaignFollowUpQuestions,
     ScreenCampaignQuestion,
     ScreenCampaignSettings,
@@ -25,6 +26,7 @@ from coderpad import (
 
 _URL = "https://screen.coderpad.io/assessment/api/v1.1/campaigns"
 _QUESTION_ID = "12221d67-75bd-49ff-83ca-620267e79ed8"
+_FOLLOW_UP = "cbeaea4e-2652-4e22-8e0d-6505c25e911b"
 _TEAM_ID = "0558b3e3-b76c-42ea-9435-8da1adb7e232"
 
 
@@ -56,10 +58,13 @@ def _settings() -> ScreenCampaignSettings:
 def _questions() -> list[ScreenCampaignQuestion | ScreenRandomQuestionSet]:
     """Explicit and random questions retain their order."""
     return [
-        ScreenCampaignQuestion(question_id=_QUESTION_ID),
+        ScreenCampaignQuestion(
+            question_id=_QUESTION_ID,
+            blocks=[ScreenCampaignFollowUp(question_id=_FOLLOW_UP)],
+        ),
         ScreenRandomQuestionSet(
             configuration=ScreenRandomQuestionConfiguration(
-                domain="backend",
+                domain_id=1200,
                 skills=["Algorithms"],
                 question_type="CODE",
                 target_duration_minutes=30,
@@ -79,11 +84,15 @@ async def test_create_campaign() -> None:
         "name": "Backend Engineer",
         "team_id": _TEAM_ID,
         "questions": [
-            {"type": "QUESTION", "question_id": _QUESTION_ID},
+            {
+                "type": "QUESTION",
+                "question_id": _QUESTION_ID,
+                "blocks": [{"type": "QUESTION", "question_id": _FOLLOW_UP}],
+            },
             {
                 "type": "RANDOM_QUESTION_SET",
                 "configuration": {
-                    "domain": "backend",
+                    "domain_id": 1200,
                     "skills": ["Algorithms"],
                     "question_type": "CODE",
                     "target_duration_minutes": 30,
@@ -210,3 +219,35 @@ def test_campaign_selection_validation() -> None:
     ).model_dump(exclude_none=True) == {
         "included_question_ids": [_QUESTION_ID]
     }
+
+
+def test_campaign_follow_up_limits() -> None:
+    """A question accepts one child and no grandchildren."""
+    child = ScreenCampaignFollowUp(question_id=_FOLLOW_UP)
+    decoded = ScreenCampaignQuestion.model_validate(
+        obj={
+            "question_id": _QUESTION_ID,
+            "blocks": [{"question_id": _FOLLOW_UP}],
+        }
+    )
+    assert decoded.blocks == [child]
+    with pytest.raises(
+        expected_exception=ValidationError, match="extra_forbidden"
+    ):
+        _ = ScreenCampaignQuestion.model_validate(
+            obj={
+                "question_id": _QUESTION_ID,
+                "blocks": [
+                    {
+                        "question_id": _FOLLOW_UP,
+                        "blocks": [{"question_id": _QUESTION_ID}],
+                    }
+                ],
+            }
+        )
+    with pytest.raises(expected_exception=ValidationError, match="at most"):
+        _ = ScreenCampaignQuestion(
+            question_id=_QUESTION_ID, blocks=[child, child]
+        )
+    with pytest.raises(expected_exception=ValidationError, match="domain_id"):
+        _ = ScreenRandomQuestionConfiguration(domain="backend", domain_id=1200)

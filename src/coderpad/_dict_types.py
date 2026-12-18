@@ -207,6 +207,7 @@ class QuestionFileContentDict(TypedDict):
     contents: NotRequired[str | None]
     hidden: NotRequired[bool | None]
     deleted: NotRequired[bool | None]
+    binary: NotRequired[bool | None]
 
 
 class QuestionVariantSummaryDict(TypedDict):
@@ -269,11 +270,13 @@ class OrganizationStatsUserDict(TypedDict):
 class QuotaDict(TypedDict):
     """Quota information."""
 
-    trial_expires_at: str
+    trial_expires_at: str | None
     pads_used: int
-    quota_reset_at: str
+    quota_reset_at: str | None
     unlimited: bool
     overages_enabled: bool
+    pads_remaining: NotRequired[int]
+    billing_cycle_pad_limit: NotRequired[int]
 
 
 class OrganizationDict(TypedDict):

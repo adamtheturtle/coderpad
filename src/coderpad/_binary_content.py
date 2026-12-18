@@ -2,19 +2,24 @@
 
 from collections.abc import Mapping
 from inspect import Parameter, signature
+from typing import Literal
 
 from beartype import beartype
 
 from coderpad.transports import AsyncBinaryTransport, BinaryTransport
 
+UploadContentType = Literal[
+    "application/gzip", "image/png", "image/jpeg", "image/gif"
+]
+
 _LIMIT = 52_428_800
 
 
 @beartype
-def validate_screen_archive(*, content: bytes) -> None:
-    """Reject oversize archives before any upload can start."""
+def validate_screen_upload(*, content: bytes) -> None:
+    """Reject oversize files before any upload can start."""
     if len(content) > _LIMIT:
-        message = "Screen archives must not exceed 52428800 bytes."
+        message = "Screen uploads must not exceed 52428800 bytes."
         raise ValueError(message)
 
 
@@ -57,8 +62,11 @@ def require_async_binary_transport(
 
 
 @beartype
-def screen_archive_headers(
-    *, headers: Mapping[str, str], content: bytes
+def screen_upload_headers(
+    *,
+    headers: Mapping[str, str],
+    content: bytes,
+    content_type: UploadContentType,
 ) -> dict[str, str]:
     """Replace body headers regardless of caller-provided
     capitalization.
@@ -70,7 +78,7 @@ def screen_archive_headers(
     }
     result.update(
         {
-            "Content-Type": "application/gzip",
+            "Content-Type": content_type,
             "Content-Length": str(object=len(content)),
         }
     )
