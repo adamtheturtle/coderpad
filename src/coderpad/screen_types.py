@@ -3,7 +3,14 @@
 from typing import Annotated, ClassVar, Literal, Self, override
 
 from beartype import beartype
-from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, model_validator
+from pydantic import (
+    AfterValidator,
+    BaseModel,
+    ConfigDict,
+    Field,
+    TypeAdapter,
+    model_validator,
+)
 
 from coderpad.json_types import JsonValue
 from coderpad.review import Automation
@@ -848,25 +855,30 @@ class ScreenRandomQuestionConfiguration(_CampaignRequestModel):
         return self
 
 
+def _validate_follow_up(
+    question: "ScreenCampaignQuestion",
+) -> "ScreenCampaignQuestion":
+    """Reject descendants of a follow-up question."""
+    if question.blocks is not None:
+        message = "Follow-up questions cannot have descendants."
+        raise ValueError(message)
+    return question
+
+
 @beartype
 class ScreenCampaignQuestion(_CampaignRequestModel):
     """One explicitly selected question, identified by UUID."""
 
     type: Literal["QUESTION"] = "QUESTION"
     question_id: str
-    blocks: list["ScreenCampaignQuestion"] | None = Field(
-        default=None, max_length=1
-    )
-
-    @model_validator(mode="after")
-    def validate_follow_up(self) -> Self:
-        """Allow one explicit follow-up without descendants."""
-        if self.blocks is not None and any(
-            block.blocks is not None for block in self.blocks
-        ):
-            message = "Follow-up questions cannot have descendants."
-            raise ValueError(message)
-        return self
+    blocks: (
+        list[
+            Annotated[
+                "ScreenCampaignQuestion", AfterValidator(_validate_follow_up)
+            ]
+        ]
+        | None
+    ) = Field(default=None, max_length=1)
 
 
 @beartype

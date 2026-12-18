@@ -334,4 +334,4 @@ Interview quota
 
 ``client.organization.get_quota()`` can return ``None`` for ``trial_expires_at`` and ``quota_reset_at``.
 Check ``pads_remaining`` and ``billing_cycle_pad_limit`` separately from ``unlimited``.
-An omitted count becomes ``None`` and a zero count stays zero.
+The client returns ``None`` for an omitted count and ``0`` for a zero count.
