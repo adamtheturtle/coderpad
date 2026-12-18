@@ -63,7 +63,7 @@ Creating campaigns
 
 Use ``screen.campaigns.create`` with a name and an ordered list of ``ScreenCampaignQuestion`` or ``ScreenRandomQuestionSet`` entries.
 Question IDs and team IDs are UUID strings.
-To add a follow-up, pass ``blocks=[ScreenCampaignQuestion(question_id=child_id)]`` on an explicit question.
+To add a follow-up, pass ``blocks=[ScreenCampaignFollowUp(question_id=child_id)]`` on an explicit question.
 A question can have at most one child, and that child cannot have children.
 The response is ``ScreenCreatedCampaign``, containing the integer campaign ID.
 

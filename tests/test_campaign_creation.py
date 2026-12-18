@@ -14,6 +14,7 @@ from coderpad import (
     ForbiddenError,
     ScreenCampaignAccessPeriod,
     ScreenCampaignCreation,
+    ScreenCampaignFollowUp,
     ScreenCampaignFollowUpQuestions,
     ScreenCampaignQuestion,
     ScreenCampaignSettings,
@@ -59,7 +60,7 @@ def _questions() -> list[ScreenCampaignQuestion | ScreenRandomQuestionSet]:
     return [
         ScreenCampaignQuestion(
             question_id=_QUESTION_ID,
-            blocks=[ScreenCampaignQuestion(question_id=_FOLLOW_UP)],
+            blocks=[ScreenCampaignFollowUp(question_id=_FOLLOW_UP)],
         ),
         ScreenRandomQuestionSet(
             configuration=ScreenRandomQuestionConfiguration(
@@ -222,12 +223,28 @@ def test_campaign_selection_validation() -> None:
 
 def test_campaign_follow_up_limits() -> None:
     """A question accepts one child and no grandchildren."""
-    child = ScreenCampaignQuestion(question_id=_FOLLOW_UP)
-    parent = ScreenCampaignQuestion(question_id=_QUESTION_ID, blocks=[child])
+    child = ScreenCampaignFollowUp(question_id=_FOLLOW_UP)
+    decoded = ScreenCampaignQuestion.model_validate(
+        obj={
+            "question_id": _QUESTION_ID,
+            "blocks": [{"question_id": _FOLLOW_UP}],
+        }
+    )
+    assert decoded.blocks == [child]
     with pytest.raises(
-        expected_exception=ValidationError, match="descendants"
+        expected_exception=ValidationError, match="extra_forbidden"
     ):
-        _ = ScreenCampaignQuestion(question_id=_TEAM_ID, blocks=[parent])
+        _ = ScreenCampaignQuestion.model_validate(
+            obj={
+                "question_id": _QUESTION_ID,
+                "blocks": [
+                    {
+                        "question_id": _FOLLOW_UP,
+                        "blocks": [{"question_id": _QUESTION_ID}],
+                    }
+                ],
+            }
+        )
     with pytest.raises(expected_exception=ValidationError, match="at most"):
         _ = ScreenCampaignQuestion(
             question_id=_QUESTION_ID, blocks=[child, child]

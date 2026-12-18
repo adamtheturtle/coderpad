@@ -4,7 +4,6 @@ from typing import Annotated, ClassVar, Literal, Self, override
 
 from beartype import beartype
 from pydantic import (
-    AfterValidator,
     BaseModel,
     ConfigDict,
     Field,
@@ -855,14 +854,12 @@ class ScreenRandomQuestionConfiguration(_CampaignRequestModel):
         return self
 
 
-def _validate_follow_up(
-    question: "ScreenCampaignQuestion",
-) -> "ScreenCampaignQuestion":
-    """Reject descendants of a follow-up question."""
-    if question.blocks is not None:
-        message = "Follow-up questions cannot have descendants."
-        raise ValueError(message)
-    return question
+@beartype
+class ScreenCampaignFollowUp(_CampaignRequestModel):
+    """A single follow-up question with no further children."""
+
+    type: Literal["QUESTION"] = "QUESTION"
+    question_id: str
 
 
 @beartype
@@ -871,14 +868,9 @@ class ScreenCampaignQuestion(_CampaignRequestModel):
 
     type: Literal["QUESTION"] = "QUESTION"
     question_id: str
-    blocks: (
-        list[
-            Annotated[
-                "ScreenCampaignQuestion", AfterValidator(_validate_follow_up)
-            ]
-        ]
-        | None
-    ) = Field(default=None, max_length=1)
+    blocks: list[ScreenCampaignFollowUp] | None = Field(
+        default=None, max_length=1
+    )
 
 
 @beartype
