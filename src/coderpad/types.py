@@ -919,13 +919,20 @@ class CustomDatabase(_APIModel):
     title: str
     description: str
     language: str
-    # These API field names intentionally shadow deprecated BaseModel methods.
-    # Pydantic supports this at runtime, but static type checkers still treat
-    # the fields as incompatible method overrides. Pydantic plans to remove
-    # both deprecated methods in v3:
-    # https://github.com/pydantic/pydantic/issues/10033#issuecomment-2308952116.
-    schema: str  # mypy: ignore[assignment]  # pyright: ignore[reportIncompatibleMethodOverride]  # pyrefly: ignore[bad-override]  # ty: ignore[incompatible-attribute-override]
-    schema_json: CustomDatabaseSchema  # mypy: ignore[assignment]  # pyright: ignore[reportIncompatibleMethodOverride]  # pyrefly: ignore[bad-override]  # ty: ignore[incompatible-attribute-override]
+    model_config: ClassVar[ConfigDict] = ConfigDict(serialize_by_alias=True)
+    schema_text: str = Field(alias="schema")
+    schema_details: CustomDatabaseSchema = Field(alias="schema_json")
+
+    @override
+    def __getattribute__(self, name: str, /) -> object:
+        """Keep legacy instance reads without masking model class
+        methods.
+        """
+        if name == "schema":
+            return self.schema_text
+        if name == "schema_json":
+            return self.schema_details
+        return super().__getattribute__(name)
 
     @classmethod
     def from_dict(

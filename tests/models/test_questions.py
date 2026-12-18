@@ -1,19 +1,22 @@
 """Tests for `coderpad` questions models."""
 
+from typing import Protocol, runtime_checkable
+
 from coderpad._dict_types import (
     CandidateInstructionDict,
     CustomDatabaseDict,
     CustomFileDict,
     QuestionDict,
-    TestCaseDict,
 )
+from coderpad._dict_types import TestCaseDict as QuestionTestCaseDict
 from coderpad.types import (
     CandidateInstruction,
     CustomDatabase,
+    CustomDatabaseSchema,
     CustomFile,
     Question,
-    TestCase,
 )
+from coderpad.types import TestCase as QuestionTestCase
 
 
 def _candidate_instruction_dict() -> CandidateInstructionDict:
@@ -21,8 +24,8 @@ def _candidate_instruction_dict() -> CandidateInstructionDict:
     return {"instructions": "Do the thing", "default_visible": True}
 
 
-def _test_case_dict() -> TestCaseDict:
-    """Sample TestCaseDict."""
+def _test_case_dict() -> QuestionTestCaseDict:
+    """Sample QuestionTestCaseDict."""
     return {
         "id": 10,
         "return_value": "42",
@@ -119,9 +122,9 @@ def test_model_validate_normalizes_null_visibility() -> None:
 
 
 def test_test_case_from_dict() -> None:
-    """A TestCase can be created from a dictionary."""
+    """A QuestionTestCase can be created from a dictionary."""
     data = _test_case_dict()
-    result = TestCase.from_dict(data=data)
+    result = QuestionTestCase.from_dict(data=data)
     assert result.id == data["id"]
     assert result.return_value == data["return_value"]
     assert result.visible == data["visible"]
@@ -170,7 +173,7 @@ def test_question_from_dict() -> None:
     assert len(result.test_cases) == 1
     assert result.custom_database is not None
     assert result.custom_database.title == "Products"
-    assert result.custom_database.schema_json.tables[0].columns[0].pk
+    assert result.custom_database.schema_details.tables[0].columns[0].pk
     assert result.ai_assist_custom_system_prompt == "Only provide hints."
 
 
@@ -226,17 +229,34 @@ def test_from_dict_without_custom_database() -> None:
     assert result.custom_database is None
 
 
+@runtime_checkable
+class _LegacyDatabase(Protocol):
+    """Instance attributes used by existing clients."""
+
+    schema: str
+    schema_json: CustomDatabaseSchema
+
+
+def _check_legacy_database(
+    *, database: object, data: CustomDatabaseDict
+) -> None:
+    """Check the original instance interface independently of class methods."""
+    assert isinstance(database, _LegacyDatabase)
+    assert database.schema == data["schema"]
+    assert database.schema_json.model_dump() == data["schema_json"]
+
+
 def test_custom_database_from_dict() -> None:
     """A custom database can be created from a dictionary."""
     data = _custom_database_dict()
     result = CustomDatabase.from_dict(data=data)
     assert result.id == data["id"]
-    # This API field intentionally shadows a deprecated Pydantic method;
-    # the model instance contains the response string at runtime.
-    assert result.schema == data["schema"]  # pylint: disable=comparison-with-callable
-    assert result.schema_json.arrangement == "horizontal"
-    assert result.schema_json.tables[0].name == "products"
-    assert result.schema_json.tables[0].columns[0].nn
+    _check_legacy_database(database=result, data=data)
+    assert result.schema_text == data["schema"]
+    assert result.model_dump() == data
+    assert result.schema_details.arrangement == "horizontal"
+    assert result.schema_details.tables[0].name == "products"
+    assert result.schema_details.tables[0].columns[0].nn
 
 
 def test_candidate_instruction_name() -> None:
