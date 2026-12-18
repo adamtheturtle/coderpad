@@ -339,7 +339,9 @@ async def test_async_json_only_transport() -> None:
     argnames="media", argvalues=["image/png", "image/jpeg", "image/gif"]
 )
 def test_logo_upload(*, media: UploadContentType) -> None:
-    """Send raw logo bytes with a single matching content type and length."""
+    """Send raw logo bytes with a single matching content type and
+    length.
+    """
     content = b"\x00\xfflogo"
     with respx.mock() as router:
         route = router.post(url=_URL).respond(json={"id": _ID})
