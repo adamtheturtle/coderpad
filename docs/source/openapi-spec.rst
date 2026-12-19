@@ -69,7 +69,7 @@ The client preserves the following structures observed in live API responses:
 * question custom databases and their structured table definitions; and
 * organization identifiers and raw child-organization mappings.
 
-The organization SSO sign-in URL is also conditional and may be omitted when single sign-on is not supported.
+The API may omit the organization's sign-in URL when single sign-on is unavailable.
 These extensions are covered by synthetic fixtures so that no account-specific response data is stored in the project.
 
 Changelog and review process
