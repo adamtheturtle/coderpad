@@ -269,7 +269,7 @@ A removal entry can contain just its path and ``deleted=True``.
 Omitted flags stay omitted.
 Empty contents are preserved.
 
-On creation, structured files overlay template files.
+On creation, CoderPad overlays the structured files on the template.
 An empty overlay uses the unmodified template.
 ZIP uploads replace template files except the preserved ``.cpad`` directory, which cannot be deleted.
 On parent-question updates, the API ignores deleted entries.
